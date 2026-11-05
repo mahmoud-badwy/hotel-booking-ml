@@ -1,0 +1,52 @@
+{
+  "source_url": "https://raw.githubusercontent.com/afaq-ahmad/Hotel-booking-demand-Case-Study/master/H2.csv",
+  "sha256": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "python": "3.14.3",
+  "numpy": "2.4.3",
+  "pandas": "3.0.2",
+  "scikit_learn": "1.8.0",
+  "matplotlib": "3.10.8",
+  "pca_explained_variance_ratio": [
+    0.21124476513997356,
+    0.16286108499839413
+  ],
+  "configuration": {
+    "seed": 42,
+    "n_clusters": 4,
+    "n_init": 10,
+    "max_iter": 300,
+    "silhouette_sample_size": 5000,
+    "plot_sample_size": 10000
+  },
+  "feature_names": [
+    "numeric__LeadTime",
+    "numeric__TotalNights",
+    "numeric__Adults",
+    "numeric__Children",
+    "numeric__Babies",
+    "categorical__Meal_BB",
+    "categorical__Meal_FB",
+    "categorical__Meal_HB",
+    "categorical__Meal_SC",
+    "categorical__MarketSegment_Aviation",
+    "categorical__MarketSegment_Complementary",
+    "categorical__MarketSegment_Corporate",
+    "categorical__MarketSegment_Direct",
+    "categorical__MarketSegment_Groups",
+    "categorical__MarketSegment_Offline TA/TO",
+    "categorical__MarketSegment_Online TA",
+    "categorical__MarketSegment_Undefined",
+    "categorical__CustomerType_Contract",
+    "categorical__CustomerType_Group",
+    "categorical__CustomerType_Transient",
+    "categorical__CustomerType_Transient-Party",
+    "categorical__ReservedRoomType_A",
+    "categorical__ReservedRoomType_B",
+    "categorical__ReservedRoomType_C",
+    "categorical__ReservedRoomType_D",
+    "categorical__ReservedRoomType_E",
+    "categorical__ReservedRoomType_F",
+    "categorical__ReservedRoomType_G",
+    "categorical__ReservedRoomType_P"
+  ]
+}

@@ -1,0 +1,2 @@
+algorithm,configuration,seed,n_clusters,n_init,max_iter,silhouette_sample_size,plot_sample_size,rows_fit,transformed_features,silhouette,silhouette_rows,davies_bouldin,inertia,iterations,preprocessing_seconds,model_fit_seconds
+KMeans,untuned_baseline,42,4,10,300,5000,10000,79330,29,0.25718890591938964,5000,1.2369856859130186,312640.6088481612,20,0.17104230006225407,5.153997000074014
