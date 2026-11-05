@@ -1,0 +1,7 @@
+{
+  "rows_before": 42742,
+  "dropped_missing_target": 0,
+  "dropped_adr_le_0": 847,
+  "dropped_adr_gt_max": 1,
+  "rows_after": 41894
+}
