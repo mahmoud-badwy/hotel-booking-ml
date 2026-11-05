@@ -1,0 +1,19 @@
+{
+  "algorithm": "KMeans",
+  "configuration": "untuned_baseline",
+  "seed": 42,
+  "n_clusters": 4,
+  "n_init": 10,
+  "max_iter": 300,
+  "silhouette_sample_size": 5000,
+  "plot_sample_size": 10000,
+  "rows_fit": 79330,
+  "transformed_features": 29,
+  "silhouette": 0.25718890591938964,
+  "silhouette_rows": 5000,
+  "davies_bouldin": 1.2369856859130186,
+  "inertia": 312640.6088481612,
+  "iterations": 20,
+  "preprocessing_seconds": 0.17104230006225407,
+  "model_fit_seconds": 5.153997000074014
+}
