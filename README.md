@@ -1,5 +1,7 @@
 # CSE382-Hotel-Booking-ML
 
+See [BRANCHING.md](BRANCHING.md) for the team's model branch naming convention.
+
 ## Clustering baseline
 
 The Milestone 1 City Hotel clustering baseline is integrated into the project CLI:
