@@ -1,0 +1,84 @@
+target: ADR
+
+prediction_point: >
+  A new booking has just been created. We estimate its nightly rate using only
+  information on the booking form. Nothing that happens later (assignment,
+  amendments, parking, cancellation, check-out) may be used.
+
+cleaning:                      
+  min_adr_exclusive: 0.0       
+  max_adr: 1000.0              
+
+input_columns:
+  - LeadTime
+  - ArrivalDateYear             
+  - ArrivalDateMonth
+  - ArrivalDateDayOfMonth
+  - StaysInWeekendNights
+  - StaysInWeekNights
+  - Adults
+  - Children
+  - Babies
+  - Meal
+  - Country
+  - MarketSegment
+  - DistributionChannel
+  - IsRepeatedGuest
+  - PreviousCancellations
+  - PreviousBookingsNotCanceled
+  - ReservedRoomType
+  - DepositType
+  - Agent
+  - Company
+  - CustomerType
+
+forbidden:
+  - ADR
+  - IsCanceled
+  - ReservationStatus
+  - ReservationStatusDate
+  - AssignedRoomType
+  - BookingChanges
+  - RequiredCarParkingSpaces
+
+features:
+  numeric_plain:
+    - StaysInWeekendNights
+    - StaysInWeekNights
+    - Adults
+    - Children
+    - Babies
+    - ArrivalDateDayOfMonth
+    - IsRepeatedGuest
+    - total_guests
+    - has_children
+    - has_agent
+    - has_company
+    - is_domestic
+  numeric_log:              
+    - LeadTime
+    - total_nights
+    - PreviousCancellations
+    - PreviousBookingsNotCanceled
+  categorical:
+    - ArrivalDateMonth
+    - arrival_weekday
+    - Meal
+    - Country
+    - MarketSegment
+    - DistributionChannel
+    - ReservedRoomType
+    - CustomerType
+    - DepositType
+    - Agent
+
+optional_features:
+  include_year: false               
+  include_special_requests: false   
+  include_waiting_list: false       
+
+preprocessing:
+  min_frequency: 50                
+  log_target: false               
+
+baseline_models: [dummy, linear]    
