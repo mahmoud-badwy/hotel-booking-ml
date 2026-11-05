@@ -10,6 +10,10 @@ def _train(args):
         from src.clustering.train import run
 
         run(model=args.model, n_jobs=args.n_jobs)
+    elif args.task == "classification":
+        from src.classification.train import run
+
+        run(model=args.model, n_jobs=args.n_jobs)
     else:
         raise SystemExit(f"Task '{args.task}' is not implemented yet.")
 
@@ -21,7 +25,7 @@ def main():
     train = sub.add_parser("train", help="train / evaluate models")
     train.add_argument("--task", required=True, choices=["regression", "classification", "clustering"])
     train.add_argument("--model", default="baseline",
-                       help="regression: dummy|linear|ridge|random_forest|xgboost|baseline|all; clustering: baseline|kmeans")
+                       help="regression: dummy|linear|ridge|random_forest|xgboost|baseline|all; clustering: baseline|kmeans; classification: baseline|dummy|logistic|all")
     train.add_argument("--n-jobs", type=int, default=1)
     train.set_defaults(func=_train)
 
