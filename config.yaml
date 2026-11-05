@@ -1,0 +1,19 @@
+# Shared project configuration (MERGE with your teammates' version - do not overwrite theirs)
+project:
+  seed: 42
+
+paths:
+  raw_data: data/raw/H2.csv
+  splits_dir: data/splits
+  artifacts_dir: artifacts      # fitted pipelines / models (gitignored)
+  outputs_dir: outputs          # tables + figures (committed)
+
+data:
+  drop_duplicates: true         # DECISION PENDING: 25,902 exact duplicate rows in H2
+
+split:
+  test_size: 0.2
+  stratify_on: IsCanceled       # same split is shared by regression and classification
+
+cv:
+  n_splits: 5
