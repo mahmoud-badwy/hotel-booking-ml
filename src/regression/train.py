@@ -6,7 +6,12 @@ import pandas as pd
 
 from src.artifacts.saver import save_artifact
 from src.regression.data import load_regression_data
-from src.regression.evaluate import RESULT_COLUMNS, cross_validate_pipeline, cv_predictions
+from src.regression.evaluate import (
+    RESULT_COLUMNS,
+    cross_validate_pipeline,
+    cv_predictions,
+    upsert_results_csv,
+)
 from src.regression.models import MODELS
 from src.regression.pipeline import build_regression_pipeline
 from src.regression import plots
@@ -17,7 +22,7 @@ def _models_to_run(model: str, reg_cfg: dict):
     if model == "baseline":
         return list(reg_cfg["baseline_models"])
     if model == "all":
-        names = ["dummy", "linear", "random_forest"]
+        names = ["dummy", "linear", "ridge", "random_forest", "knn", "mlp"]
         try:
             import xgboost  # noqa: F401
             names.append("xgboost")
@@ -56,8 +61,9 @@ def run(model: str = "baseline", n_jobs: int = 1, make_plots: bool = True):
         })
         fitted[name] = pipe
 
-    results = pd.DataFrame(rows).reindex(columns=RESULT_COLUMNS)
-    results.to_csv(out_dir / "baseline_results.csv", index=False)
+    new_df = pd.DataFrame(rows).reindex(columns=RESULT_COLUMNS)
+    results = upsert_results_csv(out_dir / "baseline_results.csv", new_df)
+    upsert_results_csv(out_dir / "all_results.csv", new_df)
     print(f"[out] {out_dir / 'baseline_results.csv'}")
 
     # fit the models on ALL dev data and save them as artifacts (never touches test)

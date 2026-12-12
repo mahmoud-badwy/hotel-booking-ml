@@ -56,3 +56,17 @@ def cv_predictions(pipe, X, y, n_splits=5, seed=42, n_jobs=1) -> pd.Series:
     """Out-of-fold predictions on dev (for diagnostic plots; no test data involved)."""
     pred = cross_val_predict(pipe, X, y, cv=make_cv(n_splits, seed), n_jobs=n_jobs)
     return pd.Series(pred, index=y.index, name="pred")
+
+
+def upsert_results_csv(path, new_rows: pd.DataFrame, key_cols=("task", "model", "config", "representation")) -> pd.DataFrame:
+    """Merge new_rows into an existing results CSV by key_cols (preserving other models)."""
+    new_df = new_rows.reindex(columns=RESULT_COLUMNS)
+    if path.exists():
+        old_df = pd.read_csv(path).reindex(columns=RESULT_COLUMNS)
+        keys = set(new_df[list(key_cols)].itertuples(index=False, name=None))
+        keep_mask = ~old_df[list(key_cols)].apply(tuple, axis=1).isin(keys)
+        combined = pd.concat([old_df[keep_mask], new_df], ignore_index=True)
+    else:
+        combined = new_df
+    combined.to_csv(path, index=False)
+    return combined

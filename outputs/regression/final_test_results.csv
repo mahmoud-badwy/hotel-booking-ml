@@ -1,0 +1,2 @@
+selected_model,config,params,cv_mae_mean,cv_rmse_mean,cv_r2_mean,n_test,test_mae,test_mse,test_rmse,test_r2
+xgboost,tuned,"{""colsample_bytree"": 0.8, ""learning_rate"": 0.1, ""max_depth"": 10, ""min_child_weight"": 5, ""n_estimators"": 800, ""reg_alpha"": 0.0, ""reg_lambda"": 5.0, ""subsample"": 0.7}",10.165548572503084,16.234971268901706,0.8311458622578345,10456,9.55857226975929,223.39146235326965,14.946285904975511,0.85824067653522

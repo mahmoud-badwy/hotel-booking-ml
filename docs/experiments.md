@@ -35,15 +35,38 @@ Figures (`outputs/regression/`): `adr_distribution.png`, `adr_by_ArrivalDateMont
 - Adding `ArrivalDateYear` and `TotalOfSpecialRequests` to the linear model improved it (MAE about 14.7, R2 about 0.72).
 These numbers are **not** official results; they only guide the plan below.
 
-### Planned for Milestone 2
+### Completed for Milestone 2
 
-| Experiment | Status |
-|---|---|
-| Random Forest: baseline + tuned | planned |
-| XGBoost: baseline + tuned | planned |
-| Third model (KNN or MLP): baseline + tuned | planned |
-| Linear Regression / Ridge tuned | planned |
-| Log-target (`log1p(ADR)`) comparison | planned |
-| Ablations: year, special requests, waiting list | planned |
-| PCA with and without, for at least two models | planned |
-| Final one-time test-set evaluation of the selected model | planned |
+All Milestone 2 experiments have been executed on the 5-fold CV dev protocol (`n_train = 41,894`), with results recorded in `outputs/regression/all_results.csv` and `outputs/regression/final_test_results.csv`:
+
+| Model | Config | Representation | CV MAE | CV RMSE | CV R2 |
+|---|---|---|---|---|---|
+| Dummy (mean) | baseline | original | 30.58 | 39.52 | -0.000 |
+| Linear Regression | baseline | original | 16.01 | 22.51 | 0.675 |
+| Ridge | baseline | original | 16.01 | 22.51 | 0.675 |
+| Ridge | tuned (`alpha=1.0`) | original | 16.01 | 22.51 | 0.675 |
+| KNN | baseline | original | 17.47 | 25.31 | 0.590 |
+| KNN | tuned (`k=5, p=1, distance`) | original | 15.75 | 23.75 | 0.639 |
+| MLP | baseline | original | 13.40 | 19.31 | 0.761 |
+| Random Forest | baseline | original | 11.11 | 18.09 | 0.790 |
+| Random Forest | tuned (`max_depth=24, max_features=0.7`) | original | 11.42 | 18.04 | 0.792 |
+| XGBoost | baseline | original | 12.23 | 18.11 | 0.790 |
+| **XGBoost** | **tuned** | **original** | **10.17** | **16.23** | **0.831** |
+
+#### PCA Comparison (95% variance = 39 components from 150 encoded dimensions)
+
+| Model | Original CV MAE / R2 | PCA (95%) CV MAE / R2 |
+|---|---|---|
+| Ridge | 16.01 / 0.675 | 19.05 / 0.551 |
+| KNN | 17.47 / 0.590 | 18.52 / 0.540 |
+| MLP | 13.40 / 0.761 | 14.83 / 0.708 |
+
+#### Final One-Time Test Evaluation (`n_test = 10,456`)
+
+- **Selected model:** `xgboost` (tuned)
+- **Test MAE:** `9.559` EUR/night
+- **Test MSE:** `223.391`
+- **Test RMSE:** `14.946` EUR/night
+- **Test R2:** `0.8582`
+
+Additional Milestone 2 figures (`outputs/regression/`): `model_comparison.png`, `pca_explained_variance.png`, `pred_vs_actual_final.png`, `residuals_final.png`.

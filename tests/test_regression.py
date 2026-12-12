@@ -93,10 +93,22 @@ def test_scaler_fitted_on_train_only(reg_cfg, raw_df):
 
 
 # ---------- pipeline ----------
-@pytest.mark.parametrize("model", ["dummy", "linear", "ridge", "random_forest"])
+@pytest.mark.parametrize("model", ["dummy", "linear", "ridge", "random_forest", "knn", "mlp"])
 def test_pipeline_fit_predict(reg_cfg, raw_df, y_synth, model):
-    params = {"n_estimators": 10} if model == "random_forest" else None
+    if model == "random_forest":
+        params = {"n_estimators": 10}
+    elif model == "mlp":
+        params = {"max_iter": 10, "hidden_layer_sizes": (16,)}
+    else:
+        params = None
     pipe = build_regression_pipeline(model, reg_cfg, params=params).fit(raw_df, y_synth)
+    pred = pipe.predict(raw_df)
+    assert pred.shape == (len(raw_df),) and np.isfinite(pred).all()
+
+
+def test_pca_pipeline_fit_predict(reg_cfg, raw_df, y_synth):
+    from src.regression.pca_experiment import build_pca_regression_pipeline
+    pipe = build_pca_regression_pipeline("ridge", reg_cfg, n_components=0.95, seed=42).fit(raw_df, y_synth)
     pred = pipe.predict(raw_df)
     assert pred.shape == (len(raw_df),) and np.isfinite(pred).all()
 
