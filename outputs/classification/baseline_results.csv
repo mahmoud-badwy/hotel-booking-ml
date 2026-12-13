@@ -1,3 +1,0 @@
-model,accuracy,precision,recall,f1,roc_auc,average_precision,cv_time_sec
-Majority-class (reference),0.699 +/- 0.000,0.000 +/- 0.000,0.000 +/- 0.000,0.000 +/- 0.000,0.500 +/- 0.000,0.301 +/- 0.000,2.0
-Logistic Regression (baseline),0.742 +/- 0.004,0.613 +/- 0.011,0.383 +/- 0.006,0.471 +/- 0.006,0.795 +/- 0.004,0.593 +/- 0.008,8.1

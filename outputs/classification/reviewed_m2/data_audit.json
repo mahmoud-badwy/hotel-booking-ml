@@ -1,0 +1,12 @@
+{
+  "deduplicated_rows": 53428,
+  "development_rows": 42742,
+  "development_positive": 12839,
+  "historical_holdout_rows": 10686,
+  "historical_holdout_positive": 3210,
+  "removed_development_rows": 0,
+  "holdout_rows_with_training_calendar_features": 10678,
+  "holdout_rows_with_identical_nonoutcome_snapshot": 103,
+  "related_booking_separation": "not established: customer/group identifiers absent",
+  "independent_final_test": "BLOCKED: historical holdout was already inspected"
+}
