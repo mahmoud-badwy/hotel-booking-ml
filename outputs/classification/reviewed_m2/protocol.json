@@ -65,5 +65,5 @@
   "reduction_selection": "exploratory only; original-feature candidates eligible for deployment",
   "test_status": "previously inspected; diagnostic only, independent final evaluation BLOCKED",
   "data_sha256": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
-  "code_sha256": "8b87e797cea8791901c1786b068d8fa1e26c8842b18b3a9a4cf944d8c216ee25"
+  "code_sha256": "ee179abf1ed0ffba7afbb377c79f0a6754e27772bcc16e506ec81c8415b893df"
 }

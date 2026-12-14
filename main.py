@@ -21,11 +21,14 @@ def _train(args):
 def _classification(args):
     import json
     import pandas as pd
-    from src.classification.final_m2 import MODEL_NAMES, folder, predict, run
+    from src.classification.models import MODEL_NAMES
+    from src.classification.predict import predict
+    from src.classification.report import folder
+    from src.classification.train import run_experiments
     from src.utils.config import load_config
 
     if args.action == "train":
-        run(args.model, args.n_jobs)
+        run_experiments(args.model, args.n_jobs)
     elif args.action == "analyze":
         from src.classification.analysis import analyze
         analyze()

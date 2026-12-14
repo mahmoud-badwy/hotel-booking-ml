@@ -6,7 +6,7 @@
 
 **Walk through the code**
 
-1. main.py reads the action. analysis.py summarizes development data. In final_m2.py, data checks the file and split. The same seed gives reproducible random choices.
+1. main.py reads the action. analysis.py summarizes development data. In src/classification/data.py, data checks the file and split. The same seed gives reproducible random choices.
 2. booking_dates subtracts LeadTime from arrival. For March 1, 2016 with a lead of one day the entry date is February 29. historical_inputs gives the same two fields entered in the demo.
 3. calendar_features extracts year, month and weekday and keeps IsRepeatedGuest. Year represents trend. Month and weekday represent seasonal and weekly patterns. A flag of 1 means a matching profile already existed. Whether it was linked immediately is uncertain.
 4. pipeline chains these steps. Scaling subtracts the training mean and divides by training standard deviation. One-hot encoding makes separate yes/no columns for months and weekdays. Unknown categories yield zeros. Invalid live dates or flags are rejected. No required model input was missing.
@@ -22,7 +22,31 @@
 
 **What remains uncertain?** Earlier experiments saw the holdout. Repeating or reshuffling those rows cannot undo that. We need unseen later bookings, event timestamps and anonymous group IDs. During discussion explain the shared loader, ADR regression goal and unsupervised clustering goal with your teammates. Use README commands for the demo.
 
-## How to explain the shorter training flow
+## Where to find each step
+
+Start with src/classification/train.py. run_experiments calls train for each family. The following paths are relative to src/classification unless they start with src/.
+
+| File | What to explain |
+|---|---|
+| data.py and analysis.py | Source checks, shared split and development statistics |
+| src/features/classification_features.py | Entry date reconstruction and calendar features |
+| src/preprocessing/classification_preprocessing.py | StandardScaler and OneHotEncoder |
+| pipeline.py | Joins feature creation, preprocessing, optional reduction and classifier |
+| models/logistic.py | Logistic regression settings |
+| models/random_forest.py | Random forest settings |
+| models/decision_tree.py | Decision tree settings |
+| models/__init__.py | Looks up the requested model |
+| baseline.py | Fits each fixed baseline and supports the preliminary CLI |
+| tune.py | Search spaces and GridSearchCV with F1 selection |
+| evaluate.py | Grouped folds and metric calculations |
+| pca_experiment.py | PCA and LDA comparisons |
+| plots.py | Variance curve and confusion matrices |
+| final_eval.py | Historical scoring, majority reference and overlap checks |
+| report.py | Result paths, JSON and code fingerprint |
+| predict.py | Validates new bookings and loads the selected pipeline |
+| final_m2.py | Preserves the old calendar_features import for earlier joblib files |
+
+## How to explain the training flow
 
 - The baseline pipeline already knows its settings. get_params() returns them with their full names. We look up those settings in the grid results to reuse their five scores.
 - The tuned rows stay in memory. CSV files are for viewing results. clone(original) keeps the winning settings and clears learned values so each new fold starts fresh.

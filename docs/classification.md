@@ -69,7 +69,7 @@ The fixed 90% target limits discarded variance to 10% while reducing width. Full
 
 ## Simplifications and verification
 
-One shared training pipeline replaces separate ADR-based cleaning and late-cohort logic. The fold-safe calendar transformer travels with each saved model. No unused SVM branch, file-driven candidate selection, redundant imputation, extra PCA target search or repeated fit for the original reduction comparison. Both CLI paths use the same input rules. Legacy classification outputs were retired. Team regression and clustering are preserved.
+Separate model files, baseline.py, tune.py and a shared preprocessing module feed one pipeline. This pipeline replaces separate ADR-based cleaning and late-cohort logic. The fold-safe calendar transformer travels with each saved model. No unused SVM branch, file-driven candidate selection, redundant imputation, extra PCA target search or repeated fit for the original reduction comparison. Both CLI paths use the same input rules. Legacy classification outputs were retired. Team regression and clustering are preserved.
 
 Run the README commands. The classification suite checks source labels, split reconstruction, date grouping, search summaries, malformed records, unseen categories, all nine saved evaluations, selection and fresh-process inference. 16 classification tests and 41 total repository tests passed with 14 Matplotlib dependency deprecation warnings. The test of saved scores reloads pipelines and rebuilds confusion counts and metrics. These checks validate computation only. See [the requirements audit](Audit.md) for outstanding work.
 

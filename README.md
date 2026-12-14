@@ -2,6 +2,8 @@
 
 [Team repository](https://github.com/mahmoud-badwy/hotel-booking-ml) Â· default branch snapshot 3dfb6ecf0f5dd8cf1da9ee9c910526898bb5d100. This branch contains the reviewed classification changes. Submitted milestone SHA unknown. Confirm it from the actual submission before claiming this is the submitted version.
 
+See [the classification file map](docs/Discussion.md#where-to-find-each-step). Training starts in src/classification/train.py. Fixed baseline fitting, tuning and preprocessing live in separate modules. Each grid includes its fixed baseline, so the baseline uses the matching CV scores and a separate full-development fit. The baseline settings are fixed before looking at scores.
+
 ## Reproduce in Windows PowerShell
 
 Extract Classification_Source.zip into a new folder. Start in that folder. H2.csv and the shared split are included. Use Python 3.11, 64-bit. These pins cover classification. The team's requirements.txt covers additional tasks.
