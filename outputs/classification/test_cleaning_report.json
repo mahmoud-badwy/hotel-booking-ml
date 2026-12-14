@@ -1,0 +1,7 @@
+{
+  "rows_before": 10686,
+  "dropped_invalid_target": 0,
+  "dropped_zero_guests": 32,
+  "dropped_zero_nights": 50,
+  "rows_after": 10604
+}

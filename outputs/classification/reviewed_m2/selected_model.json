@@ -1,0 +1,13 @@
+{
+  "artifact": "reviewed_random_forest_tuned",
+  "criterion": "largest tuned original-feature mean CV F1; stable model order breaks ties",
+  "cv_f1": 0.4633443841953543,
+  "parameters": {
+    "model__class_weight": "balanced",
+    "model__max_depth": 8,
+    "model__n_estimators": 50
+  },
+  "threshold": 0.5,
+  "scope": "IsCanceled for all H2 bookings after exact duplicate removal",
+  "independent_test": "BLOCKED: no untouched data supplied"
+}

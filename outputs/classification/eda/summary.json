@@ -1,0 +1,19 @@
+{
+  "basis": "Shared deduplicated DEV partition after classification row validity rules.",
+  "source_rows": 79330,
+  "source_columns": 31,
+  "clean_rows": 53428,
+  "dev_rows_before_classification_rules": 42742,
+  "dev_cleaning_report": {
+    "rows_before": 42742,
+    "dropped_invalid_target": 0,
+    "dropped_zero_guests": 122,
+    "dropped_zero_nights": 181,
+    "rows_after": 42439
+  },
+  "development_target_counts": {
+    "0": 29622,
+    "1": 12817
+  },
+  "development_positive_fraction": 0.3020099436838757
+}

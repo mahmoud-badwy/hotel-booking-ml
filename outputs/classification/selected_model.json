@@ -1,0 +1,12 @@
+{
+  "artifact": "decision_tree_tuned",
+  "model": "decision_tree",
+  "criterion": "highest mean dev CV F1",
+  "cv_f1": 0.6326056909705222,
+  "cv_roc_auc": 0.8052448448272997,
+  "parameters": {
+    "class_weight": "balanced",
+    "max_depth": 8,
+    "min_samples_leaf": 1
+  }
+}
