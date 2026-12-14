@@ -1,0 +1,99 @@
+# Task B (classification) settings, modeled after configs/regression.yaml and configs/clustering.yaml.
+target: IsCanceled
+
+prediction_point: >
+  Booking creation in the PMS (before any amendment, cancellation, or check-in).
+  Only information known at booking creation is allowed as a model input.
+
+cleaning:
+  min_guests: 1
+  min_nights: 1
+
+input_columns:
+  - LeadTime
+  - PreviousCancellations
+  - PreviousBookingsNotCanceled
+  - ArrivalDateWeekNumber
+  - ArrivalDateDayOfMonth
+  - StaysInWeekendNights
+  - StaysInWeekNights
+  - Adults
+  - Children
+  - Babies
+  - IsRepeatedGuest
+  - Company
+  - ArrivalDateMonth
+  - Meal
+  - Country
+  - MarketSegment
+  - DistributionChannel
+  - ReservedRoomType
+  - DepositType
+  - Agent
+  - CustomerType
+
+forbidden:
+  - IsCanceled
+  - ReservationStatus
+  - ReservationStatusDate
+  - AssignedRoomType
+  - BookingChanges
+  - ADR
+  - RequiredCarParkingSpaces
+  - TotalOfSpecialRequests
+  - DaysInWaitingList
+  - ArrivalDateYear
+
+features:
+  skewed_numeric:
+    - LeadTime
+    - PreviousCancellations
+    - PreviousBookingsNotCanceled
+  numeric:
+    - ArrivalDateWeekNumber
+    - ArrivalDateDayOfMonth
+    - StaysInWeekendNights
+    - StaysInWeekNights
+    - Adults
+    - Children
+    - Babies
+    - IsRepeatedGuest
+    - HasCompany
+  categorical:
+    - ArrivalDateMonth
+    - Meal
+    - Country
+    - MarketSegment
+    - DistributionChannel
+    - ReservedRoomType
+    - DepositType
+    - Agent
+    - CustomerType
+
+preprocessing:
+  min_frequency: 0.01
+
+baseline_models:
+  - dummy
+  - logistic
+
+tuning:
+  metric: f1
+  n_trials: 30
+  logistic:
+    C:
+      type: float
+      low: 0.001
+      high: 100.0
+      log: true
+    penalty: [l1, l2]
+    class_weight: [null, balanced]
+    solver: liblinear
+  random_forest:
+    n_estimators: [50, 100]
+    max_depth: [null, 8]
+    class_weight: [null, balanced]
+  decision_tree:
+    max_depth: [null, 4, 8]
+    min_samples_leaf: [1, 10]
+    class_weight: [null, balanced]

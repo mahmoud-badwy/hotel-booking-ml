@@ -1,0 +1,22 @@
+{
+  "model": "logistic",
+  "best_params": {
+    "penalty": "l1",
+    "C": 65.26202632343644,
+    "class_weight": "balanced"
+  },
+  "best_cv_f1": 0.6154653462040041,
+  "n_trials": 30,
+  "search_space": {
+    "C": "loguniform[0.001,100.0]",
+    "penalty": [
+      "l1",
+      "l2"
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ],
+    "solver": "liblinear"
+  }
+}
