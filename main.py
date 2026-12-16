@@ -64,7 +64,7 @@ def main():
     train = sub.add_parser("train", help="train / evaluate models")
     train.add_argument("--task", required=True, choices=["regression", "classification", "clustering"])
     train.add_argument("--model", default="baseline",
-                       help="regression: dummy|linear|ridge|random_forest|xgboost|baseline|all; clustering: baseline|kmeans; classification: baseline|dummy|logistic|random_forest|decision_tree|all")
+                       help="regression: dummy|linear|ridge|random_forest|xgboost|baseline|all; clustering: all|baseline; classification: baseline|dummy|logistic|random_forest|decision_tree|all")
     train.add_argument("--n-jobs", type=int, default=1)
     train.set_defaults(func=_train)
 

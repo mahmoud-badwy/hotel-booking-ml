@@ -1,132 +1,200 @@
-"""Run the reproducible Milestone 1 clustering baseline."""
+"""Complete, standalone H2 clustering experiment and reproducible outputs."""
 import hashlib
 import json
 import platform
-import time
+from pathlib import Path
+from time import perf_counter
+
+import joblib
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import sklearn
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
-from sklearn.metrics import silhouette_score, davies_bouldin_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer
 from threadpoolctl import threadpool_limits
-from src.clustering.data import load_data, make_features, NUMERIC, CATEGORICAL, SOURCE_FEATURES, URL
+
+from src.clustering.data import (CATEGORICAL, NUMERIC, INPUT_COLUMNS, audit,
+                                 load_h2, make_features)
+from src.clustering.experiments import ALGORITHMS, BASELINES, fit_model, internal_scores, search
+from src.clustering.plots import (hierarchy_dendrogram, input_distributions,
+                                  pca_plots, search_plot)
 from src.clustering.preprocessing import build_preprocessor
-from src.artifacts.saver import save_artifact
+from src.clustering.report import write_report
 from src.utils.config import load_config, load_yaml, resolve
 
-def run(model='baseline', n_jobs=1, save_artifacts=True):
-    """Run the clustering baseline using the shared project layout."""
-    with threadpool_limits(limits=max(1, n_jobs)):
-        return _run(model, save_artifacts)
+
+def _profiles(features: pd.DataFrame, labels: np.ndarray, out: Path):
+    profile = features.copy()
+    profile["cluster"] = labels
+    sizes = profile.groupby("cluster").size().rename("count").to_frame()
+    sizes["percent"] = sizes["count"] / len(profile) * 100
+    sizes.to_csv(out / "cluster_sizes.csv")
+    numeric = profile.groupby("cluster")[NUMERIC].agg(["mean", "median"])
+    numeric.to_csv(out / "cluster_numeric_profiles.csv")
+    category_rows = []
+    summary_rows = []
+    for cluster in sizes.index:
+        row = {"cluster": int(cluster), "count": int(sizes.loc[cluster, "count"]),
+               "percent": round(float(sizes.loc[cluster, "percent"]), 1)}
+        for column in NUMERIC:
+            row[f"median_{column}"] = float(numeric.loc[cluster, (column, "median")])
+        group = profile[profile.cluster == cluster]
+        for column in CATEGORICAL:
+            frequencies = group[column].fillna("Missing").value_counts(normalize=True)
+            row[f"top_{column}"] = f"{frequencies.index[0]} ({frequencies.iloc[0]:.1%})"
+            for category, fraction in frequencies.items():
+                category_rows.append({"cluster": int(cluster), "feature": column,
+                                      "category": category, "proportion": float(fraction)})
+        summary_rows.append(row)
+    pd.DataFrame(category_rows).to_csv(out / "cluster_categorical_profiles.csv", index=False)
+    summary = pd.DataFrame(summary_rows)
+    summary.to_csv(out / "cluster_profiles.csv", index=False)
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.bar(sizes.index.astype(str), sizes["percent"], color="#246f91")
+    ax.set(xlabel="Cluster", ylabel="Share of profiled bookings (%)")
+    fig.tight_layout()
+    fig.savefig(out / "cluster_sizes.png", dpi=160)
+    plt.close(fig)
+    return summary
 
 
-def _run(model, save_artifacts):
-    if model not in ('baseline', 'kmeans'):
-        raise ValueError(f'Unknown clustering model: {model}')
+def _outlier_summary(features: pd.DataFrame):
+    rows = []
+    for column in NUMERIC:
+        values = features[column]
+        q1, q3 = values.quantile([0.25, 0.75])
+        iqr = q3 - q1
+        rows.append({"feature": column, "missing": int(values.isna().sum()),
+                     "skewness": float(values.skew()), "p01": float(values.quantile(0.01)),
+                     "median": float(values.median()), "p99": float(values.quantile(0.99)),
+                     "max": float(values.max()),
+                     "iqr_flag_count": int(((values < q1 - 1.5 * iqr)
+                                             | (values > q3 + 1.5 * iqr)).sum())})
+    return pd.DataFrame(rows)
+
+
+def run(model="all", n_jobs=1):
+    """Execute all three families; `baseline` is an alias for the full workflow."""
+    if model not in ("all", "baseline"):
+        raise ValueError("Clustering model must be 'all' or 'baseline'")
+    if n_jobs < 1:
+        raise ValueError("n_jobs must be positive")
+    with threadpool_limits(limits=n_jobs):
+        return _run()
+
+
+def _run():
     cfg = load_config()
-    config = {'seed': cfg['project']['seed'], **load_yaml('configs/clustering.yaml')}
-    for key in ['n_clusters', 'n_init', 'max_iter', 'silhouette_sample_size', 'plot_sample_size']:
-        if type(config[key]) is not int or config[key] < 1:
-            raise ValueError(f'{key} must be a positive integer')
-    if not 2 <= config['n_clusters'] < config['silhouette_sample_size']:
-        raise ValueError('Require 2 <= n_clusters < silhouette_sample_size')
-    out = resolve(cfg['paths']['outputs_dir']) / 'clustering'
+    settings = {"seed": cfg["project"]["seed"], **load_yaml("configs/clustering.yaml")}
+    if not 2 <= min(settings["k_values"]) <= max(settings["k_values"]) < settings["silhouette_rows"] < settings["search_rows"]:
+        raise ValueError("Invalid clustering sample sizes or k search space")
+    if settings["dendrogram_rows"] > settings["search_rows"]:
+        raise ValueError("Dendrogram rows must fit inside search rows")
+    out = resolve(cfg["paths"]["outputs_dir"]) / "clustering"
     out.mkdir(parents=True, exist_ok=True)
-    df = load_data(cfg)
-    if len(df) <= config['n_clusters']:
-        raise ValueError('Not enough rows for the configured cluster count')
-    x = make_features(df)
-    audit = pd.DataFrame({'dtype': df.dtypes.astype(str), 'missing': df.isna().sum(),
-                          'unique_nonmissing': df.nunique()})
-    audit.to_csv(out / 'data_audit.csv', index_label='feature')
-    df.select_dtypes(include='number').describe().T.to_csv(out / 'numeric_summary.csv')
-    quality = {
-        'rows': len(df), 'source_columns': len(df.columns),
-        'duplicate_rows_after_string_cleanup': int(df.duplicated().sum()),
-        'zero_nights_rows': int(x.TotalNights.eq(0).sum()),
-        'zero_known_guests_rows': int(df[['Adults', 'Children', 'Babies']].sum(axis=1, min_count=3).eq(0).sum()),
-        'missing_children_rows': int(df.Children.isna().sum()),
-        'rows_removed': 0,
-    }
-    (out / 'data_quality.json').write_text(json.dumps(quality, indent=2))
-    fig, axes = plt.subplots(2, 3, figsize=(12, 7))
-    for ax, col in zip(axes.flat, NUMERIC):
-        ax.hist(x[col].dropna(), bins=40, color='#287c8e')
-        ax.set(title=col, ylabel='Bookings')
-    axes.flat[-1].bar(CATEGORICAL, [x[c].nunique() for c in CATEGORICAL], color='#287c8e')
-    axes.flat[-1].tick_params(axis='x', rotation=25)
-    axes.flat[-1].set_title('Categorical cardinality')
-    fig.suptitle('Input distributions before preprocessing'); fig.tight_layout()
-    fig.savefig(out / 'feature_distributions.png', dpi=160); plt.close(fig)
-    prep = build_preprocessor()
-    t0 = time.perf_counter()
-    z = prep.fit_transform(x)
-    prep_time = time.perf_counter() - t0
-    model = KMeans(n_clusters=config['n_clusters'], random_state=config['seed'],
-                   n_init=config['n_init'], max_iter=config['max_iter'], init='k-means++')
-    t0 = time.perf_counter(); labels = model.fit_predict(z)
-    fit_time = time.perf_counter() - t0
-    sample = np.sort(np.random.default_rng(config['seed']).choice(len(z), min(config['silhouette_sample_size'],len(z)), replace=False))
-    pd.DataFrame({'source_row_0based': sample}).to_csv(out / 'silhouette_sample_rows.csv', index=False)
-    metrics = {'algorithm': 'KMeans', 'configuration': 'untuned_baseline', **config,
-               'rows_fit': len(z), 'transformed_features': z.shape[1],
-               'silhouette': float(silhouette_score(z[sample], labels[sample])),
-               'silhouette_rows': len(sample),
-               'davies_bouldin': float(davies_bouldin_score(z, labels)),
-               'inertia': float(model.inertia_), 'iterations': int(model.n_iter_),
-               'preprocessing_seconds': prep_time, 'model_fit_seconds': fit_time}
-    (out / 'metrics.json').write_text(json.dumps(metrics, indent=2))
-    pd.DataFrame([metrics]).to_csv(out / 'metrics.csv', index=False)
-    pd.DataFrame({'source_row_0based': np.arange(len(df)), 'cluster': labels}).to_csv(out / 'cluster_assignments.csv', index=False)
-    profile = x.assign(cluster=labels)
-    sizes = profile.groupby('cluster').size().rename('count').to_frame()
-    sizes['percent'] = sizes['count'] / len(x) * 100
-    sizes.to_csv(out / 'cluster_sizes.csv')
-    numeric = profile.groupby('cluster')[NUMERIC].agg(['mean', 'median'])
-    numeric.to_csv(out / 'cluster_numeric_profiles.csv')
-    cat_rows = []
-    for c in CATEGORICAL:
-        table = pd.crosstab(profile.cluster, profile[c].fillna('Missing'), normalize='index')
-        for cluster in table.index:
-            for value in table.columns:
-                cat_rows.append({'cluster': int(cluster), 'feature': c, 'category': value, 'proportion': float(table.loc[cluster,value])})
-    cats = pd.DataFrame(cat_rows); cats.to_csv(out / 'cluster_categorical_profiles.csv', index=False)
-    pca = PCA(n_components=2, svd_solver='full')
-    coordinates = pca.fit_transform(z)  # Visualization only; K-Means used all transformed features.
-    plot_rows = np.random.default_rng(config['seed']).choice(len(z), min(config['plot_sample_size'],len(z)), replace=False)
-    variance = pca.explained_variance_ratio_
-    fig, ax = plt.subplots(figsize=(9,6))
-    for c in sorted(sizes.index):
-        ids = plot_rows[labels[plot_rows] == c]
-        ax.scatter(coordinates[ids,0], coordinates[ids,1], s=6, alpha=.3, label=f'Cluster {c}')
-    ax.set(xlabel=f'PC1 ({variance[0]:.1%})', ylabel=f'PC2 ({variance[1]:.1%})',
-           title=f'Untuned K-Means: PCA display only | {len(plot_rows):,} sampled bookings')
-    ax.legend(markerscale=3); fig.tight_layout(); fig.savefig(out / 'clusters_pca.png', dpi=170); plt.close(fig)
-    fig, ax = plt.subplots(figsize=(7,4)); ax.bar(sizes.index.astype(str), sizes['percent'], color='#287c8e')
-    ax.set(xlabel='Cluster', ylabel='Share of bookings (%)', title='Baseline cluster sizes')
-    fig.tight_layout(); fig.savefig(out / 'cluster_sizes.png', dpi=160); plt.close(fig)
-    manifest = {'source_url': URL, 'sha256': hashlib.sha256(resolve(cfg['paths']['raw_data']).read_bytes()).hexdigest(),
-                'python': platform.python_version(), 'numpy': np.__version__, 'pandas': pd.__version__,
-                'scikit_learn': sklearn.__version__, 'matplotlib': matplotlib.__version__,
-                'pca_explained_variance_ratio': variance.tolist(), 'configuration': config,
-                'feature_names': prep.get_feature_names_out().tolist()}
-    (out / 'run_manifest.json').write_text(json.dumps(manifest, indent=2))
-    from src.clustering.diagnostics import diagnose
-    diagnose(x, z, labels, sample, config, out)
-    from src.clustering.report import write_report
-    write_report(out, metrics, quality, sizes, numeric, cats, variance)
-    if save_artifacts:
-        save_artifact(Pipeline([('features', FunctionTransformer(make_features)), ('preprocessor', prep), ('kmeans', model)]),
-                      'clustering', 'kmeans_baseline', metadata={'input_columns': SOURCE_FEATURES, 'seed': config['seed'], 'metrics': metrics}, cfg=cfg)
-        save_artifact(pca, 'clustering', 'visualization_pca', cfg=cfg)
-    print(json.dumps(metrics, indent=2))
-    return metrics
+    frame = load_h2()
+    features = make_features(frame)
+    data_audit, quality = audit(frame, features)
+    data_audit.to_csv(out / "data_audit.csv", index_label="feature")
+    frame.select_dtypes(include="number").describe().T.to_csv(out / "numeric_summary.csv")
+    _outlier_summary(features).to_csv(out / "input_outlier_summary.csv", index=False)
+    (out / "data_quality.json").write_text(json.dumps(quality, indent=2), encoding="utf-8")
+    input_distributions(features, out / "feature_distributions.png")
 
-if __name__ == '__main__':
-    run()
+    preprocessor = build_preprocessor()
+    values = preprocessor.fit_transform(features)
+    if not np.isfinite(values).all():
+        raise ValueError("Nonfinite values after clustering preprocessing")
+    rng = np.random.default_rng(settings["seed"])
+    sample_idx = np.sort(rng.choice(len(values), settings["search_rows"], replace=False))
+    score_idx = np.sort(rng.choice(len(sample_idx), settings["silhouette_rows"], replace=False))
+    pd.DataFrame({"source_row_0based": sample_idx,
+                  "used_for_silhouette": np.isin(np.arange(len(sample_idx)), score_idx)})\
+        .to_csv(out / "search_sample_rows.csv", index=False)
+    subset = values[sample_idx]
+
+    searches, tuned_params = [], {}
+    for algorithm in ALGORITHMS:
+        print(f"[clustering search] {algorithm}", flush=True)
+        table, params = search(algorithm, subset, score_idx, settings["k_values"],
+                               settings["seed"], settings["min_cluster_percent"])
+        searches.append(table)
+        tuned_params[algorithm] = params
+    search_table = pd.concat(searches, ignore_index=True)
+    search_table.to_csv(out / "search_results.csv", index=False)
+    search_plot(search_table, out / "search_silhouette.png")
+
+    final_rows = []
+    fitted = {}
+    artifact_dir = resolve(cfg["paths"]["artifacts_dir"]) / "clustering"
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    for algorithm in ALGORITHMS:
+        for stage, params in (("baseline", BASELINES[algorithm]),
+                              ("tuned", tuned_params[algorithm])):
+            fit_values = subset if algorithm == "agglomerative" else values
+            print(f"[clustering fit] {algorithm} {stage} {params}", flush=True)
+            started = perf_counter()
+            estimator, labels = fit_model(algorithm, params, fit_values, settings["seed"])
+            elapsed = perf_counter() - started
+            eval_labels = labels if algorithm == "agglomerative" else labels[sample_idx]
+            scores = internal_scores(subset, eval_labels, score_idx)
+            final_rows.append({"algorithm": algorithm, "stage": stage,
+                               "parameters": json.dumps(params, sort_keys=True),
+                               "fit_rows": len(fit_values), "evaluation_rows": len(subset),
+                               "silhouette_rows": len(score_idx), **scores,
+                               "fit_seconds": elapsed,
+                               "bic": float(estimator.bic(fit_values)) if algorithm == "gmm" else np.nan,
+                               "inertia": float(estimator.inertia_) if algorithm == "kmeans" else np.nan})
+            fitted[(algorithm, stage)] = (estimator, labels)
+            if algorithm != "agglomerative":
+                pipeline = Pipeline([("features", FunctionTransformer(make_features)),
+                                     ("preprocessor", preprocessor),
+                                     ("model", estimator)])
+                joblib.dump(pipeline, artifact_dir / f"{algorithm}_{stage}.joblib")
+    comparison = pd.DataFrame(final_rows)
+    comparison.to_csv(out / "comparison.csv", index=False)
+    eligible = comparison[(comparison.stage == "tuned")
+                          & (comparison.fit_rows == len(frame))
+                          & (comparison.smallest_cluster_percent >= settings["min_cluster_percent"])
+                          & comparison.silhouette.notna()]
+    if eligible.empty:
+        raise ValueError("No full-cohort tuned model met the cluster-size rule")
+    selected_row = eligible.sort_values(["silhouette", "davies_bouldin"],
+                                        ascending=[False, True]).iloc[0]
+    selected = {"algorithm": selected_row.algorithm, "stage": "tuned",
+                "parameters": tuned_params[selected_row.algorithm]}
+    (out / "selected_model.json").write_text(json.dumps(selected, indent=2), encoding="utf-8")
+    selected_estimator, selected_labels = fitted[(selected_row.algorithm, "tuned")]
+    profile_features = (features.iloc[sample_idx].reset_index(drop=True)
+                        if selected_row.algorithm == "agglomerative" else features)
+    assignments_idx = (sample_idx if selected_row.algorithm == "agglomerative"
+                       else np.arange(len(frame)))
+    pd.DataFrame({"source_row_0based": assignments_idx,
+                  "cluster": selected_labels}).to_csv(out / "cluster_assignments.csv", index=False)
+    profiles = _profiles(profile_features, selected_labels, out)
+
+    pca = PCA(svd_solver="full").fit(values)
+    eval_selected_labels = (selected_labels if selected_row.algorithm == "agglomerative"
+                            else selected_labels[sample_idx])
+    pca_plots(pca, pca.transform(subset)[:, :2], eval_selected_labels, out)
+    dendro_linkage = tuned_params["agglomerative"]["linkage"]
+    hierarchy_dendrogram(subset[:settings["dendrogram_rows"]], dendro_linkage,
+                          out / "hierarchical_dendrogram.png")
+    joblib.dump(preprocessor, artifact_dir / "preprocessor.joblib")
+    joblib.dump(pca, artifact_dir / "visualization_pca.joblib")
+    joblib.dump(fitted[("agglomerative", "tuned")][0], artifact_dir / "agglomerative_tuned.joblib")
+    manifest = {"sha256": hashlib.sha256(resolve(cfg["paths"]["raw_data"]).read_bytes()).hexdigest(),
+                "python": platform.python_version(), "numpy": np.__version__,
+                "pandas": pd.__version__, "scikit_learn": sklearn.__version__,
+                "settings": settings, "transformed_features": int(values.shape[1]),
+                "feature_names": preprocessor.get_feature_names_out().tolist(),
+                "input_columns": INPUT_COLUMNS, "selected": selected}
+    (out / "run_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    write_report(out, quality, search_table, comparison, selected, profiles,
+                 pca, settings, manifest)
+    print(f"[clustering] selected {selected} -> {out}")
+    return comparison

@@ -1,0 +1,8 @@
+{
+  "algorithm": "kmeans",
+  "stage": "tuned",
+  "parameters": {
+    "n_clusters": 2,
+    "n_init": 10
+  }
+}

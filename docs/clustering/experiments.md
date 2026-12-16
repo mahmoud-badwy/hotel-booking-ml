@@ -1,0 +1,7 @@
+# `src/clustering/experiments.py`
+
+This module implements the three **actually tested** families: K-Means, agglomerative clustering and Gaussian mixtures. `BASELINES` fixes four clusters per family before search. `candidates` creates deterministic grids: k from the configured values for each family, three hierarchical linkages, and two GMM covariance forms. `fit_model` runs one estimator and returns labels. `internal_scores` measures silhouette on a fixed subset and Davies–Bouldin on the whole search cohort, plus minimum cluster size. `search` chooses the highest silhouette among candidates whose smallest cluster meets the configured fraction, with Davies–Bouldin as the tie breaker.
+
+K-Means is suitable for full-H2 fitting and easy centroid interpretation, but assumes roughly compact groups. Agglomerative clustering provides hierarchical structure and a dendrogram, but full-H2 fitting is costly. GMM models soft component membership and covariance, but components need not be meaningful customer types. GMM BIC is recorded as a model-specific diagnostic; it is not used as a cross-family score. See the [scikit-learn clustering guide](https://scikit-learn.org/stable/modules/clustering.html) and [Gaussian mixture guide](https://scikit-learn.org/stable/modules/mixture.html).
+
+DBSCAN was listed as a possible candidate in the course specification but was **not run**. No results or claims are invented for it. The three implemented families satisfy the minimum requirement.

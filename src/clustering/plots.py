@@ -1,0 +1,78 @@
+"""Figures for the unsupervised experiment, written without a notebook."""
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from scipy.cluster.hierarchy import dendrogram, linkage
+
+from src.clustering.data import NUMERIC
+
+
+def input_distributions(features: pd.DataFrame, path):
+    fig, axes = plt.subplots(1, len(NUMERIC), figsize=(16, 3.5))
+    for ax, column in zip(axes, NUMERIC):
+        ax.hist(features[column].dropna(), bins=35, color="#246f91")
+        ax.set_title(column)
+        ax.set_ylabel("Bookings")
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def search_plot(search_table: pd.DataFrame, path):
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4))
+    for ax, algorithm in zip(axes, ("kmeans", "agglomerative", "gmm")):
+        subset = search_table[search_table.algorithm == algorithm]
+        grouping = (subset.get("linkage") if algorithm == "agglomerative"
+                    else subset.get("covariance_type") if algorithm == "gmm"
+                    else None)
+        if grouping is None:
+            ax.plot(subset.n_clusters, subset.silhouette, marker="o", label="K-Means")
+        else:
+            for kind in sorted(grouping.dropna().unique()):
+                rows = subset[grouping == kind]
+                ax.plot(rows.n_clusters, rows.silhouette, marker="o", label=kind)
+        ax.set(title=algorithm, xlabel="Number of clusters", ylabel="Silhouette")
+        ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
+def pca_plots(pca, coordinates: np.ndarray, labels: np.ndarray, out):
+    cumulative = np.cumsum(pca.explained_variance_ratio_)
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.plot(np.arange(1, len(cumulative) + 1), cumulative, marker=".")
+    ax.axhline(0.9, linestyle="--", color="black", label="90% variance")
+    ax.set(xlabel="Principal components", ylabel="Cumulative explained variance",
+           ylim=(0, 1.02))
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(out / "pca_explained_variance.png", dpi=160)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(8, 6))
+    for cluster in np.unique(labels):
+        match = labels == cluster
+        ax.scatter(coordinates[match, 0], coordinates[match, 1], s=8,
+                   alpha=0.45, label=f"Cluster {cluster}")
+    ax.set(xlabel=f"PC1 ({pca.explained_variance_ratio_[0]:.1%})",
+           ylabel=f"PC2 ({pca.explained_variance_ratio_[1]:.1%})",
+           title="Selected clustering, PCA display only")
+    ax.legend(markerscale=2, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(out / "clusters_pca.png", dpi=170)
+    plt.close(fig)
+
+
+def hierarchy_dendrogram(values: np.ndarray, linkage_name: str, path):
+    """Show a readable fixed subset; never claim this is the full 79k tree."""
+    tree = linkage(values, method=linkage_name, metric="euclidean")
+    fig, ax = plt.subplots(figsize=(12, 5))
+    dendrogram(tree, ax=ax, no_labels=True, color_threshold=None)
+    ax.set(title=f"Hierarchical dendrogram ({len(values)} sampled bookings, {linkage_name})",
+           xlabel="Sampled bookings", ylabel="Merge distance")
+    fig.tight_layout()
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
