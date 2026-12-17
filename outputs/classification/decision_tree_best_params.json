@@ -1,0 +1,25 @@
+{
+  "model": "decision_tree",
+  "best_params": {
+    "class_weight": "balanced",
+    "max_depth": 8,
+    "min_samples_leaf": 1
+  },
+  "best_cv_f1": 0.6326056909705222,
+  "n_trials": 12,
+  "search_space": {
+    "max_depth": [
+      null,
+      4,
+      8
+    ],
+    "min_samples_leaf": [
+      1,
+      10
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ]
+  }
+}

@@ -1,43 +1,29 @@
-import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
+"""Build the complete Task B pipeline: feature engineering + preprocessing + model."""
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from src.classification.feature_sets import TARGETS, get_feature_columns
-
-
-def make_xy(df: pd.DataFrame, task: str):
-    """Select the feature columns and the target for a task."""
-    numeric, categorical = get_feature_columns(task)
-    X = df[numeric + categorical].copy()
-    y = df[TARGETS[task]].copy()
-    return X, y
+from src.classification.models import get_model, needs_scaling
+from src.preprocessing.classification_preprocessing import build_classification_preprocessor
 
 
-def build_preprocessor(task: str) -> ColumnTransformer:
-    """Unfitted preprocessing pipeline: impute + scale numeric, impute + one-hot categorical."""
-    numeric, categorical = get_feature_columns(task)
+def build_classification_pipeline(
+    model_name: str = "logistic",
+    cls_cfg: dict | None = None,
+    seed: int = 42,
+    params: dict | None = None,
+    scale: bool | None = None,
+    reduction=None,
+    classifier=None,
+) -> Pipeline:
+    """One object going from raw booking-form columns to predicted cancellation.
 
-    numeric_pipe = Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("scaler", StandardScaler()),
+    Saving this single object guarantees inference uses identical preprocessing.
+    """
+    if classifier is None:
+        classifier = get_model(model_name, seed=seed, **(params or {}))
+    use_scale = needs_scaling(model_name) if scale is None else scale
+
+    return Pipeline([
+        ("preprocessor", build_classification_preprocessor(cls_cfg, scale=use_scale)),
+        ("reduction", reduction if reduction is not None else "passthrough"),
+        ("model", classifier),
     ])
-    categorical_pipe = Pipeline([
-        ("imputer", SimpleImputer(strategy="most_frequent")),
-        ("onehot", OneHotEncoder(
-            handle_unknown="infrequent_if_exist",
-            min_frequency=0.01,
-            sparse_output=False,
-        )),
-    ])
-
-    preprocessor = ColumnTransformer(
-        transformers=[
-            ("num", numeric_pipe, numeric),
-            ("cat", categorical_pipe, categorical),
-        ],
-        verbose_feature_names_out=False,
-    )
-    preprocessor.set_output(transform="pandas")
-    return preprocessor
