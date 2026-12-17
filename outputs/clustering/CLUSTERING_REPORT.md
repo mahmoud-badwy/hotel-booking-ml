@@ -1,111 +1,79 @@
-﻿# Milestone 1: Clustering progress report
+# H2 booking clustering: complete experiment report
 
-## Scope and objective
+## Scope and source
 
-Discover descriptive segments of City Hotel booking records based on lead time, stay duration, party composition, meal, booking channel segment, customer type and reserved room. Rows are bookings, not verified unique customers. This report covers the clustering contribution only; regression/classification baselines and the complete team progress report remain team responsibilities.
+This is a reproducible, **unsupervised** segmentation of the 79,330 City Hotel booking snapshots. It covers the clustering requirements in Sections 6, 9-12, 16-17 and 19 of the supplied CSE382 project specification. The application and the separate supervised PCA/LDA comparisons belong to the team integration work.
 
-The analysis is retrospective segmentation of the published booking snapshots, using a conservative subset of non-outcome attributes. The dataset paper describes extraction relative to the day before arrival, using change logs where available. This is **not a verified booking-creation-time dataset**. Booking attributes may have been amended; the original initial values cannot be recovered from this CSV. No prospective performance or causal claim is made.
+The original [dataset paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/) documents the H2 schema and warns that published fields combine booking records with derived or changed information. The input SHA-256 is `6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4`. The run uses seed 42; software versions and the exact search space are in `run_manifest.json`.
 
-## Data verification and EDA
+## Data understanding and treatment
 
-The input has 79,330 rows and 31 source columns, matching H2. Original source names are retained. String whitespace is stripped and literal NULL/empty strings become missing values, including padded agency/company IDs. See `data_audit.csv` for types, missingness and cardinalities, `numeric_summary.csv` for ranges and distributions, and `feature_distributions.png` for the clustering inputs.
+The input has 79,330 rows and 31 source columns. Text whitespace and the literal `NULL`/empty markers are normalized to missing values. The 25,902 exact duplicate rows are retained: identical anonymized records do not prove that two bookings are the same transaction. No row is removed. 4 `Children` values are missing and median-imputed inside the clustering preprocessor. There are 331 zero-night bookings and 167 rows with zero known guests; these are retained and disclosed.
 
-There are 25,902 duplicate rows after string cleanup. They are retained because identical anonymized attributes do not establish duplicate booking identities. There are 331 zero-night records and 167 records whose known adult/child/baby counts sum to zero. These are retained and flagged rather than silently discarded. Their business meaning is uncertain, and sensitivity analysis is planned. The 4 missing Children values are median-imputed. No rows are filtered using cancellation, status, price, or final outcome. Extreme nonnegative values remain; log transforms temper their distance influence. Negative model-input counts/durations cause an explicit error.
+`data_audit.csv` records data types, missingness and cardinality for every source field; `numeric_summary.csv`, `input_outlier_summary.csv`, and the following figure document ranges, skew and unusual values. IQR outlier flags are diagnostics, not automatic deletion rules.
 
-## Feature decisions and preliminary leakage audit
+![Input distributions](feature_distributions.png)
 
-| Source columns | Decision and reason |
-|---|---|
-| LeadTime | Include: booking lead-time pattern; log-transformed and scaled. Arrival amendments can affect the recorded value. |
-| StaysInWeekendNights, StaysInWeekNights | Sum into TotalNights; exclude component columns to avoid counting duration twice. Published values may reflect amended plans. |
-| Adults, Children, Babies | Include party composition; counts may have been amended. |
-| Meal | Include requested package; map Undefined to SC (both no meal package per paper). |
-| MarketSegment | Include booking segment; encode nominal categories. |
-| CustomerType | Include booking relationship/type; nominal encoding. |
-| ReservedRoomType | Include reserved product; nominal encoding; room codes are not ordered quality levels. |
-| IsCanceled, ReservationStatus, ReservationStatusDate | Exclude: final outcome/status and status timing. Never passed to preprocessing, clustering, scoring, parameter selection, or cluster naming. |
-| ADR | Exclude: financial transaction-derived measure; avoid outcome/price-driven segments and questionable early availability. |
-| AssignedRoomType, BookingChanges, DaysInWaitingList | Exclude operational allocation and lifecycle progression information. |
-| DepositType | Exclude: the paper derives it from payments before arrival/cancellation; it is not safely treated as the initial booking's deposit policy. |
-| RequiredCarParkingSpaces, TotalOfSpecialRequests | Exclude conservative baseline: requests may accumulate/change and original timing is not available. |
-| Country, Agent, Company | Exclude high-cardinality geography/identifier fields to keep distances and interpretation manageable. Numeric-looking IDs are never treated as magnitudes. |
-| DistributionChannel | Exclude to avoid giving correlated channel information extra weight alongside MarketSegment. |
-| ArrivalDateYear, ArrivalDateMonth, ArrivalDateWeekNumber, ArrivalDateDayOfMonth | Exclude from this behavior-focused baseline to avoid calendar-driven segmentation; seasonal analysis can be added separately. |
-| IsRepeatedGuest, PreviousCancellations, PreviousBookingsNotCanceled | Exclude from this compact baseline, avoiding sparse historical behavior dominating distance. Prior history is not inherently a current-outcome leak, but its availability would need review before inclusion. |
+## Feature selection and leakage audit
 
-This accounts for all 31 source columns. The explicit input allowlist is in `src/clustering/data.py`. Correlation with an outcome is not itself proof of leakage; the concern is semantic meaning and availability. Selected snapshots still have timing limitations, disclosed above.
+The input allowlist contains `LeadTime`, `StaysInWeekendNights`, `StaysInWeekNights`, `Adults`, `Children`, `Babies`, `Meal`, `MarketSegment`, `CustomerType`, and `ReservedRoomType`. The two stay fields are summed into `TotalNights` and then removed to avoid counting duration twice. `Undefined` meal is grouped with `SC` (no meal package). These fields describe travel planning, product choice and party composition. The analysis is retrospective: the published snapshot may not equal the exact state when the booking first entered the PMS, so clusters are **not** claimed to be valid prospective customer predictions.
 
-## Reusable preprocessing and experimental protocol
+`IsCanceled`, `ReservationStatus`, `ReservationStatusDate`, and `ADR` never enter feature construction, preprocessing, scoring, tuning, PCA, or cluster naming. `AssignedRoomType`, `BookingChanges`, `DaysInWaitingList`, and `DepositType` are excluded because allocation, lifecycle changes or derived payment states may reflect events after initial booking. `RequiredCarParkingSpaces` and `TotalOfSpecialRequests` are excluded because their original timing cannot be verified. `Country`, `Agent`, and `Company` are excluded to avoid high-cardinality or identifier-driven distances. `DistributionChannel` overlaps with `MarketSegment`; calendar fields and sparse prior-history fields are excluded from this compact behavioural representation. The allowlist makes any unlisted source field unavailable to the model.
 
-Five numeric features (LeadTime, TotalNights, Adults, Children, Babies) use median imputation, log(1+x), then standard scaling. Log transforms limit the effect of long tails without removing observations. Four categorical features use a Missing category and full one-hot encoding, with unseen categories ignored on subsequent transformation. One-hot indicators are not individually standardized: rare categories should not be amplified merely because they are rare. A categorical mismatch contributes two units of squared distance within its field. Numeric/categorical weighting is an explicit baseline assumption; rare count features can still influence clustering after scaling.
+Numeric inputs receive median imputation, `log1p`, standard scaling and clipping at ±3 standard deviations. This keeps long-tailed counts finite and prevents very rare extreme values from dominating Euclidean distances. Categorical inputs receive an explicit missing category and one-hot encoding; unseen categories are ignored at inference. All transformations are fitted as part of the clustering run and saved with the selected model. The full-cohort fitted preprocessor must not be reused inside supervised cross-validation.
 
-All preprocessing and clustering fit the entire H2 cohort because this is descriptive, transductive clustering. There is no supervised target, supervised CV, or held-out generalization claim. This module does not read or change a supervised split. Its full-cohort fitted preprocessing and cluster assignments must **not** be reused as learned supervised features: any such integration would require fitting within the supervised training partition/fold. The team's supervised test labels and evaluation remain outside this module.
+## Experimental protocol
 
-## Initial untuned experiment
+Three model families were **actually run**: K-Means, agglomerative clustering, and Gaussian mixtures. Their fixed baseline settings use four clusters. Parameter search uses the same 2,000 reproducibly sampled rows for each family and searches k=2…7. K-Means searches k with `n_init=10`; agglomerative searches `ward`, `complete`, and `average` linkage; GMM searches diagonal and spherical covariance. Each candidate is scored by silhouette on the same 900 rows and Davies–Bouldin on all search rows. A candidate must give every observed cluster at least 1.0% of the search cohort. Highest silhouette wins; lower Davies–Bouldin breaks a tie. GMM BIC is reported as a model-specific diagnostic, not compared with K-Means inertia or treated as a common score. Every candidate and fit time is in `search_results.csv`.
 
-K-Means uses k=4, k-means++ initialization, n_init=10, max_iter=300 and seed=42. The configured cluster count is a provisional, predeclared small segmentation granularity for an interpretable baseline, **not a validated natural cluster count**. Only one k is investigated; this is intentionally not a tuned experiment. Multiple initializations are part of this fixed estimator configuration, not a search across k.
+![Parameter search](search_silhouette.png)
 
-| Measure | Result | Scope |
-|---|---:|---|
-| Rows fitted | 79,330 | Full H2 |
-| Transformed dimensions | 29 | All features used by K-Means |
-| Silhouette | 0.2572 | Fixed random sample of 5,000 rows; Euclidean distance |
-| Davies–Bouldin | 1.2370 | Full transformed cohort |
-| Inertia | 312640.61 | Full cohort; representation-dependent |
-| Preprocessing seconds | 0.171 | Measured runtime |
-| K-Means fit seconds | 5.154 | Single-thread numerical libraries |
+After selection, baseline and tuned K-Means and GMM are refitted on the entire H2 cohort. Agglomerative models fit the fixed 2,000-row subset because a full 79,330-row hierarchy is costly; the dendrogram uses a smaller labeled subset for legibility. All final internal scores below use the same search cohort and fixed silhouette sample. Fit-cohort sizes differ and are disclosed. Scores are descriptive internal indices, not ground-truth accuracy; [scikit-learn's clustering guide](https://scikit-learn.org/stable/modules/clustering.html) discusses their geometry and limitations.
 
-Higher silhouette and lower Davies–Bouldin are preferable under a consistent representation. Neither establishes true classes or business validity. Silhouette is computed within the documented sample, not as every sampled point's distance to all 79,330 rows. Sample row IDs are saved. These are preliminary descriptive results, not an optimized benchmark.
+| algorithm | stage | parameters | fit_rows | silhouette | davies_bouldin | smallest_cluster_percent | fit_seconds |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| kmeans | baseline | {"n_clusters": 4, "n_init": 10} | 79330 | 0.1915 | 1.6291 | 6.20% | 1.08 |
+| kmeans | tuned | {"n_clusters": 2, "n_init": 10} | 79330 | 0.2240 | 1.9265 | 29.15% | 1.36 |
+| agglomerative | baseline | {"linkage": "ward", "n_clusters": 4} | 2000 | 0.1918 | 1.5840 | 5.95% | 0.09 |
+| agglomerative | tuned | {"linkage": "ward", "n_clusters": 3} | 2000 | 0.2709 | 1.4737 | 5.95% | 0.09 |
+| gmm | baseline | {"covariance_type": "diag", "n_clusters": 4} | 79330 | 0.0663 | 3.1725 | 2.40% | 1.30 |
+| gmm | tuned | {"covariance_type": "spherical", "n_clusters": 2} | 79330 | 0.2013 | 2.3826 | 39.70% | 0.81 |
 
-## Visualization and interpretation
+## Selected segmentation and interpretation
 
-PCA is fitted to the same transformed features solely for a two-dimensional display. K-Means is fitted in the complete transformed space. PC1 and PC2 explain 21.1% and 16.3%, respectively (37.4% total). The plot shows a fixed random sample of at most 10,000 bookings; projection overlap does not prove the full-space clusters overlap equally. This visualization does not replace the final supervised PCA/LDA experiments.
+The selected full-cohort model is **kmeans** with `{"n_clusters": 2, "n_init": 10}`. Its silhouette is 0.2240 and Davies–Bouldin is 1.9265 on the documented scoring cohort. Selection requires an eligible cluster balance **and coverage of all 79,330 H2 rows** so the final assignments and saved model apply to the complete dataset. The tuned hierarchy scores 0.2709 on the same scoring cohort, but it was fitted to only 2,000 rows and has no native way to assign unseen rows; it is retained as the required comparison and structural analysis rather than selected for full-cohort use. Cluster IDs are arbitrary. These indices favor compact, separated shapes and do not establish that the groups are stable business segments.
 
-![PCA visualization](clusters_pca.png)
+The following profiles use original units and category modes across the full H2 cohort. Read the numeric median alongside the mean in `cluster_numeric_profiles.csv` and all category proportions in `cluster_categorical_profiles.csv` before naming segments.
+
+| cluster | count | percent | median_LeadTime | median_TotalNights | median_Adults | median_Children | median_Babies | top_Meal | top_MarketSegment | top_CustomerType | top_ReservedRoomType |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 55683 | 70.2 | 106.0 | 3.0 | 2.0 | 0.0 | 0.0 | BB (78.5%) | Online TA (52.5%) | Transient (76.4%) | A (76.4%) |
+| 1 | 23647 | 29.8 | 13.0 | 2.0 | 1.0 | 0.0 | 0.0 | BB (78.6%) | Online TA (40.2%) | Transient (71.3%) | A (84.8%) |
+
+The clearest observed contrast is lead time: cluster 1 has a median of 13 days and contains 29.8% of bookings, while cluster 0 has a median of 106 days and contains 70.2%. Their median party sizes are 1 and 2 adults, respectively. These are descriptions of the selected partition, not causal explanations or verified customer identities.
 
 ![Cluster sizes](cluster_sizes.png)
 
-### Cluster 0
+## PCA visualization and LDA boundary
 
-52,279 bookings (65.9%). Median lead time: 105 days; median stay: 3 nights; median adults/children/babies: 2/0/0. Meal: BB (77.3%); MarketSegment: Online TA (50.8%); CustomerType: Transient (75.3%); ReservedRoomType: A (78.6%).
+PCA is fitted to the full transformed matrix **after** clustering feature preprocessing. The first two components explain 26.2% and 17.3% of variance (43.5% together); 8 components reach at least 90%. PCA is used for display, while every clustering model and internal metric uses the full transformed feature space. Visual overlap in two dimensions cannot prove overlap in that full space. See [PCA documentation](https://scikit-learn.org/stable/modules/decomposition.html).
 
-### Cluster 1
+![PCA cumulative variance](pca_explained_variance.png)
 
-21,648 bookings (27.3%). Median lead time: 13 days; median stay: 2 nights; median adults/children/babies: 1/0/0. Meal: BB (78.8%); MarketSegment: Online TA (37.2%); CustomerType: Transient (69.8%); ReservedRoomType: A (87.7%).
+![PCA cluster view](clusters_pca.png)
 
-### Cluster 2
+![Hierarchical dendrogram](hierarchical_dendrogram.png)
 
-5,034 bookings (6.3%). Median lead time: 64 days; median stay: 3 nights; median adults/children/babies: 2/1/0. Meal: BB (89.7%); MarketSegment: Online TA (78.8%); CustomerType: Transient (91.2%); ReservedRoomType: A (45.4%).
+LDA is **not** fitted in this clustering workflow. Linear Discriminant Analysis needs class labels and is a [supervised dimensionality-reduction method](https://scikit-learn.org/stable/modules/lda_qda.html). Using `IsCanceled` would leak an outcome into supposedly unsupervised clusters; using cluster IDs as LDA labels would only redraw the discovered partition. The course specification places original/PCA/LDA comparisons with the classification task, so those experiments should be run there.
 
-### Cluster 3
+## Algorithm choice and limitations
 
-369 bookings (0.5%). Median lead time: 28 days; median stay: 3 nights; median adults/children/babies: 2/0/1. Meal: BB (81.8%); MarketSegment: Online TA (47.4%); CustomerType: Transient (88.9%); ReservedRoomType: A (59.9%).
+K-Means scales to the full cohort and gives clear centroids, but favors compact roughly convex groups. Agglomerative clustering exposes a hierarchy and supports a dendrogram, but its pairwise work makes full-H2 fitting impractical. GMM permits soft membership and different covariance assumptions, but its Gaussian components need not correspond to meaningful customer types and can be sensitive to representation. DBSCAN was considered as a candidate in the specification but **was not run** in this experiment; the three actually tested families satisfy the required minimum. No claims are made about unrun methods. PCA and LDA are not interchangeable, and no cancellation labels or ADR were used to select a clustering model.
 
+The most important sensitivity limits are one-hot distance weighting, rare party counts, fixed duplicate retention, the hierarchy sample, and the use of internal rather than external validation. A future study could test other feature weightings and sample seeds. The saved selected full-cohort pipeline can assign new bookings after the same feature engineering; agglomerative clustering has no native prediction for new bookings.
 
-Inspect whether party composition separates the groups and whether lead time and stay length distinguish bookings within those groups. Small clusters associated with rare child/baby counts deserve scrutiny: standardizing a rare count feature can encourage a small distinct group. Feature-weighting sensitivity is therefore a priority before claiming robust business segments.
+## Reproduction and files
 
-Profiles describe typical attributes and category prevalence, not mutually exclusive business definitions. Cluster numbers are arbitrary. Compare medians alongside means and full categorical proportions in the accompanying CSVs before attaching business names. No cancellation-based names are used.
+From the project root, place original H2 at `data/raw/H2.csv`, install `requirements.txt`, and run `python main.py train --task clustering --model all`. The run overwrites `outputs/clustering/`, writes audit/search/comparison/profile tables and figures there, and saves fitted objects under ignored `artifacts/clustering/`. It never reads or writes the regression or classification split.
 
-## Limitations and Milestone 2 plan
-
-1. Investigate k=2 through 10 for K-Means using silhouette, Davies–Bouldin, cluster sizes, and interpretability; report baseline and selected results. Use fixed scoring samples and record every trial. Do not choose parameters using IsCanceled or ADR.
-2. Add Agglomerative Clustering on a documented fixed representative/random subset (for example 5,000 rows), evaluate suitable linkage/cluster-count settings and show a smaller-subset dendrogram. Keep ward linkage paired with Euclidean distance.
-3. Add GMM with a documented component-count/covariance search; report internal scores and model-specific BIC/AIC as supplementary evidence. Compare all three algorithms before and after optimization, disclosing any differences in fit/scoring cohorts.
-4. Assess sensitivity to initialization, feature weighting, duplicate retention, unusual zero-night/zero-guest records, and sampling. Strong rare-party clusters may partly reflect scaling, not a uniquely correct segmentation.
-5. Integrate run/view functionality into the team's final interface. Optional fitted pipelines can be regenerated locally; exclude serialized models from the submitted ZIP.
-6. Merge this work with the team's regression/classification experiments, supervised split protocol, PCA/LDA comparisons, and final leakage audit.
-
-## Contributions and submission integration
-
-This package is an implementation aid. Team member names, IDs, accounts and actual contributions must be supplied by the team; none are fabricated. Add the team GitHub URL and the submitted commit SHA to the main README. Commit the reviewed source and results through members' own accounts. The whole Milestone 1 submission also requires the team's other two task baselines and consolidated progress report.
-
-## References
-
-- Course specification: CSE382_Project_Description_Milestones.pdf, Sections 6, 10–12, 16 and 18.
-- António, Almeida and Nunes, Hotel booking demand datasets, Data in Brief 22 (2019), 41–49: https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/ (variable definitions and snapshot limitations).
-- H2 mirror: https://raw.githubusercontent.com/afaq-ahmad/Hotel-booking-demand-Case-Study/master/H2.csv
-
-Additional baseline checks are in `REVIEW_DIAGNOSTICS.md`, including per-cluster silhouette and initialization stability. These checks do not select a new baseline.
-
-The exact input SHA-256, software versions, feature names, and configuration are in `run_manifest.json`.
-
+Source and method references: [António et al. (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/), [scikit-learn clustering guide](https://scikit-learn.org/stable/modules/clustering.html), [Gaussian mixture guide](https://scikit-learn.org/stable/modules/mixture.html), [PCA guide](https://scikit-learn.org/stable/modules/decomposition.html), and [LDA guide](https://scikit-learn.org/stable/modules/lda_qda.html). The supplied CSE382 project PDF supplies the assessment requirements; these references support the method explanations, not the measured results above.

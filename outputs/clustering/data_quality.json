@@ -1,9 +1,9 @@
 {
-  "rows": 79330,
+  "source_rows": 79330,
   "source_columns": 31,
-  "duplicate_rows_after_string_cleanup": 25902,
-  "zero_nights_rows": 331,
-  "zero_known_guests_rows": 167,
-  "missing_children_rows": 4,
+  "duplicate_rows_retained": 25902,
+  "missing_children": 4,
+  "zero_night_bookings": 331,
+  "zero_known_guests": 167,
   "rows_removed": 0
 }

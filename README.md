@@ -38,11 +38,11 @@ See [BRANCHING.md](BRANCHING.md) for the team's model branch naming convention.
 
 
 
-## Clustering baseline
+## Clustering
 
 
 
-The Milestone 1 City Hotel clustering baseline is integrated into the project CLI:
+The complete clustering workflow runs without a notebook:
 
 
 
@@ -50,15 +50,16 @@ The Milestone 1 City Hotel clustering baseline is integrated into the project CL
 
 python -m pip install -r requirements.txt
 
-python main.py train --task clustering --model baseline
+python main.py train --task clustering --model all --n-jobs 1
+python -m unittest discover -s tests -p test_clustering.py -v
 
 ```
 
 
 
-Put the original `H2.csv` in `data/raw/H2.csv` before running. The clustering input retains all 79,330 rows, including duplicate booking snapshots; supervised tasks continue to use their own shared split and duplicate-removal setting. The fixed K-Means baseline uses four clusters and the seed in `config.yaml`. Its settings are in `configs/clustering.yaml`.
+Put the original City Hotel `H2.csv` in `data/raw/H2.csv` before running. The clustering workflow uses an independent preprocessing pipeline and compares baseline and tuned K-Means, agglomerative clustering and Gaussian mixtures.
 
 
 
-Results and the generated report are in `outputs/clustering/`. The fitted pipeline and visualization PCA are saved in the ignored `artifacts/clustering/` folder. Clustering is descriptive and does not use cancellation or ADR as features.
+Results, PCA and hierarchical figures, and the generated report are in `outputs/clustering/`. Fitted objects are saved in the ignored `artifacts/clustering/` folder. See [the implementation guide](docs/clustering/README.md) and [the measured report](outputs/clustering/CLUSTERING_REPORT.md). This workflow does not use cancellation or ADR as model inputs or read the supervised split.
 
