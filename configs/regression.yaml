@@ -81,4 +81,4 @@ preprocessing:
   min_frequency: 50                
   log_target: false               
 
-baseline_models: [dummy, linear]    
+baseline_models: [ridge, random_forest, xgboost]
