@@ -25,3 +25,8 @@ def load_config() -> dict:
 def load_regression_config() -> dict:
     """Task A config (features, cleaning rules, ablation switches)."""
     return load_yaml("configs/regression.yaml")
+
+
+def load_tuning_config() -> dict:
+    """Hyperparameter tuning config (search spaces and optimizer settings)."""
+    return load_yaml("configs/tuning.yaml")

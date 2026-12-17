@@ -35,6 +35,9 @@ Every selected model must have both a baseline and a tuned result in Milestone 2
 - The application and the CLI load it for ADR prediction and never retrain at start-up.
 - Model files are not committed or zipped; they are regenerated with `python main.py train --task regression --model <name>`.
 
-### Current status (Milestone 1)
+### Current status (Milestone 2 — Complete)
 
-Only baselines exist. **No final model has been selected yet.**
+- All candidate models (`dummy`, `linear`, `ridge`, `knn`, `mlp`, `random_forest`, `xgboost`) were evaluated using 5-fold CV on the dev set, with `ridge`, `knn`, `random_forest`, and `xgboost` hyperparameter-tuned via `RandomizedSearchCV` (`configs/tuning.yaml`).
+- **Selected final model:** `xgboost` (tuned) — lowest CV MAE (`10.166` EUR/night, CV RMSE `16.235`, CV R2 `0.8311`).
+- **One-time test set result (`n=10,456`):** MAE `9.559` EUR/night, RMSE `14.946` EUR/night, R2 `0.8582`.
+- Saved inference artifact: `artifacts/regression/final_model.joblib` (loaded by `src/regression/predict.py` and `python main.py predict --task regression`).

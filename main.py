@@ -61,7 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description="Hotel booking ML project (CSE382)")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    train = sub.add_parser("train", help="train / evaluate models")
+    train = sub.add_parser("train", help="train / evaluate baseline models")
     train.add_argument("--task", required=True, choices=["regression", "classification", "clustering"])
     train.add_argument("--model", default="baseline",
                        help="regression: dummy|linear|ridge|random_forest|xgboost|baseline|all; clustering: baseline|kmeans; classification: baseline|dummy|logistic|random_forest|decision_tree|all")
