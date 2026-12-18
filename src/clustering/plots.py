@@ -7,6 +7,7 @@ import pandas as pd
 from scipy.cluster.hierarchy import dendrogram, linkage
 
 from src.clustering.data import NUMERIC
+from src.clustering.experiments import ALGORITHMS
 
 
 def input_distributions(features: pd.DataFrame, path):
@@ -21,9 +22,20 @@ def input_distributions(features: pd.DataFrame, path):
 
 
 def search_plot(search_table: pd.DataFrame, path):
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4))
-    for ax, algorithm in zip(axes, ("kmeans", "agglomerative", "gmm")):
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+    for ax, algorithm in zip(axes.flat, ALGORITHMS):
         subset = search_table[search_table.algorithm == algorithm]
+        if algorithm == "dbscan":
+            for min_samples, rows in subset.groupby("min_samples"):
+                rows = rows.sort_values("eps")
+                line, = ax.plot(rows.eps, rows.silhouette, marker=".", label=f"min_samples={int(min_samples)}")
+                eligible = rows[rows.eligible]
+                ax.scatter(eligible.eps, eligible.silhouette, s=13, color=line.get_color(),
+                           edgecolors="black", linewidths=0.5)
+            ax.set(title="DBSCAN (outlined points meet search criteria)",
+                   xlabel="eps", ylabel="Silhouette (assigned bookings)")
+            ax.legend(fontsize=7, ncol=2)
+            continue
         grouping = (subset.get("linkage") if algorithm == "agglomerative"
                     else subset.get("covariance_type") if algorithm == "gmm"
                     else None)

@@ -12,7 +12,7 @@ Put the original City Hotel `H2.csv` at `data/raw/H2.csv`. The run uses only tha
 
 ## Why this design
 
-The [CSE382 specification](../../materials/project_description.pdf) requires at least three clustering algorithms, each before and after parameter optimization, internal criteria, PCA visualization, a practical hierarchical sample/dendrogram, leakage review, and reproducibility. We implement K-Means, agglomerative clustering and Gaussian mixture models, using a common sampled search cohort and fixed seed. The measured comparison reports different final fit sizes explicitly.
+The [CSE382 specification](../../materials/project_description.pdf) requires at least three clustering algorithms, each before and after parameter optimization, internal criteria, PCA visualization, a practical hierarchical sample/dendrogram, leakage review, and reproducibility. We implement K-Means, agglomerative clustering, Gaussian mixtures, and DBSCAN using a common sampled search cohort and fixed seed. The measured comparison reports fit sizes and noise shares explicitly.
 
 LDA is a supervised transform: it requires class labels. The specification assigns the original/PCA/LDA comparison to classification. Applying cancellation labels inside clustering would violate its unsupervised requirement. See the generated report for a fuller explanation and references.
 
@@ -22,7 +22,7 @@ LDA is a supervised transform: it requires class labels. The specification assig
 | --- | --- | --- |
 | `src/clustering/data.py` | [data.md](data.md) | Strict H2 loading, allowlisted features, data audit |
 | `src/clustering/preprocessing.py` | [preprocessing.md](preprocessing.md) | Numeric and categorical transformations |
-| `src/clustering/experiments.py` | [experiments.md](experiments.md) | Three algorithms, search grids, internal scores |
+| `src/clustering/experiments.py` | [experiments.md](experiments.md) | Clustering algorithms, search grids, internal scores |
 | `src/clustering/plots.py` | [plots.md](plots.md) | EDA, search, PCA and hierarchy figures |
 | `src/clustering/report.py` | [report.md](report.md) | Report generated from actual measured outputs |
 | `src/clustering/train.py` | [train.md](train.md) | End-to-end run, saved tables and artifacts |
@@ -31,6 +31,6 @@ LDA is a supervised transform: it requires class labels. The specification assig
 
 ## Output files
 
-`data_audit.csv`, `numeric_summary.csv`, `input_outlier_summary.csv`, `data_quality.json` and `feature_distributions.png` describe the input. `search_sample_rows.csv`, `search_results.csv` and `search_silhouette.png` make tuning traceable. `comparison.csv` contains the six baseline/tuned final comparisons. `selected_model.json`, `cluster_assignments.csv`, `cluster_profiles.csv`, the detailed numeric/categorical profiles and cluster-size figure describe the chosen segmentation. `clusters_pca.png`, `pca_explained_variance.png` and `hierarchical_dendrogram.png` are visual diagnostics. `run_manifest.json` records versions, features, configuration and input checksum. `CLUSTERING_REPORT.md` ties all results together.
+`data_audit.csv`, `numeric_summary.csv`, `input_outlier_summary.csv`, `data_quality.json` and `feature_distributions.png` describe the input. `search_sample_rows.csv`, `search_results.csv` and `search_silhouette.png` make tuning traceable. `comparison.csv` contains the eight baseline/tuned final comparisons. `selected_model.json`, `cluster_assignments.csv`, `cluster_profiles.csv`, the detailed numeric/categorical profiles and cluster-size figure describe the chosen segmentation. The `dbscan/` subdirectory contains the tuned density model's assignments and profiles, including rows labeled as noise. `clusters_pca.png`, `pca_explained_variance.png` and `hierarchical_dendrogram.png` are visual diagnostics. `run_manifest.json` records versions, features, configuration and input checksum. `CLUSTERING_REPORT.md` ties all results together.
 
 The project-wide app is deliberately outside this module. The existing CLI entry point simply calls `src.clustering.train.run`.

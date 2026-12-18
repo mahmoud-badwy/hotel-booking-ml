@@ -19,7 +19,8 @@ from threadpoolctl import threadpool_limits
 
 from src.clustering.data import (CATEGORICAL, NUMERIC, INPUT_COLUMNS, audit,
                                  load_h2, make_features)
-from src.clustering.experiments import ALGORITHMS, BASELINES, fit_model, internal_scores, search
+from src.clustering.experiments import (ALGORITHMS, BASELINES, PREDICTIVE_ALGORITHMS,
+                                        fit_model, internal_scores, search)
 from src.clustering.plots import (hierarchy_dendrogram, input_distributions,
                                   pca_plots, search_plot)
 from src.clustering.preprocessing import build_preprocessor
@@ -54,7 +55,8 @@ def _profiles(features: pd.DataFrame, labels: np.ndarray, out: Path):
     summary = pd.DataFrame(summary_rows)
     summary.to_csv(out / "cluster_profiles.csv", index=False)
     fig, ax = plt.subplots(figsize=(7, 4))
-    ax.bar(sizes.index.astype(str), sizes["percent"], color="#246f91")
+    names = ["Noise" if cluster == -1 else str(cluster) for cluster in sizes.index]
+    ax.bar(names, sizes["percent"], color="#246f91")
     ax.set(xlabel="Cluster", ylabel="Share of profiled bookings (%)")
     fig.tight_layout()
     fig.savefig(out / "cluster_sizes.png", dpi=160)
@@ -78,7 +80,7 @@ def _outlier_summary(features: pd.DataFrame):
 
 
 def run(model="all", n_jobs=1):
-    """Execute all three families; `baseline` is an alias for the full workflow."""
+    """Execute all clustering families. `baseline` is an alias for the full workflow."""
     if model not in ("all", "baseline"):
         raise ValueError("Clustering model must be 'all' or 'baseline'")
     if n_jobs < 1:
@@ -121,7 +123,8 @@ def _run():
     for algorithm in ALGORITHMS:
         print(f"[clustering search] {algorithm}", flush=True)
         table, params = search(algorithm, subset, score_idx, settings["k_values"],
-                               settings["seed"], settings["min_cluster_percent"])
+                               settings["seed"], settings["min_cluster_percent"],
+                               dbscan_settings=settings["dbscan"])
         searches.append(table)
         tuned_params[algorithm] = params
     search_table = pd.concat(searches, ignore_index=True)
@@ -136,6 +139,10 @@ def _run():
         for stage, params in (("baseline", BASELINES[algorithm]),
                               ("tuned", tuned_params[algorithm])):
             fit_values = subset if algorithm == "agglomerative" else values
+            if algorithm == "dbscan" and stage == "tuned":
+                # Retain the tuned neighborhood count as a share of the fit cohort.
+                min_samples = round(params["min_samples"] * len(fit_values) / len(subset))
+                params = {**params, "min_samples": max(1, min_samples)}
             print(f"[clustering fit] {algorithm} {stage} {params}", flush=True)
             started = perf_counter()
             estimator, labels = fit_model(algorithm, params, fit_values, settings["seed"])
@@ -146,11 +153,13 @@ def _run():
                                "parameters": json.dumps(params, sort_keys=True),
                                "fit_rows": len(fit_values), "evaluation_rows": len(subset),
                                "silhouette_rows": len(score_idx), **scores,
+                               "fit_clusters": int(len(np.unique(labels[labels >= 0]))),
+                               "fit_noise_percent": float((labels < 0).mean() * 100),
                                "fit_seconds": elapsed,
                                "bic": float(estimator.bic(fit_values)) if algorithm == "gmm" else np.nan,
                                "inertia": float(estimator.inertia_) if algorithm == "kmeans" else np.nan})
             fitted[(algorithm, stage)] = (estimator, labels)
-            if algorithm != "agglomerative":
+            if algorithm in PREDICTIVE_ALGORITHMS:
                 pipeline = Pipeline([("features", FunctionTransformer(make_features)),
                                      ("preprocessor", preprocessor),
                                      ("model", estimator)])
@@ -158,6 +167,7 @@ def _run():
     comparison = pd.DataFrame(final_rows)
     comparison.to_csv(out / "comparison.csv", index=False)
     eligible = comparison[(comparison.stage == "tuned")
+                          & comparison.algorithm.isin(PREDICTIVE_ALGORITHMS)
                           & (comparison.fit_rows == len(frame))
                           & (comparison.smallest_cluster_percent >= settings["min_cluster_percent"])
                           & comparison.silhouette.notna()]
@@ -168,19 +178,21 @@ def _run():
     selected = {"algorithm": selected_row.algorithm, "stage": "tuned",
                 "parameters": tuned_params[selected_row.algorithm]}
     (out / "selected_model.json").write_text(json.dumps(selected, indent=2), encoding="utf-8")
-    selected_estimator, selected_labels = fitted[(selected_row.algorithm, "tuned")]
-    profile_features = (features.iloc[sample_idx].reset_index(drop=True)
-                        if selected_row.algorithm == "agglomerative" else features)
-    assignments_idx = (sample_idx if selected_row.algorithm == "agglomerative"
-                       else np.arange(len(frame)))
+    _, selected_labels = fitted[(selected_row.algorithm, "tuned")]
+    assignments_idx = np.arange(len(frame))
     pd.DataFrame({"source_row_0based": assignments_idx,
                   "cluster": selected_labels}).to_csv(out / "cluster_assignments.csv", index=False)
-    profiles = _profiles(profile_features, selected_labels, out)
+    profiles = _profiles(features, selected_labels, out)
+
+    dbscan_out = out / "dbscan"
+    dbscan_out.mkdir(exist_ok=True)
+    _, dbscan_labels = fitted[("dbscan", "tuned")]
+    pd.DataFrame({"source_row_0based": assignments_idx,
+                  "cluster": dbscan_labels}).to_csv(dbscan_out / "cluster_assignments.csv", index=False)
+    dbscan_profiles = _profiles(features, dbscan_labels, dbscan_out)
 
     pca = PCA(svd_solver="full").fit(values)
-    eval_selected_labels = (selected_labels if selected_row.algorithm == "agglomerative"
-                            else selected_labels[sample_idx])
-    pca_plots(pca, pca.transform(subset)[:, :2], eval_selected_labels, out)
+    pca_plots(pca, pca.transform(subset)[:, :2], selected_labels[sample_idx], out)
     dendro_linkage = tuned_params["agglomerative"]["linkage"]
     hierarchy_dendrogram(subset[:settings["dendrogram_rows"]], dendro_linkage,
                           out / "hierarchical_dendrogram.png")
@@ -194,7 +206,7 @@ def _run():
                 "feature_names": preprocessor.get_feature_names_out().tolist(),
                 "input_columns": INPUT_COLUMNS, "selected": selected}
     (out / "run_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    write_report(out, quality, search_table, comparison, selected, profiles,
+    write_report(out, quality, comparison, selected, profiles, dbscan_profiles,
                  pca, settings, manifest)
     print(f"[clustering] selected {selected} -> {out}")
     return comparison
