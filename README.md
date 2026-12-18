@@ -95,7 +95,7 @@ python -m unittest discover -s tests -p test_clustering.py -v
 
 
 
-Put the original City Hotel `H2.csv` in `data/raw/H2.csv` before running. The clustering workflow uses an independent preprocessing pipeline and compares baseline and tuned K-Means, agglomerative clustering and Gaussian mixtures.
+Put the original City Hotel `H2.csv` in `data/raw/H2.csv` before running. The clustering workflow uses an independent preprocessing pipeline and compares baseline and tuned K-Means, agglomerative clustering, Gaussian mixtures, and DBSCAN.
 
 
 

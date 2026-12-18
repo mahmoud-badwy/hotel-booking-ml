@@ -24,24 +24,43 @@ Numeric inputs receive median imputation, `log1p`, standard scaling and clipping
 
 ## Experimental protocol
 
-Three model families were **actually run**: K-Means, agglomerative clustering, and Gaussian mixtures. Their fixed baseline settings use four clusters. Parameter search uses the same 2,000 reproducibly sampled rows for each family and searches k=2…7. K-Means searches k with `n_init=10`; agglomerative searches `ward`, `complete`, and `average` linkage; GMM searches diagonal and spherical covariance. Each candidate is scored by silhouette on the same 900 rows and Davies–Bouldin on all search rows. A candidate must give every observed cluster at least 1.0% of the search cohort. Highest silhouette wins; lower Davies–Bouldin breaks a tie. GMM BIC is reported as a model-specific diagnostic, not compared with K-Means inertia or treated as a common score. Every candidate and fit time is in `search_results.csv`.
+The experiment compares K-Means, agglomerative clustering, Gaussian mixtures, and DBSCAN. The first three baselines use four clusters. DBSCAN starts with `eps=0.5` and `min_samples=5`. All four searches use the same 2,000 bookings. K-Means, agglomerative clustering, and GMM search k=2…7; DBSCAN searches neighborhood radius and minimum neighborhood count and derives its own number of clusters. The full grids are recorded in `search_results.csv` and `run_manifest.json`.
+
+Every cluster in a search candidate must contain at least 1.0% of the search rows. DBSCAN candidates must also produce 2–7 clusters, leave at most 10% as noise, and keep the largest cluster at or below 85% of all search rows. These limits keep fragmented and nearly single-cluster solutions out of model selection. The highest eligible silhouette wins, with lower Davies–Bouldin breaking ties.
+
+Silhouette uses a fixed set of up to 900 search rows, and Davies–Bouldin uses the 2,000-row search cohort. Both omit DBSCAN's noise label (`-1`). The actual number of rows included in silhouette and the noise share in the scoring cohort are shown below. DBSCAN scores describe its assigned subset. GMM BIC and K-Means inertia are reported separately in the CSV.
 
 ![Parameter search](search_silhouette.png)
 
-After selection, baseline and tuned K-Means and GMM are refitted on the entire H2 cohort. Agglomerative models fit the fixed 2,000-row subset because a full 79,330-row hierarchy is costly; the dendrogram uses a smaller labeled subset for legibility. All final internal scores below use the same search cohort and fixed silhouette sample. Fit-cohort sizes differ and are disclosed. Scores are descriptive internal indices, not ground-truth accuracy; [scikit-learn's clustering guide](https://scikit-learn.org/stable/modules/clustering.html) discusses their geometry and limitations.
+After search, baseline and tuned K-Means, GMM, and DBSCAN are fitted on the entire H2 cohort. The final DBSCAN baseline keeps its defaults, while the tuned run scales `min_samples` by the ratio of full-cohort to search-cohort size and rounds to the nearest integer. Identical transformed vectors are represented once by DBSCAN with their original row counts as weights, and labels are expanded back to all bookings. Agglomerative models use the fixed 2,000-row subset for fitting. Its dendrogram uses a smaller subset. All final scores use the documented scoring cohort, and full-fit cluster counts and noise shares summarize the rows actually fitted.
 
-| algorithm | stage | parameters | fit_rows | silhouette | davies_bouldin | smallest_cluster_percent | fit_seconds |
+| algorithm | stage | parameters | fit_rows | fit_clusters | fit_noise_percent | silhouette | silhouette_scored_rows | davies_bouldin | noise_percent | smallest_cluster_percent | fit_seconds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| kmeans | baseline | {"n_clusters": 4, "n_init": 10} | 79330 | 4 | 0.00% | 0.1915 | 900 | 1.6291 | 0.00% | 6.20% | 0.63 |
+| kmeans | tuned | {"n_clusters": 2, "n_init": 10} | 79330 | 2 | 0.00% | 0.2240 | 900 | 1.9265 | 0.00% | 29.15% | 0.68 |
+| agglomerative | baseline | {"linkage": "ward", "n_clusters": 4} | 2000 | 4 | 0.00% | 0.1918 | 900 | 1.5840 | 0.00% | 5.95% | 0.08 |
+| agglomerative | tuned | {"linkage": "ward", "n_clusters": 3} | 2000 | 3 | 0.00% | 0.2709 | 900 | 1.4737 | 0.00% | 5.95% | 0.06 |
+| gmm | baseline | {"covariance_type": "diag", "n_clusters": 4} | 79330 | 4 | 0.00% | 0.0663 | 900 | 3.1725 | 0.00% | 2.40% | 0.55 |
+| gmm | tuned | {"covariance_type": "spherical", "n_clusters": 2} | 79330 | 2 | 0.00% | 0.2013 | 900 | 2.3826 | 0.00% | 39.70% | 0.44 |
+| dbscan | baseline | {"eps": 0.5, "min_samples": 5} | 79330 | 587 | 4.49% | 0.2577 | 860 | 0.8582 | 4.65% | 0.05% | 1.75 |
+| dbscan | tuned | {"eps": 1.5, "min_samples": 793} | 79330 | 3 | 5.12% | 0.2805 | 849 | 1.3886 | 5.60% | 3.80% | 2.29 |
+
+## DBSCAN segments and noise
+
+On the full cohort, the tuned DBSCAN configuration `{"eps": 1.5, "min_samples": 793}` produced 3 clusters and labeled 5.12% of bookings as noise. Noise indicates sparse local neighborhoods under these settings. Membership and original-unit profiles are in `dbscan/cluster_assignments.csv` and `dbscan/cluster_profiles.csv`.
+
+| group | count | percent | median_LeadTime | median_TotalNights | median_Adults | median_Children | median_Babies |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| kmeans | baseline | {"n_clusters": 4, "n_init": 10} | 79330 | 0.1915 | 1.6291 | 6.20% | 1.08 |
-| kmeans | tuned | {"n_clusters": 2, "n_init": 10} | 79330 | 0.2240 | 1.9265 | 29.15% | 1.36 |
-| agglomerative | baseline | {"linkage": "ward", "n_clusters": 4} | 2000 | 0.1918 | 1.5840 | 5.95% | 0.09 |
-| agglomerative | tuned | {"linkage": "ward", "n_clusters": 3} | 2000 | 0.2709 | 1.4737 | 5.95% | 0.09 |
-| gmm | baseline | {"covariance_type": "diag", "n_clusters": 4} | 79330 | 0.0663 | 3.1725 | 2.40% | 1.30 |
-| gmm | tuned | {"covariance_type": "spherical", "n_clusters": 2} | 79330 | 0.2013 | 2.3826 | 39.70% | 0.81 |
+| Noise | 4060 | 5.1 | 14.0 | 3.0 | 2.0 | 0.0 | 0.0 |
+| Cluster 0 | 57340 | 72.3 | 88.0 | 3.0 | 2.0 | 0.0 | 0.0 |
+| Cluster 1 | 14689 | 18.5 | 36.0 | 2.0 | 1.0 | 0.0 | 0.0 |
+| Cluster 2 | 3241 | 4.1 | 77.0 | 3.0 | 2.0 | 1.0 | 0.0 |
+
+![DBSCAN cluster and noise sizes](dbscan/cluster_sizes.png)
 
 ## Selected segmentation and interpretation
 
-The selected full-cohort model is **kmeans** with `{"n_clusters": 2, "n_init": 10}`. Its silhouette is 0.2240 and Davies–Bouldin is 1.9265 on the documented scoring cohort. Selection requires an eligible cluster balance **and coverage of all 79,330 H2 rows** so the final assignments and saved model apply to the complete dataset. The tuned hierarchy scores 0.2709 on the same scoring cohort, but it was fitted to only 2,000 rows and has no native way to assign unseen rows; it is retained as the required comparison and structural analysis rather than selected for full-cohort use. Cluster IDs are arbitrary. These indices favor compact, separated shapes and do not establish that the groups are stable business segments.
+The selected full-cohort model is **kmeans** with `{"n_clusters": 2, "n_init": 10}`. Its silhouette is 0.2240 and Davies–Bouldin is 1.9265 on the documented scoring cohort. Selection requires an eligible cluster balance, full-cohort fitting, and a model that can assign an unseen booking using its native prediction method. K-Means and GMM meet the deployment criteria. The tuned hierarchy scores 0.2709 and uses 2,000 fit rows. DBSCAN describes dense segments and noise across the full cohort. Cluster IDs are arbitrary. Internal indices describe the geometry of the chosen representation.
 
 The following profiles use original units and category modes across the full H2 cohort. Read the numeric median alongside the mean in `cluster_numeric_profiles.csv` and all category proportions in `cluster_categorical_profiles.csv` before naming segments.
 
@@ -68,9 +87,9 @@ LDA is **not** fitted in this clustering workflow. Linear Discriminant Analysis 
 
 ## Algorithm choice and limitations
 
-K-Means scales to the full cohort and gives clear centroids, but favors compact roughly convex groups. Agglomerative clustering exposes a hierarchy and supports a dendrogram, but its pairwise work makes full-H2 fitting impractical. GMM permits soft membership and different covariance assumptions, but its Gaussian components need not correspond to meaningful customer types and can be sensitive to representation. DBSCAN was considered as a candidate in the specification but **was not run** in this experiment; the three actually tested families satisfy the required minimum. No claims are made about unrun methods. PCA and LDA are not interchangeable, and no cancellation labels or ADR were used to select a clustering model.
+K-Means scales to the full cohort and gives clear centroids, but favors compact roughly convex groups. Agglomerative clustering exposes a hierarchy and supports a dendrogram, but its pairwise work makes full-H2 fitting impractical. GMM offers soft membership and different covariance assumptions. DBSCAN finds density-connected groups and identifies sparse bookings as noise. Its results depend on neighborhood settings, feature scaling, and the density of the fitting cohort. See [scikit-learn's DBSCAN documentation](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html) for the weighted fitting procedure.
 
-The most important sensitivity limits are one-hot distance weighting, rare party counts, fixed duplicate retention, the hierarchy sample, and the use of internal rather than external validation. A future study could test other feature weightings and sample seeds. The saved selected full-cohort pipeline can assign new bookings after the same feature engineering; agglomerative clustering has no native prediction for new bookings.
+The most important sensitivity limits are one-hot distance weighting, rare party counts, fixed duplicate retention, the hierarchy sample, and reliance on internal validation. The saved prediction pipeline applies the same feature engineering and preprocessing when a new booking arrives.
 
 ## Reproduction and files
 

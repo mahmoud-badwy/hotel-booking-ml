@@ -1,8 +1,8 @@
 {
   "sha256": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
-  "python": "3.14.3",
-  "numpy": "2.4.3",
-  "pandas": "3.0.2",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
   "scikit_learn": "1.8.0",
   "settings": {
     "seed": 42,
@@ -17,7 +17,38 @@
       6,
       7
     ],
-    "min_cluster_percent": 1.0
+    "min_cluster_percent": 1.0,
+    "dbscan": {
+      "eps_values": [
+        0.5,
+        0.65,
+        0.8,
+        0.95,
+        1.1,
+        1.25,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0,
+        2.15,
+        2.3,
+        2.53544
+      ],
+      "min_samples_values": [
+        5,
+        10,
+        20,
+        30,
+        40,
+        60,
+        80
+      ],
+      "max_noise_percent": 10.0,
+      "max_cluster_percent": 85.0
+    }
   },
   "transformed_features": 29,
   "feature_names": [

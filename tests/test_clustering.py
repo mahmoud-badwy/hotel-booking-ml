@@ -3,6 +3,8 @@ import unittest
 
 import numpy as np
 import pandas as pd
+from sklearn.cluster import DBSCAN
+from sklearn.metrics import davies_bouldin_score, silhouette_score
 
 from src.clustering.data import make_features
 from src.clustering.experiments import candidates, fit_model, internal_scores
@@ -56,6 +58,29 @@ class ClusteringTests(unittest.TestCase):
             _, labels = fit_model(algorithm, params, values, seed=42)
             self.assertEqual(len(np.unique(labels)), 2)
             self.assertGreater(internal_scores(values, labels, np.arange(6))["silhouette"], 0.7)
+
+    def test_weighted_dbscan_preserves_labels_for_repeated_vectors(self):
+        values = np.array([[10.0], [0.0], [100.0], [0.0], [10.0], [0.1], [10.1]])
+        params = {"eps": 0.2, "min_samples": 3}
+        expected = DBSCAN(**params).fit_predict(values)
+        _, labels = fit_model("dbscan", params, values, seed=42)
+        np.testing.assert_array_equal(labels, expected)
+        self.assertEqual(int(labels[2]), -1)
+
+    def test_noise_is_excluded_from_metrics_and_cluster_sizing(self):
+        values = np.array([[0.0], [0.1], [10.0], [10.1], [100.0]])
+        labels = np.array([0, 0, 1, 1, -1])
+        scores = internal_scores(values, labels, np.arange(len(values)))
+        self.assertEqual(scores["observed_clusters"], 2)
+        self.assertEqual(scores["noise_percent"], 20.0)
+        self.assertEqual(scores["smallest_cluster_percent"], 40.0)
+        self.assertEqual(scores["silhouette_scored_rows"], 4)
+        self.assertAlmostEqual(scores["silhouette"], silhouette_score(values[:4], labels[:4]))
+        self.assertAlmostEqual(scores["davies_bouldin"], davies_bouldin_score(values[:4], labels[:4]))
+        all_noise = internal_scores(values, np.full(len(values), -1), np.arange(len(values)))
+        self.assertEqual(all_noise["observed_clusters"], 0)
+        self.assertEqual(all_noise["smallest_cluster_percent"], 0.0)
+        self.assertTrue(np.isnan(all_noise["silhouette"]))
 
 
 if __name__ == "__main__":
