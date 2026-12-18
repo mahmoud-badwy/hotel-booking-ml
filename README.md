@@ -1,16 +1,54 @@
-# CSE382 City Hotel | Classification review
+# CSE382 — City Hotel (H2) End-to-End Machine Learning Project
 
-[Team repository](https://github.com/mahmoud-badwy/hotel-booking-ml) Â· default branch snapshot 3dfb6ecf0f5dd8cf1da9ee9c910526898bb5d100. This branch contains the reviewed classification changes. Submitted milestone SHA unknown. Confirm it from the actual submission before claiming this is the submitted version.
+- **GitHub Repository:** https://github.com/mahmoud-badwy/hotel-booking-ml
+- **Branching Guide:** See [BRANCHING.md](BRANCHING.md)
+- **Submitted Commit SHA:** _(fill in final `main` commit SHA before ZIP submission)_
+
+## 1. Environment Setup (Windows PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+## 2. Launch End-to-End Streamlit GUI
+
+Ensure saved artifacts exist locally in `artifacts/` (excluded from ZIP per project rules; regenerate using the task commands below), then launch:
+
+```powershell
+.\.venv\Scripts\streamlit.exe run app/streamlit_app.py
+```
+
+## 3. Task A — Regression (`ADR`)
+
+Modular implementation in `src/regression/` (`data.py`, `pipeline.py`, `train.py`, `evaluate.py`, `plots.py`) comparing 3 baseline + 3 tuned models (`ridge`, `random_forest`, `xgboost`) plus PCA (`95%` variance = 39/150 dims):
+
+```powershell
+.\.venv\Scripts\python.exe main.py train --task regression --model all
+.\.venv\Scripts\python.exe main.py tune --task regression --model all
+.\.venv\Scripts\python.exe main.py pca --task regression --models ridge,xgboost
+.\.venv\Scripts\python.exe main.py evaluate --task regression
+.\.venv\Scripts\python.exe main.py predict --task regression
+```
+
+- **Selected Model:** `xgboost` (tuned) — CV MAE `10.166`, CV $R^2$ `0.8311` | Test MAE `9.559`, Test RMSE `14.946`, Test $R^2$ `0.8582`.
+- **Outputs & Docs:** `outputs/regression/`, [docs/experiments.md](docs/experiments.md), [docs/model_selection.md](docs/model_selection.md), [docs/leakage_audit.md](docs/leakage_audit.md).
+
+## 4. Run Full Test Suite
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+---
+
+## Task B — Classification (`IsCanceled`)
 
 See [the classification file map](docs/Discussion.md#where-to-find-each-step). Training starts in src/classification/train.py. Fixed baseline fitting, tuning and preprocessing live in separate modules. Each grid includes its fixed baseline, so the baseline uses the matching CV scores and a separate full-development fit. The baseline settings are fixed before looking at scores.
 
-## Reproduce in Windows PowerShell
+### Reproduce Classification in Windows PowerShell
 
-Extract Classification_Source.zip into a new folder. Start in that folder. H2.csv and the shared split are included. Use Python 3.11, 64-bit. These pins cover classification. The team's requirements.txt covers additional tasks.
-
-~~~powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-classification.txt
+```powershell
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'
 .\.venv\Scripts\python.exe main.py classification --action analyze
@@ -19,7 +57,7 @@ $env:OMP_NUM_THREADS = '1'
 .\.venv\Scripts\python.exe main.py classification --action tuning
 .\.venv\Scripts\python.exe main.py classification --action predict --booking docs/example_booking.json
 .\.venv\Scripts\python.exe -m pytest tests/test_classification.py -q
-~~~
+```
 
 For a quick demo, install the pins and extract Classification_Artifacts.zip into the same folder so artifacts/classification is beside src. Start at results. Load only trusted joblib files. Keep fitted files out of the submission. Rerun all after any interrupted training. Times vary by machine. Preserve source and data bytes when extracting. A Git clone uses .gitattributes to restore the tested H2.csv with CRLF endings and the split and model script with LF. If using GitHub Download ZIP with LF-only H2.csv, save that CSV with CRLF in your editor before training.
 

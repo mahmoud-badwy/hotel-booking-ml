@@ -37,17 +37,12 @@ These numbers are **not** official results; they only guide the plan below.
 
 ### Completed for Milestone 2
 
-All Milestone 2 experiments have been executed on the 5-fold CV dev protocol (`n_train = 41,894`), with results recorded in `outputs/regression/all_results.csv` and `outputs/regression/final_test_results.csv`:
+All Milestone 2 experiments have been executed on the 5-fold CV dev protocol (`n_train = 41,894`) for the **3 selected model families (3 baseline + 3 tuned)**, with results recorded in `outputs/regression/all_results.csv` and `outputs/regression/final_test_results.csv`:
 
 | Model | Config | Representation | CV MAE | CV RMSE | CV R2 |
 |---|---|---|---|---|---|
-| Dummy (mean) | baseline | original | 30.58 | 39.52 | -0.000 |
-| Linear Regression | baseline | original | 16.01 | 22.51 | 0.675 |
 | Ridge | baseline | original | 16.01 | 22.51 | 0.675 |
 | Ridge | tuned (`alpha=1.0`) | original | 16.01 | 22.51 | 0.675 |
-| KNN | baseline | original | 17.47 | 25.31 | 0.590 |
-| KNN | tuned (`k=5, p=1, distance`) | original | 15.75 | 23.75 | 0.639 |
-| MLP | baseline | original | 13.40 | 19.31 | 0.761 |
 | Random Forest | baseline | original | 11.11 | 18.09 | 0.790 |
 | Random Forest | tuned (`max_depth=24, max_features=0.7`) | original | 11.42 | 18.04 | 0.792 |
 | XGBoost | baseline | original | 12.23 | 18.11 | 0.790 |
@@ -58,8 +53,7 @@ All Milestone 2 experiments have been executed on the 5-fold CV dev protocol (`n
 | Model | Original CV MAE / R2 | PCA (95%) CV MAE / R2 |
 |---|---|---|
 | Ridge | 16.01 / 0.675 | 19.05 / 0.551 |
-| KNN | 17.47 / 0.590 | 18.52 / 0.540 |
-| MLP | 13.40 / 0.761 | 14.83 / 0.708 |
+| XGBoost | 12.23 / 0.790 | 14.79 / 0.704 |
 
 #### Final One-Time Test Evaluation (`n_test = 10,456`)
 
