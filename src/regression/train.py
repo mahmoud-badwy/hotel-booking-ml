@@ -159,7 +159,7 @@ def run_tuning(model: str = "all", n_jobs: int = 1, n_iter_override: int | None 
     return results
 
 
-def run_pca_experiment(models: list[str] | None = None, variance_threshold: float = 0.95, n_jobs: int = 1):
+def run_pca_experiment(models: list[str] | None = None, variance_threshold: float = 0.99, n_jobs: int = 1):
     """Compare models with vs without PCA (fitted inside each CV fold)."""
     cfg, reg_cfg = load_config(), load_regression_config()
     seed, n_splits = cfg["project"]["seed"], cfg["cv"]["n_splits"]
