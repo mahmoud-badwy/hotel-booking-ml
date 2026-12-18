@@ -61,7 +61,7 @@ def build_regression_pipeline(model_name, reg_cfg, seed=42, params=None, log_tar
 def build_pca_regression_pipeline(
     model_name: str,
     reg_cfg: dict,
-    n_components: float | int = 0.95,
+    n_components: float | int = 0.99,
     seed: int = 42,
     params: dict | None = None,
 ) -> Pipeline:

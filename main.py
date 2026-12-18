@@ -126,7 +126,7 @@ def main():
     pca = sub.add_parser("pca", help="PCA dimensionality reduction comparison")
     pca.add_argument("--task", required=True, choices=["regression", "classification"])
     pca.add_argument("--models", default=None, help="comma-separated model names")
-    pca.add_argument("--variance", type=float, default=0.95)
+    pca.add_argument("--variance", type=float, default=0.99)
     pca.add_argument("--n-jobs", type=int, default=1)
     pca.set_defaults(func=_pca)
 
