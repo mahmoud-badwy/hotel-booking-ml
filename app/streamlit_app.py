@@ -502,15 +502,18 @@ def main():
                 cluster_id = int(clu_pipe.predict(clu_df)[0])
                 st.metric("Assigned Customer Segment", f"Cluster {cluster_id}")
                 st.caption(f"Clustering artifact: `{selected_clu}.joblib`")
-                prof_df = _read_csv_if_exists(out_root / "clustering" / "cluster_profiles.csv")
-                if prof_df is not None and cluster_id in prof_df["cluster"].values:
-                    c_row = prof_df[prof_df["cluster"] == cluster_id].iloc[0]
-                    st.info(
-                        f"**Segment Share:** {c_row['percent']}% • "
-                        f"**Median LeadTime:** {c_row['median_LeadTime']:.0f}d • "
-                        f"**Median Nights:** {c_row['median_TotalNights']:.0f} • "
-                        f"**Top Segment:** {c_row['top_MarketSegment']}"
-                    )
+                clu_out = out_root / "clustering"
+                profile_model = _read_json_if_exists(clu_out / "selected_model.json")
+                if profile_model and selected_clu == f"{profile_model['algorithm']}_{profile_model['stage']}":
+                    prof_df = _read_csv_if_exists(clu_out / "cluster_profiles.csv")
+                    if prof_df is not None and cluster_id in prof_df["cluster"].values:
+                        c_row = prof_df[prof_df["cluster"] == cluster_id].iloc[0]
+                        st.info(
+                            f"**Segment Share:** {c_row['percent']}% • "
+                            f"**Median LeadTime:** {c_row['median_LeadTime']:.0f}d • "
+                            f"**Median Nights:** {c_row['median_TotalNights']:.0f} • "
+                            f"**Top Segment:** {c_row['top_MarketSegment']}"
+                        )
 
     # ------------------------------------------------------------------
     # 6. Train & Saved Artifacts
