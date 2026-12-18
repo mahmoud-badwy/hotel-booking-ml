@@ -93,12 +93,12 @@ def test_scaler_fitted_on_train_only(reg_cfg, raw_df):
 
 
 # ---------- pipeline ----------
-@pytest.mark.parametrize("model", ["dummy", "linear", "ridge", "random_forest", "knn", "mlp"])
+@pytest.mark.parametrize("model", ["ridge", "random_forest", "xgboost"])
 def test_pipeline_fit_predict(reg_cfg, raw_df, y_synth, model):
     if model == "random_forest":
         params = {"n_estimators": 10}
-    elif model == "mlp":
-        params = {"max_iter": 10, "hidden_layer_sizes": (16,)}
+    elif model == "xgboost":
+        params = {"n_estimators": 10}
     else:
         params = None
     pipe = build_regression_pipeline(model, reg_cfg, params=params).fit(raw_df, y_synth)
@@ -107,33 +107,37 @@ def test_pipeline_fit_predict(reg_cfg, raw_df, y_synth, model):
 
 
 def test_pca_pipeline_fit_predict(reg_cfg, raw_df, y_synth):
-    from src.regression.pca_experiment import build_pca_regression_pipeline
+    from src.regression.pipeline import build_pca_regression_pipeline
     pipe = build_pca_regression_pipeline("ridge", reg_cfg, n_components=0.95, seed=42).fit(raw_df, y_synth)
     pred = pipe.predict(raw_df)
     assert pred.shape == (len(raw_df),) and np.isfinite(pred).all()
 
 
 def test_log_target_returns_euros(reg_cfg, raw_df, y_synth):
-    pipe = build_regression_pipeline("linear", reg_cfg, log_target=True).fit(raw_df, y_synth)
+    pipe = build_regression_pipeline("ridge", reg_cfg, log_target=True).fit(raw_df, y_synth)
     pred = pipe.predict(raw_df)
     assert 20 < pred.mean() < 300                      # euro scale, not log scale
 
 
 def test_cv_is_reproducible(reg_cfg, raw_df, y_synth):
-    a = cross_validate_pipeline(build_regression_pipeline("linear", reg_cfg), raw_df, y_synth, 3, 42)
-    b = cross_validate_pipeline(build_regression_pipeline("linear", reg_cfg), raw_df, y_synth, 3, 42)
+    a = cross_validate_pipeline(build_regression_pipeline("ridge", reg_cfg), raw_df, y_synth, 3, 42)
+    b = cross_validate_pipeline(build_regression_pipeline("ridge", reg_cfg), raw_df, y_synth, 3, 42)
     assert a["cv_mae_mean"] == b["cv_mae_mean"]
 
 
-def test_baseline_beats_dummy(reg_cfg, raw_df, y_synth):
-    dummy = cross_validate_pipeline(build_regression_pipeline("dummy", reg_cfg), raw_df, y_synth, 3, 42)
-    lin = cross_validate_pipeline(build_regression_pipeline("linear", reg_cfg), raw_df, y_synth, 3, 42)
-    assert lin["cv_mae_mean"] < dummy["cv_mae_mean"]
+def test_baseline_beats_mean_floor(reg_cfg, raw_df, y_synth):
+    from sklearn.dummy import DummyRegressor
+    from sklearn.pipeline import Pipeline
+    from src.preprocessing.regression_preprocessing import build_regression_preprocessor
+    dummy = Pipeline([("pre", build_regression_preprocessor(reg_cfg, scale=False)), ("m", DummyRegressor())])
+    d_res = cross_validate_pipeline(dummy, raw_df, y_synth, 3, 42)
+    r_res = cross_validate_pipeline(build_regression_pipeline("ridge", reg_cfg), raw_df, y_synth, 3, 42)
+    assert r_res["cv_mae_mean"] < d_res["cv_mae_mean"]
 
 
 # ---------- artifacts ----------
 def test_artifact_roundtrip(reg_cfg, raw_df, y_synth, tmp_path):
-    pipe = build_regression_pipeline("linear", reg_cfg).fit(raw_df, y_synth)
+    pipe = build_regression_pipeline("ridge", reg_cfg).fit(raw_df, y_synth)
     save_artifact(pipe, "regression", "t", metadata={"x": 1}, base_dir=tmp_path)
     loaded, meta = load_artifact("regression", "t", base_dir=tmp_path)
     assert np.allclose(pipe.predict(raw_df), loaded.predict(raw_df))
