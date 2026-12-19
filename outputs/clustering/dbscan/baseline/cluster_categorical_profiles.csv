@@ -1,0 +1,2373 @@
+cluster,feature,category,proportion
+-1,Meal,BB,0.7038180797304885
+-1,Meal,HB,0.15946097697922515
+-1,Meal,SC,0.13419427288040428
+-1,Meal,FB,0.0025266704098820887
+-1,MarketSegment,Online TA,0.3641212801796743
+-1,MarketSegment,Direct,0.2765300393037619
+-1,MarketSegment,Offline TA/TO,0.1900617630544638
+-1,MarketSegment,Corporate,0.060640089837170126
+-1,MarketSegment,Complementary,0.04912970241437395
+-1,MarketSegment,Groups,0.04828747894441325
+-1,MarketSegment,Aviation,0.010668163952835485
+-1,MarketSegment,Undefined,0.0005614823133071309
+-1,CustomerType,Transient,0.6327905670971364
+-1,CustomerType,Transient-Party,0.23610331274564852
+-1,CustomerType,Contract,0.06934306569343066
+-1,CustomerType,Group,0.06176305446378439
+-1,ReservedRoomType,A,0.39387984278495225
+-1,ReservedRoomType,D,0.20269511510387422
+-1,ReservedRoomType,E,0.12436833239752948
+-1,ReservedRoomType,F,0.10387422796181921
+-1,ReservedRoomType,B,0.09797866367209433
+-1,ReservedRoomType,G,0.07243121841661988
+-1,ReservedRoomType,C,0.0039303761931499155
+-1,ReservedRoomType,P,0.0008422234699606962
+0,Meal,BB,1.0
+0,MarketSegment,Online TA,1.0
+0,CustomerType,Transient,1.0
+0,ReservedRoomType,A,1.0
+1,Meal,BB,1.0
+1,MarketSegment,Online TA,1.0
+1,CustomerType,Transient,1.0
+1,ReservedRoomType,A,1.0
+2,Meal,BB,1.0
+2,MarketSegment,Online TA,1.0
+2,CustomerType,Transient,1.0
+2,ReservedRoomType,A,1.0
+3,Meal,BB,1.0
+3,MarketSegment,Online TA,1.0
+3,CustomerType,Transient,1.0
+3,ReservedRoomType,A,1.0
+4,Meal,HB,1.0
+4,MarketSegment,Groups,1.0
+4,CustomerType,Transient-Party,1.0
+4,ReservedRoomType,A,1.0
+5,Meal,HB,1.0
+5,MarketSegment,Groups,1.0
+5,CustomerType,Transient-Party,1.0
+5,ReservedRoomType,A,1.0
+6,Meal,HB,1.0
+6,MarketSegment,Groups,1.0
+6,CustomerType,Transient-Party,1.0
+6,ReservedRoomType,A,1.0
+7,Meal,BB,1.0
+7,MarketSegment,Offline TA/TO,1.0
+7,CustomerType,Transient,1.0
+7,ReservedRoomType,A,1.0
+8,Meal,SC,1.0
+8,MarketSegment,Online TA,1.0
+8,CustomerType,Transient,1.0
+8,ReservedRoomType,A,1.0
+9,Meal,BB,1.0
+9,MarketSegment,Online TA,1.0
+9,CustomerType,Transient,1.0
+9,ReservedRoomType,A,1.0
+10,Meal,BB,1.0
+10,MarketSegment,Online TA,1.0
+10,CustomerType,Transient,1.0
+10,ReservedRoomType,A,1.0
+11,Meal,BB,1.0
+11,MarketSegment,Groups,1.0
+11,CustomerType,Transient-Party,1.0
+11,ReservedRoomType,A,1.0
+12,Meal,SC,1.0
+12,MarketSegment,Online TA,1.0
+12,CustomerType,Transient,1.0
+12,ReservedRoomType,A,1.0
+13,Meal,BB,1.0
+13,MarketSegment,Online TA,1.0
+13,CustomerType,Transient-Party,1.0
+13,ReservedRoomType,A,1.0
+14,Meal,BB,1.0
+14,MarketSegment,Offline TA/TO,1.0
+14,CustomerType,Transient,1.0
+14,ReservedRoomType,A,1.0
+15,Meal,BB,1.0
+15,MarketSegment,Online TA,1.0
+15,CustomerType,Transient-Party,1.0
+15,ReservedRoomType,A,1.0
+16,Meal,BB,1.0
+16,MarketSegment,Direct,1.0
+16,CustomerType,Transient-Party,1.0
+16,ReservedRoomType,B,1.0
+17,Meal,BB,1.0
+17,MarketSegment,Groups,1.0
+17,CustomerType,Transient-Party,1.0
+17,ReservedRoomType,A,1.0
+18,Meal,BB,1.0
+18,MarketSegment,Offline TA/TO,1.0
+18,CustomerType,Transient,1.0
+18,ReservedRoomType,A,1.0
+19,Meal,BB,1.0
+19,MarketSegment,Online TA,1.0
+19,CustomerType,Transient,1.0
+19,ReservedRoomType,A,1.0
+20,Meal,BB,1.0
+20,MarketSegment,Groups,1.0
+20,CustomerType,Transient,1.0
+20,ReservedRoomType,A,1.0
+21,Meal,BB,1.0
+21,MarketSegment,Direct,1.0
+21,CustomerType,Transient,1.0
+21,ReservedRoomType,A,1.0
+22,Meal,BB,1.0
+22,MarketSegment,Offline TA/TO,1.0
+22,CustomerType,Transient,1.0
+22,ReservedRoomType,A,1.0
+23,Meal,SC,1.0
+23,MarketSegment,Online TA,1.0
+23,CustomerType,Transient,1.0
+23,ReservedRoomType,A,1.0
+24,Meal,BB,1.0
+24,MarketSegment,Offline TA/TO,1.0
+24,CustomerType,Transient-Party,1.0
+24,ReservedRoomType,A,1.0
+25,Meal,HB,1.0
+25,MarketSegment,Offline TA/TO,1.0
+25,CustomerType,Transient-Party,1.0
+25,ReservedRoomType,A,1.0
+26,Meal,HB,1.0
+26,MarketSegment,Offline TA/TO,1.0
+26,CustomerType,Transient-Party,1.0
+26,ReservedRoomType,A,1.0
+27,Meal,BB,1.0
+27,MarketSegment,Offline TA/TO,1.0
+27,CustomerType,Transient,1.0
+27,ReservedRoomType,A,1.0
+28,Meal,BB,1.0
+28,MarketSegment,Direct,1.0
+28,CustomerType,Transient,1.0
+28,ReservedRoomType,A,1.0
+29,Meal,BB,1.0
+29,MarketSegment,Online TA,1.0
+29,CustomerType,Transient-Party,1.0
+29,ReservedRoomType,A,1.0
+30,Meal,BB,1.0
+30,MarketSegment,Direct,1.0
+30,CustomerType,Transient,1.0
+30,ReservedRoomType,A,1.0
+31,Meal,BB,1.0
+31,MarketSegment,Online TA,1.0
+31,CustomerType,Transient,1.0
+31,ReservedRoomType,A,1.0
+32,Meal,BB,1.0
+32,MarketSegment,Direct,1.0
+32,CustomerType,Transient,1.0
+32,ReservedRoomType,A,1.0
+33,Meal,SC,1.0
+33,MarketSegment,Direct,1.0
+33,CustomerType,Transient,1.0
+33,ReservedRoomType,A,1.0
+34,Meal,BB,1.0
+34,MarketSegment,Online TA,1.0
+34,CustomerType,Transient,1.0
+34,ReservedRoomType,D,1.0
+35,Meal,BB,1.0
+35,MarketSegment,Groups,1.0
+35,CustomerType,Transient-Party,1.0
+35,ReservedRoomType,A,1.0
+36,Meal,BB,1.0
+36,MarketSegment,Groups,1.0
+36,CustomerType,Transient-Party,1.0
+36,ReservedRoomType,A,1.0
+37,Meal,HB,1.0
+37,MarketSegment,Offline TA/TO,1.0
+37,CustomerType,Transient-Party,1.0
+37,ReservedRoomType,A,1.0
+38,Meal,BB,1.0
+38,MarketSegment,Groups,1.0
+38,CustomerType,Transient-Party,1.0
+38,ReservedRoomType,A,1.0
+39,Meal,BB,1.0
+39,MarketSegment,Groups,1.0
+39,CustomerType,Transient,1.0
+39,ReservedRoomType,A,1.0
+40,Meal,BB,1.0
+40,MarketSegment,Online TA,1.0
+40,CustomerType,Transient-Party,1.0
+40,ReservedRoomType,B,1.0
+41,Meal,BB,1.0
+41,MarketSegment,Online TA,1.0
+41,CustomerType,Transient-Party,1.0
+41,ReservedRoomType,A,1.0
+42,Meal,SC,1.0
+42,MarketSegment,Online TA,1.0
+42,CustomerType,Transient,1.0
+42,ReservedRoomType,A,1.0
+43,Meal,HB,1.0
+43,MarketSegment,Offline TA/TO,1.0
+43,CustomerType,Transient,1.0
+43,ReservedRoomType,A,1.0
+44,Meal,BB,1.0
+44,MarketSegment,Groups,1.0
+44,CustomerType,Transient,1.0
+44,ReservedRoomType,A,1.0
+45,Meal,HB,1.0
+45,MarketSegment,Groups,1.0
+45,CustomerType,Transient-Party,1.0
+45,ReservedRoomType,A,1.0
+46,Meal,HB,1.0
+46,MarketSegment,Groups,1.0
+46,CustomerType,Transient-Party,1.0
+46,ReservedRoomType,A,1.0
+47,Meal,HB,1.0
+47,MarketSegment,Groups,1.0
+47,CustomerType,Transient-Party,1.0
+47,ReservedRoomType,A,1.0
+48,Meal,BB,1.0
+48,MarketSegment,Direct,1.0
+48,CustomerType,Transient,1.0
+48,ReservedRoomType,D,1.0
+49,Meal,BB,1.0
+49,MarketSegment,Groups,1.0
+49,CustomerType,Transient-Party,1.0
+49,ReservedRoomType,A,1.0
+50,Meal,BB,1.0
+50,MarketSegment,Direct,1.0
+50,CustomerType,Transient,1.0
+50,ReservedRoomType,D,1.0
+51,Meal,BB,1.0
+51,MarketSegment,Online TA,1.0
+51,CustomerType,Transient,1.0
+51,ReservedRoomType,A,1.0
+52,Meal,BB,1.0
+52,MarketSegment,Online TA,1.0
+52,CustomerType,Transient,1.0
+52,ReservedRoomType,D,1.0
+53,Meal,HB,1.0
+53,MarketSegment,Groups,1.0
+53,CustomerType,Transient-Party,1.0
+53,ReservedRoomType,A,1.0
+54,Meal,BB,1.0
+54,MarketSegment,Groups,1.0
+54,CustomerType,Transient-Party,1.0
+54,ReservedRoomType,A,1.0
+55,Meal,HB,1.0
+55,MarketSegment,Groups,1.0
+55,CustomerType,Transient-Party,1.0
+55,ReservedRoomType,A,1.0
+56,Meal,BB,1.0
+56,MarketSegment,Corporate,1.0
+56,CustomerType,Transient,1.0
+56,ReservedRoomType,A,1.0
+57,Meal,BB,1.0
+57,MarketSegment,Offline TA/TO,1.0
+57,CustomerType,Transient,1.0
+57,ReservedRoomType,A,1.0
+58,Meal,BB,1.0
+58,MarketSegment,Online TA,1.0
+58,CustomerType,Transient,1.0
+58,ReservedRoomType,A,1.0
+59,Meal,BB,1.0
+59,MarketSegment,Direct,1.0
+59,CustomerType,Transient,1.0
+59,ReservedRoomType,A,1.0
+60,Meal,BB,1.0
+60,MarketSegment,Corporate,1.0
+60,CustomerType,Transient,1.0
+60,ReservedRoomType,A,1.0
+61,Meal,BB,1.0
+61,MarketSegment,Direct,1.0
+61,CustomerType,Transient,1.0
+61,ReservedRoomType,A,1.0
+62,Meal,BB,1.0
+62,MarketSegment,Online TA,1.0
+62,CustomerType,Transient,1.0
+62,ReservedRoomType,A,1.0
+63,Meal,BB,1.0
+63,MarketSegment,Offline TA/TO,1.0
+63,CustomerType,Transient,1.0
+63,ReservedRoomType,A,1.0
+64,Meal,BB,1.0
+64,MarketSegment,Corporate,1.0
+64,CustomerType,Transient,1.0
+64,ReservedRoomType,A,1.0
+65,Meal,BB,1.0
+65,MarketSegment,Complementary,1.0
+65,CustomerType,Transient,1.0
+65,ReservedRoomType,E,1.0
+66,Meal,BB,1.0
+66,MarketSegment,Online TA,1.0
+66,CustomerType,Transient-Party,1.0
+66,ReservedRoomType,A,1.0
+67,Meal,BB,1.0
+67,MarketSegment,Complementary,1.0
+67,CustomerType,Transient,1.0
+67,ReservedRoomType,D,1.0
+68,Meal,BB,1.0
+68,MarketSegment,Complementary,1.0
+68,CustomerType,Transient,1.0
+68,ReservedRoomType,A,1.0
+69,Meal,BB,1.0
+69,MarketSegment,Groups,1.0
+69,CustomerType,Transient,1.0
+69,ReservedRoomType,A,1.0
+70,Meal,BB,1.0
+70,MarketSegment,Groups,1.0
+70,CustomerType,Transient,1.0
+70,ReservedRoomType,A,1.0
+71,Meal,BB,1.0
+71,MarketSegment,Groups,1.0
+71,CustomerType,Transient-Party,1.0
+71,ReservedRoomType,A,1.0
+72,Meal,SC,1.0
+72,MarketSegment,Online TA,1.0
+72,CustomerType,Contract,1.0
+72,ReservedRoomType,A,1.0
+73,Meal,BB,1.0
+73,MarketSegment,Complementary,1.0
+73,CustomerType,Transient,1.0
+73,ReservedRoomType,A,1.0
+74,Meal,BB,1.0
+74,MarketSegment,Direct,1.0
+74,CustomerType,Transient,1.0
+74,ReservedRoomType,D,1.0
+75,Meal,BB,1.0
+75,MarketSegment,Complementary,1.0
+75,CustomerType,Transient,1.0
+75,ReservedRoomType,E,1.0
+76,Meal,BB,1.0
+76,MarketSegment,Corporate,1.0
+76,CustomerType,Transient-Party,1.0
+76,ReservedRoomType,A,1.0
+77,Meal,BB,1.0
+77,MarketSegment,Complementary,1.0
+77,CustomerType,Transient,1.0
+77,ReservedRoomType,A,1.0
+78,Meal,BB,1.0
+78,MarketSegment,Direct,1.0
+78,CustomerType,Transient-Party,1.0
+78,ReservedRoomType,B,1.0
+79,Meal,BB,1.0
+79,MarketSegment,Corporate,1.0
+79,CustomerType,Transient-Party,1.0
+79,ReservedRoomType,A,1.0
+80,Meal,BB,1.0
+80,MarketSegment,Corporate,1.0
+80,CustomerType,Transient-Party,1.0
+80,ReservedRoomType,A,1.0
+81,Meal,BB,1.0
+81,MarketSegment,Direct,1.0
+81,CustomerType,Transient-Party,1.0
+81,ReservedRoomType,B,1.0
+82,Meal,BB,1.0
+82,MarketSegment,Offline TA/TO,1.0
+82,CustomerType,Transient-Party,1.0
+82,ReservedRoomType,A,1.0
+83,Meal,BB,1.0
+83,MarketSegment,Online TA,1.0
+83,CustomerType,Contract,1.0
+83,ReservedRoomType,A,1.0
+84,Meal,BB,1.0
+84,MarketSegment,Offline TA/TO,1.0
+84,CustomerType,Transient-Party,1.0
+84,ReservedRoomType,A,1.0
+85,Meal,BB,1.0
+85,MarketSegment,Online TA,1.0
+85,CustomerType,Contract,1.0
+85,ReservedRoomType,A,1.0
+86,Meal,BB,1.0
+86,MarketSegment,Direct,1.0
+86,CustomerType,Transient,1.0
+86,ReservedRoomType,A,1.0
+87,Meal,BB,1.0
+87,MarketSegment,Online TA,1.0
+87,CustomerType,Contract,1.0
+87,ReservedRoomType,A,1.0
+88,Meal,SC,1.0
+88,MarketSegment,Online TA,1.0
+88,CustomerType,Transient,1.0
+88,ReservedRoomType,A,1.0
+89,Meal,SC,1.0
+89,MarketSegment,Online TA,1.0
+89,CustomerType,Contract,1.0
+89,ReservedRoomType,A,1.0
+90,Meal,BB,1.0
+90,MarketSegment,Online TA,1.0
+90,CustomerType,Contract,1.0
+90,ReservedRoomType,A,1.0
+91,Meal,SC,1.0
+91,MarketSegment,Online TA,1.0
+91,CustomerType,Transient,1.0
+91,ReservedRoomType,A,1.0
+92,Meal,BB,1.0
+92,MarketSegment,Online TA,1.0
+92,CustomerType,Contract,1.0
+92,ReservedRoomType,A,1.0
+93,Meal,BB,1.0
+93,MarketSegment,Direct,1.0
+93,CustomerType,Transient,1.0
+93,ReservedRoomType,A,1.0
+94,Meal,BB,1.0
+94,MarketSegment,Online TA,1.0
+94,CustomerType,Transient,1.0
+94,ReservedRoomType,A,1.0
+95,Meal,BB,1.0
+95,MarketSegment,Online TA,1.0
+95,CustomerType,Contract,1.0
+95,ReservedRoomType,A,1.0
+96,Meal,BB,1.0
+96,MarketSegment,Online TA,1.0
+96,CustomerType,Transient-Party,1.0
+96,ReservedRoomType,A,1.0
+97,Meal,BB,1.0
+97,MarketSegment,Direct,1.0
+97,CustomerType,Transient,1.0
+97,ReservedRoomType,D,1.0
+98,Meal,SC,1.0
+98,MarketSegment,Direct,1.0
+98,CustomerType,Transient,1.0
+98,ReservedRoomType,A,1.0
+99,Meal,BB,1.0
+99,MarketSegment,Direct,1.0
+99,CustomerType,Transient,1.0
+99,ReservedRoomType,E,1.0
+100,Meal,BB,1.0
+100,MarketSegment,Online TA,1.0
+100,CustomerType,Transient,1.0
+100,ReservedRoomType,F,1.0
+101,Meal,BB,1.0
+101,MarketSegment,Online TA,1.0
+101,CustomerType,Transient,1.0
+101,ReservedRoomType,F,1.0
+102,Meal,BB,1.0
+102,MarketSegment,Direct,1.0
+102,CustomerType,Transient,1.0
+102,ReservedRoomType,A,1.0
+103,Meal,BB,1.0
+103,MarketSegment,Offline TA/TO,1.0
+103,CustomerType,Transient,1.0
+103,ReservedRoomType,A,1.0
+104,Meal,BB,1.0
+104,MarketSegment,Direct,1.0
+104,CustomerType,Transient,1.0
+104,ReservedRoomType,A,1.0
+105,Meal,SC,1.0
+105,MarketSegment,Online TA,1.0
+105,CustomerType,Contract,1.0
+105,ReservedRoomType,A,1.0
+106,Meal,SC,1.0
+106,MarketSegment,Online TA,1.0
+106,CustomerType,Contract,1.0
+106,ReservedRoomType,A,1.0
+107,Meal,BB,1.0
+107,MarketSegment,Online TA,1.0
+107,CustomerType,Transient,1.0
+107,ReservedRoomType,A,1.0
+108,Meal,BB,1.0
+108,MarketSegment,Online TA,1.0
+108,CustomerType,Transient-Party,1.0
+108,ReservedRoomType,B,1.0
+109,Meal,BB,1.0
+109,MarketSegment,Online TA,1.0
+109,CustomerType,Transient-Party,1.0
+109,ReservedRoomType,B,1.0
+110,Meal,BB,1.0
+110,MarketSegment,Direct,1.0
+110,CustomerType,Transient,1.0
+110,ReservedRoomType,E,1.0
+111,Meal,BB,1.0
+111,MarketSegment,Online TA,1.0
+111,CustomerType,Transient-Party,1.0
+111,ReservedRoomType,A,1.0
+112,Meal,BB,1.0
+112,MarketSegment,Online TA,1.0
+112,CustomerType,Transient-Party,1.0
+112,ReservedRoomType,B,1.0
+113,Meal,BB,1.0
+113,MarketSegment,Direct,1.0
+113,CustomerType,Transient,1.0
+113,ReservedRoomType,A,1.0
+114,Meal,HB,1.0
+114,MarketSegment,Offline TA/TO,1.0
+114,CustomerType,Transient-Party,1.0
+114,ReservedRoomType,A,1.0
+115,Meal,HB,1.0
+115,MarketSegment,Offline TA/TO,1.0
+115,CustomerType,Transient-Party,1.0
+115,ReservedRoomType,A,1.0
+116,Meal,BB,1.0
+116,MarketSegment,Direct,1.0
+116,CustomerType,Transient,1.0
+116,ReservedRoomType,B,1.0
+117,Meal,BB,1.0
+117,MarketSegment,Direct,1.0
+117,CustomerType,Transient,1.0
+117,ReservedRoomType,F,1.0
+118,Meal,BB,1.0
+118,MarketSegment,Online TA,1.0
+118,CustomerType,Contract,1.0
+118,ReservedRoomType,F,1.0
+119,Meal,BB,1.0
+119,MarketSegment,Direct,1.0
+119,CustomerType,Transient,1.0
+119,ReservedRoomType,A,1.0
+120,Meal,BB,1.0
+120,MarketSegment,Direct,1.0
+120,CustomerType,Transient,1.0
+120,ReservedRoomType,A,1.0
+121,Meal,SC,1.0
+121,MarketSegment,Online TA,1.0
+121,CustomerType,Contract,1.0
+121,ReservedRoomType,D,1.0
+122,Meal,BB,1.0
+122,MarketSegment,Online TA,1.0
+122,CustomerType,Contract,1.0
+122,ReservedRoomType,A,1.0
+123,Meal,BB,1.0
+123,MarketSegment,Online TA,1.0
+123,CustomerType,Transient,1.0
+123,ReservedRoomType,F,1.0
+124,Meal,BB,1.0
+124,MarketSegment,Corporate,1.0
+124,CustomerType,Transient,1.0
+124,ReservedRoomType,A,1.0
+125,Meal,BB,1.0
+125,MarketSegment,Corporate,1.0
+125,CustomerType,Transient,1.0
+125,ReservedRoomType,A,1.0
+126,Meal,BB,1.0
+126,MarketSegment,Offline TA/TO,1.0
+126,CustomerType,Transient-Party,1.0
+126,ReservedRoomType,A,1.0
+127,Meal,SC,1.0
+127,MarketSegment,Online TA,1.0
+127,CustomerType,Contract,1.0
+127,ReservedRoomType,A,1.0
+128,Meal,BB,1.0
+128,MarketSegment,Direct,1.0
+128,CustomerType,Transient,1.0
+128,ReservedRoomType,D,1.0
+129,Meal,BB,1.0
+129,MarketSegment,Direct,1.0
+129,CustomerType,Transient,1.0
+129,ReservedRoomType,D,1.0
+130,Meal,BB,1.0
+130,MarketSegment,Online TA,1.0
+130,CustomerType,Contract,1.0
+130,ReservedRoomType,F,1.0
+131,Meal,BB,1.0
+131,MarketSegment,Direct,1.0
+131,CustomerType,Transient,1.0
+131,ReservedRoomType,D,1.0
+132,Meal,SC,1.0
+132,MarketSegment,Online TA,1.0
+132,CustomerType,Contract,1.0
+132,ReservedRoomType,A,1.0
+133,Meal,BB,1.0
+133,MarketSegment,Complementary,1.0
+133,CustomerType,Transient,1.0
+133,ReservedRoomType,A,1.0
+134,Meal,BB,1.0
+134,MarketSegment,Direct,1.0
+134,CustomerType,Transient,1.0
+134,ReservedRoomType,A,1.0
+135,Meal,BB,1.0
+135,MarketSegment,Online TA,1.0
+135,CustomerType,Transient,1.0
+135,ReservedRoomType,A,1.0
+136,Meal,HB,1.0
+136,MarketSegment,Offline TA/TO,1.0
+136,CustomerType,Transient-Party,1.0
+136,ReservedRoomType,A,1.0
+137,Meal,BB,1.0
+137,MarketSegment,Direct,1.0
+137,CustomerType,Transient-Party,1.0
+137,ReservedRoomType,A,1.0
+138,Meal,BB,1.0
+138,MarketSegment,Direct,1.0
+138,CustomerType,Transient,1.0
+138,ReservedRoomType,D,1.0
+139,Meal,BB,1.0
+139,MarketSegment,Direct,1.0
+139,CustomerType,Transient,1.0
+139,ReservedRoomType,D,1.0
+140,Meal,BB,1.0
+140,MarketSegment,Complementary,1.0
+140,CustomerType,Transient,1.0
+140,ReservedRoomType,A,1.0
+141,Meal,BB,1.0
+141,MarketSegment,Online TA,1.0
+141,CustomerType,Contract,1.0
+141,ReservedRoomType,A,1.0
+142,Meal,BB,1.0
+142,MarketSegment,Direct,1.0
+142,CustomerType,Transient,1.0
+142,ReservedRoomType,F,1.0
+143,Meal,BB,1.0
+143,MarketSegment,Direct,1.0
+143,CustomerType,Transient,1.0
+143,ReservedRoomType,B,1.0
+144,Meal,BB,1.0
+144,MarketSegment,Online TA,1.0
+144,CustomerType,Transient,1.0
+144,ReservedRoomType,F,1.0
+145,Meal,BB,1.0
+145,MarketSegment,Offline TA/TO,1.0
+145,CustomerType,Transient,1.0
+145,ReservedRoomType,A,1.0
+146,Meal,BB,1.0
+146,MarketSegment,Direct,1.0
+146,CustomerType,Transient,1.0
+146,ReservedRoomType,D,1.0
+147,Meal,BB,1.0
+147,MarketSegment,Direct,1.0
+147,CustomerType,Transient,1.0
+147,ReservedRoomType,A,1.0
+148,Meal,HB,1.0
+148,MarketSegment,Groups,1.0
+148,CustomerType,Transient,1.0
+148,ReservedRoomType,A,1.0
+149,Meal,BB,1.0
+149,MarketSegment,Direct,1.0
+149,CustomerType,Transient,1.0
+149,ReservedRoomType,E,1.0
+150,Meal,BB,1.0
+150,MarketSegment,Groups,1.0
+150,CustomerType,Transient,1.0
+150,ReservedRoomType,A,1.0
+151,Meal,BB,1.0
+151,MarketSegment,Groups,1.0
+151,CustomerType,Transient-Party,1.0
+151,ReservedRoomType,A,1.0
+152,Meal,BB,1.0
+152,MarketSegment,Groups,1.0
+152,CustomerType,Transient-Party,1.0
+152,ReservedRoomType,A,1.0
+153,Meal,BB,1.0
+153,MarketSegment,Online TA,1.0
+153,CustomerType,Contract,1.0
+153,ReservedRoomType,F,1.0
+154,Meal,HB,1.0
+154,MarketSegment,Offline TA/TO,1.0
+154,CustomerType,Transient-Party,1.0
+154,ReservedRoomType,A,1.0
+155,Meal,HB,1.0
+155,MarketSegment,Offline TA/TO,1.0
+155,CustomerType,Transient-Party,1.0
+155,ReservedRoomType,A,1.0
+156,Meal,BB,1.0
+156,MarketSegment,Direct,1.0
+156,CustomerType,Transient,1.0
+156,ReservedRoomType,E,1.0
+157,Meal,HB,1.0
+157,MarketSegment,Offline TA/TO,1.0
+157,CustomerType,Transient-Party,1.0
+157,ReservedRoomType,A,1.0
+158,Meal,HB,1.0
+158,MarketSegment,Online TA,1.0
+158,CustomerType,Transient,1.0
+158,ReservedRoomType,A,1.0
+159,Meal,BB,1.0
+159,MarketSegment,Offline TA/TO,1.0
+159,CustomerType,Transient,1.0
+159,ReservedRoomType,A,1.0
+160,Meal,BB,1.0
+160,MarketSegment,Groups,1.0
+160,CustomerType,Transient,1.0
+160,ReservedRoomType,A,1.0
+161,Meal,BB,1.0
+161,MarketSegment,Corporate,1.0
+161,CustomerType,Transient,1.0
+161,ReservedRoomType,A,1.0
+162,Meal,BB,1.0
+162,MarketSegment,Online TA,1.0
+162,CustomerType,Contract,1.0
+162,ReservedRoomType,F,1.0
+163,Meal,BB,1.0
+163,MarketSegment,Online TA,1.0
+163,CustomerType,Transient,1.0
+163,ReservedRoomType,D,1.0
+164,Meal,BB,1.0
+164,MarketSegment,Online TA,1.0
+164,CustomerType,Transient,1.0
+164,ReservedRoomType,D,1.0
+165,Meal,BB,1.0
+165,MarketSegment,Corporate,1.0
+165,CustomerType,Transient-Party,1.0
+165,ReservedRoomType,A,1.0
+166,Meal,BB,1.0
+166,MarketSegment,Corporate,1.0
+166,CustomerType,Transient-Party,1.0
+166,ReservedRoomType,A,1.0
+167,Meal,SC,1.0
+167,MarketSegment,Offline TA/TO,1.0
+167,CustomerType,Transient,1.0
+167,ReservedRoomType,A,1.0
+168,Meal,BB,1.0
+168,MarketSegment,Corporate,1.0
+168,CustomerType,Transient,1.0
+168,ReservedRoomType,A,1.0
+169,Meal,BB,1.0
+169,MarketSegment,Corporate,1.0
+169,CustomerType,Transient-Party,1.0
+169,ReservedRoomType,A,1.0
+170,Meal,HB,1.0
+170,MarketSegment,Groups,1.0
+170,CustomerType,Transient,1.0
+170,ReservedRoomType,A,1.0
+171,Meal,BB,1.0
+171,MarketSegment,Offline TA/TO,1.0
+171,CustomerType,Transient,1.0
+171,ReservedRoomType,D,1.0
+172,Meal,BB,1.0
+172,MarketSegment,Offline TA/TO,1.0
+172,CustomerType,Transient,1.0
+172,ReservedRoomType,D,1.0
+173,Meal,BB,1.0
+173,MarketSegment,Online TA,1.0
+173,CustomerType,Transient-Party,1.0
+173,ReservedRoomType,A,1.0
+174,Meal,BB,1.0
+174,MarketSegment,Groups,1.0
+174,CustomerType,Transient,1.0
+174,ReservedRoomType,A,1.0
+175,Meal,BB,1.0
+175,MarketSegment,Offline TA/TO,1.0
+175,CustomerType,Contract,1.0
+175,ReservedRoomType,A,1.0
+176,Meal,HB,1.0
+176,MarketSegment,Groups,1.0
+176,CustomerType,Transient-Party,1.0
+176,ReservedRoomType,A,1.0
+177,Meal,SC,1.0
+177,MarketSegment,Online TA,1.0
+177,CustomerType,Contract,1.0
+177,ReservedRoomType,A,1.0
+178,Meal,SC,1.0
+178,MarketSegment,Online TA,1.0
+178,CustomerType,Transient,1.0
+178,ReservedRoomType,A,1.0
+179,Meal,BB,1.0
+179,MarketSegment,Offline TA/TO,1.0
+179,CustomerType,Contract,1.0
+179,ReservedRoomType,A,1.0
+180,Meal,BB,1.0
+180,MarketSegment,Offline TA/TO,1.0
+180,CustomerType,Transient,1.0
+180,ReservedRoomType,A,1.0
+181,Meal,BB,1.0
+181,MarketSegment,Direct,1.0
+181,CustomerType,Transient-Party,1.0
+181,ReservedRoomType,A,1.0
+182,Meal,BB,1.0
+182,MarketSegment,Online TA,1.0
+182,CustomerType,Transient-Party,1.0
+182,ReservedRoomType,A,1.0
+183,Meal,BB,1.0
+183,MarketSegment,Online TA,1.0
+183,CustomerType,Contract,1.0
+183,ReservedRoomType,F,1.0
+184,Meal,HB,1.0
+184,MarketSegment,Offline TA/TO,1.0
+184,CustomerType,Transient,1.0
+184,ReservedRoomType,D,1.0
+185,Meal,HB,1.0
+185,MarketSegment,Offline TA/TO,1.0
+185,CustomerType,Transient,1.0
+185,ReservedRoomType,A,1.0
+186,Meal,BB,1.0
+186,MarketSegment,Online TA,1.0
+186,CustomerType,Transient,1.0
+186,ReservedRoomType,D,1.0
+187,Meal,SC,1.0
+187,MarketSegment,Online TA,1.0
+187,CustomerType,Transient-Party,1.0
+187,ReservedRoomType,A,1.0
+188,Meal,BB,1.0
+188,MarketSegment,Offline TA/TO,1.0
+188,CustomerType,Transient-Party,1.0
+188,ReservedRoomType,A,1.0
+189,Meal,BB,1.0
+189,MarketSegment,Online TA,1.0
+189,CustomerType,Transient,1.0
+189,ReservedRoomType,D,1.0
+190,Meal,BB,1.0
+190,MarketSegment,Offline TA/TO,1.0
+190,CustomerType,Transient-Party,1.0
+190,ReservedRoomType,A,1.0
+191,Meal,BB,1.0
+191,MarketSegment,Offline TA/TO,1.0
+191,CustomerType,Transient,1.0
+191,ReservedRoomType,D,1.0
+192,Meal,BB,1.0
+192,MarketSegment,Offline TA/TO,1.0
+192,CustomerType,Transient-Party,1.0
+192,ReservedRoomType,A,1.0
+193,Meal,BB,1.0
+193,MarketSegment,Offline TA/TO,1.0
+193,CustomerType,Transient-Party,1.0
+193,ReservedRoomType,A,1.0
+194,Meal,BB,1.0
+194,MarketSegment,Groups,1.0
+194,CustomerType,Transient,1.0
+194,ReservedRoomType,A,1.0
+195,Meal,HB,1.0
+195,MarketSegment,Offline TA/TO,1.0
+195,CustomerType,Transient-Party,1.0
+195,ReservedRoomType,A,1.0
+196,Meal,HB,1.0
+196,MarketSegment,Offline TA/TO,1.0
+196,CustomerType,Transient,1.0
+196,ReservedRoomType,A,1.0
+197,Meal,BB,1.0
+197,MarketSegment,Online TA,1.0
+197,CustomerType,Group,1.0
+197,ReservedRoomType,A,1.0
+198,Meal,BB,1.0
+198,MarketSegment,Groups,1.0
+198,CustomerType,Transient,1.0
+198,ReservedRoomType,A,1.0
+199,Meal,BB,1.0
+199,MarketSegment,Online TA,1.0
+199,CustomerType,Contract,1.0
+199,ReservedRoomType,F,1.0
+200,Meal,SC,1.0
+200,MarketSegment,Online TA,1.0
+200,CustomerType,Transient,1.0
+200,ReservedRoomType,A,1.0
+201,Meal,BB,1.0
+201,MarketSegment,Offline TA/TO,1.0
+201,CustomerType,Transient,1.0
+201,ReservedRoomType,A,1.0
+202,Meal,HB,1.0
+202,MarketSegment,Offline TA/TO,1.0
+202,CustomerType,Transient-Party,1.0
+202,ReservedRoomType,A,1.0
+203,Meal,HB,1.0
+203,MarketSegment,Offline TA/TO,1.0
+203,CustomerType,Transient-Party,1.0
+203,ReservedRoomType,A,1.0
+204,Meal,HB,1.0
+204,MarketSegment,Offline TA/TO,1.0
+204,CustomerType,Transient-Party,1.0
+204,ReservedRoomType,D,1.0
+205,Meal,HB,1.0
+205,MarketSegment,Offline TA/TO,1.0
+205,CustomerType,Transient-Party,1.0
+205,ReservedRoomType,D,1.0
+206,Meal,BB,1.0
+206,MarketSegment,Online TA,1.0
+206,CustomerType,Transient,1.0
+206,ReservedRoomType,A,1.0
+207,Meal,HB,1.0
+207,MarketSegment,Offline TA/TO,1.0
+207,CustomerType,Transient,1.0
+207,ReservedRoomType,A,1.0
+208,Meal,BB,1.0
+208,MarketSegment,Offline TA/TO,1.0
+208,CustomerType,Contract,1.0
+208,ReservedRoomType,A,1.0
+209,Meal,HB,1.0
+209,MarketSegment,Offline TA/TO,1.0
+209,CustomerType,Transient,1.0
+209,ReservedRoomType,A,1.0
+210,Meal,BB,1.0
+210,MarketSegment,Online TA,1.0
+210,CustomerType,Transient,1.0
+210,ReservedRoomType,D,1.0
+211,Meal,BB,1.0
+211,MarketSegment,Online TA,1.0
+211,CustomerType,Transient,1.0
+211,ReservedRoomType,D,1.0
+212,Meal,BB,1.0
+212,MarketSegment,Online TA,1.0
+212,CustomerType,Transient,1.0
+212,ReservedRoomType,A,1.0
+213,Meal,HB,1.0
+213,MarketSegment,Groups,1.0
+213,CustomerType,Transient,1.0
+213,ReservedRoomType,A,1.0
+214,Meal,BB,1.0
+214,MarketSegment,Online TA,1.0
+214,CustomerType,Transient,1.0
+214,ReservedRoomType,B,1.0
+215,Meal,BB,1.0
+215,MarketSegment,Offline TA/TO,1.0
+215,CustomerType,Transient,1.0
+215,ReservedRoomType,D,1.0
+216,Meal,BB,1.0
+216,MarketSegment,Online TA,1.0
+216,CustomerType,Transient-Party,1.0
+216,ReservedRoomType,A,1.0
+217,Meal,FB,1.0
+217,MarketSegment,Groups,1.0
+217,CustomerType,Transient-Party,1.0
+217,ReservedRoomType,A,1.0
+218,Meal,BB,1.0
+218,MarketSegment,Direct,1.0
+218,CustomerType,Transient,1.0
+218,ReservedRoomType,B,1.0
+219,Meal,BB,1.0
+219,MarketSegment,Online TA,1.0
+219,CustomerType,Transient,1.0
+219,ReservedRoomType,B,1.0
+220,Meal,BB,1.0
+220,MarketSegment,Online TA,1.0
+220,CustomerType,Transient,1.0
+220,ReservedRoomType,D,1.0
+221,Meal,BB,1.0
+221,MarketSegment,Online TA,1.0
+221,CustomerType,Transient,1.0
+221,ReservedRoomType,B,1.0
+222,Meal,BB,1.0
+222,MarketSegment,Online TA,1.0
+222,CustomerType,Transient,1.0
+222,ReservedRoomType,B,1.0
+223,Meal,BB,1.0
+223,MarketSegment,Online TA,1.0
+223,CustomerType,Transient-Party,1.0
+223,ReservedRoomType,B,1.0
+224,Meal,SC,1.0
+224,MarketSegment,Online TA,1.0
+224,CustomerType,Transient,1.0
+224,ReservedRoomType,A,1.0
+225,Meal,BB,1.0
+225,MarketSegment,Online TA,1.0
+225,CustomerType,Transient,1.0
+225,ReservedRoomType,B,1.0
+226,Meal,BB,1.0
+226,MarketSegment,Online TA,1.0
+226,CustomerType,Transient,1.0
+226,ReservedRoomType,E,1.0
+227,Meal,BB,1.0
+227,MarketSegment,Direct,1.0
+227,CustomerType,Transient,1.0
+227,ReservedRoomType,A,1.0
+228,Meal,BB,1.0
+228,MarketSegment,Online TA,1.0
+228,CustomerType,Transient,1.0
+228,ReservedRoomType,B,1.0
+229,Meal,BB,1.0
+229,MarketSegment,Direct,1.0
+229,CustomerType,Transient-Party,1.0
+229,ReservedRoomType,A,1.0
+230,Meal,BB,1.0
+230,MarketSegment,Online TA,1.0
+230,CustomerType,Transient,1.0
+230,ReservedRoomType,D,1.0
+231,Meal,SC,1.0
+231,MarketSegment,Direct,1.0
+231,CustomerType,Transient,1.0
+231,ReservedRoomType,A,1.0
+232,Meal,BB,1.0
+232,MarketSegment,Online TA,1.0
+232,CustomerType,Transient-Party,1.0
+232,ReservedRoomType,B,1.0
+233,Meal,BB,1.0
+233,MarketSegment,Online TA,1.0
+233,CustomerType,Transient-Party,1.0
+233,ReservedRoomType,B,1.0
+234,Meal,SC,1.0
+234,MarketSegment,Online TA,1.0
+234,CustomerType,Transient,1.0
+234,ReservedRoomType,A,1.0
+235,Meal,SC,1.0
+235,MarketSegment,Online TA,1.0
+235,CustomerType,Transient-Party,1.0
+235,ReservedRoomType,A,1.0
+236,Meal,BB,1.0
+236,MarketSegment,Online TA,1.0
+236,CustomerType,Transient-Party,1.0
+236,ReservedRoomType,A,1.0
+237,Meal,SC,1.0
+237,MarketSegment,Online TA,1.0
+237,CustomerType,Transient-Party,1.0
+237,ReservedRoomType,A,1.0
+238,Meal,BB,1.0
+238,MarketSegment,Direct,1.0
+238,CustomerType,Transient,1.0
+238,ReservedRoomType,A,1.0
+239,Meal,BB,1.0
+239,MarketSegment,Online TA,1.0
+239,CustomerType,Transient,1.0
+239,ReservedRoomType,B,1.0
+240,Meal,SC,1.0
+240,MarketSegment,Direct,1.0
+240,CustomerType,Transient,1.0
+240,ReservedRoomType,A,1.0
+241,Meal,BB,1.0
+241,MarketSegment,Online TA,1.0
+241,CustomerType,Transient,1.0
+241,ReservedRoomType,F,1.0
+242,Meal,BB,1.0
+242,MarketSegment,Online TA,1.0
+242,CustomerType,Transient,1.0
+242,ReservedRoomType,A,1.0
+243,Meal,BB,1.0
+243,MarketSegment,Direct,1.0
+243,CustomerType,Transient,1.0
+243,ReservedRoomType,E,1.0
+244,Meal,SC,1.0
+244,MarketSegment,Online TA,1.0
+244,CustomerType,Transient-Party,1.0
+244,ReservedRoomType,A,1.0
+245,Meal,BB,1.0
+245,MarketSegment,Direct,1.0
+245,CustomerType,Transient,1.0
+245,ReservedRoomType,E,1.0
+246,Meal,SC,1.0
+246,MarketSegment,Direct,1.0
+246,CustomerType,Transient,1.0
+246,ReservedRoomType,A,1.0
+247,Meal,HB,1.0
+247,MarketSegment,Online TA,1.0
+247,CustomerType,Transient,1.0
+247,ReservedRoomType,A,1.0
+248,Meal,BB,1.0
+248,MarketSegment,Online TA,1.0
+248,CustomerType,Transient,1.0
+248,ReservedRoomType,F,1.0
+249,Meal,BB,1.0
+249,MarketSegment,Online TA,1.0
+249,CustomerType,Transient-Party,1.0
+249,ReservedRoomType,D,1.0
+250,Meal,BB,1.0
+250,MarketSegment,Online TA,1.0
+250,CustomerType,Transient-Party,1.0
+250,ReservedRoomType,D,1.0
+251,Meal,SC,1.0
+251,MarketSegment,Online TA,1.0
+251,CustomerType,Transient,1.0
+251,ReservedRoomType,A,1.0
+252,Meal,BB,1.0
+252,MarketSegment,Direct,1.0
+252,CustomerType,Transient-Party,1.0
+252,ReservedRoomType,A,1.0
+253,Meal,SC,1.0
+253,MarketSegment,Offline TA/TO,1.0
+253,CustomerType,Transient,1.0
+253,ReservedRoomType,A,1.0
+254,Meal,SC,1.0
+254,MarketSegment,Direct,1.0
+254,CustomerType,Transient-Party,1.0
+254,ReservedRoomType,A,1.0
+255,Meal,BB,1.0
+255,MarketSegment,Online TA,1.0
+255,CustomerType,Transient,1.0
+255,ReservedRoomType,D,1.0
+256,Meal,BB,1.0
+256,MarketSegment,Online TA,1.0
+256,CustomerType,Transient,1.0
+256,ReservedRoomType,E,1.0
+257,Meal,BB,1.0
+257,MarketSegment,Online TA,1.0
+257,CustomerType,Transient,1.0
+257,ReservedRoomType,B,1.0
+258,Meal,BB,1.0
+258,MarketSegment,Online TA,1.0
+258,CustomerType,Transient-Party,1.0
+258,ReservedRoomType,A,1.0
+259,Meal,BB,1.0
+259,MarketSegment,Online TA,1.0
+259,CustomerType,Transient,1.0
+259,ReservedRoomType,D,1.0
+260,Meal,BB,1.0
+260,MarketSegment,Complementary,1.0
+260,CustomerType,Transient,1.0
+260,ReservedRoomType,D,1.0
+261,Meal,BB,1.0
+261,MarketSegment,Online TA,1.0
+261,CustomerType,Transient,1.0
+261,ReservedRoomType,B,1.0
+262,Meal,BB,1.0
+262,MarketSegment,Direct,1.0
+262,CustomerType,Transient,1.0
+262,ReservedRoomType,D,1.0
+263,Meal,BB,1.0
+263,MarketSegment,Offline TA/TO,1.0
+263,CustomerType,Transient,1.0
+263,ReservedRoomType,D,1.0
+264,Meal,SC,1.0
+264,MarketSegment,Online TA,1.0
+264,CustomerType,Transient,1.0
+264,ReservedRoomType,A,1.0
+265,Meal,HB,1.0
+265,MarketSegment,Online TA,1.0
+265,CustomerType,Transient-Party,1.0
+265,ReservedRoomType,A,1.0
+266,Meal,HB,1.0
+266,MarketSegment,Online TA,1.0
+266,CustomerType,Transient,1.0
+266,ReservedRoomType,D,1.0
+267,Meal,HB,1.0
+267,MarketSegment,Online TA,1.0
+267,CustomerType,Transient,1.0
+267,ReservedRoomType,A,1.0
+268,Meal,BB,1.0
+268,MarketSegment,Offline TA/TO,1.0
+268,CustomerType,Transient-Party,1.0
+268,ReservedRoomType,A,1.0
+269,Meal,BB,1.0
+269,MarketSegment,Online TA,1.0
+269,CustomerType,Transient-Party,1.0
+269,ReservedRoomType,A,1.0
+270,Meal,SC,1.0
+270,MarketSegment,Online TA,1.0
+270,CustomerType,Transient-Party,1.0
+270,ReservedRoomType,A,1.0
+271,Meal,BB,1.0
+271,MarketSegment,Offline TA/TO,1.0
+271,CustomerType,Transient-Party,1.0
+271,ReservedRoomType,B,1.0
+272,Meal,HB,1.0
+272,MarketSegment,Online TA,1.0
+272,CustomerType,Transient,1.0
+272,ReservedRoomType,D,1.0
+273,Meal,BB,1.0
+273,MarketSegment,Direct,1.0
+273,CustomerType,Transient,1.0
+273,ReservedRoomType,D,1.0
+274,Meal,BB,1.0
+274,MarketSegment,Groups,1.0
+274,CustomerType,Transient,1.0
+274,ReservedRoomType,A,1.0
+275,Meal,HB,1.0
+275,MarketSegment,Online TA,1.0
+275,CustomerType,Transient,1.0
+275,ReservedRoomType,F,1.0
+276,Meal,BB,1.0
+276,MarketSegment,Direct,1.0
+276,CustomerType,Transient,1.0
+276,ReservedRoomType,A,1.0
+277,Meal,BB,1.0
+277,MarketSegment,Online TA,1.0
+277,CustomerType,Transient,1.0
+277,ReservedRoomType,A,1.0
+278,Meal,BB,1.0
+278,MarketSegment,Online TA,1.0
+278,CustomerType,Transient-Party,1.0
+278,ReservedRoomType,D,1.0
+279,Meal,SC,1.0
+279,MarketSegment,Online TA,1.0
+279,CustomerType,Transient,1.0
+279,ReservedRoomType,A,1.0
+280,Meal,BB,1.0
+280,MarketSegment,Groups,1.0
+280,CustomerType,Transient,1.0
+280,ReservedRoomType,A,1.0
+281,Meal,BB,1.0
+281,MarketSegment,Offline TA/TO,1.0
+281,CustomerType,Transient,1.0
+281,ReservedRoomType,A,1.0
+282,Meal,BB,1.0
+282,MarketSegment,Online TA,1.0
+282,CustomerType,Transient,1.0
+282,ReservedRoomType,D,1.0
+283,Meal,BB,1.0
+283,MarketSegment,Online TA,1.0
+283,CustomerType,Transient,1.0
+283,ReservedRoomType,D,1.0
+284,Meal,BB,1.0
+284,MarketSegment,Online TA,1.0
+284,CustomerType,Transient-Party,1.0
+284,ReservedRoomType,D,1.0
+285,Meal,BB,1.0
+285,MarketSegment,Online TA,1.0
+285,CustomerType,Transient-Party,1.0
+285,ReservedRoomType,B,1.0
+286,Meal,SC,1.0
+286,MarketSegment,Online TA,1.0
+286,CustomerType,Transient-Party,1.0
+286,ReservedRoomType,A,1.0
+287,Meal,BB,1.0
+287,MarketSegment,Online TA,1.0
+287,CustomerType,Transient,1.0
+287,ReservedRoomType,E,1.0
+288,Meal,HB,1.0
+288,MarketSegment,Offline TA/TO,1.0
+288,CustomerType,Transient,1.0
+288,ReservedRoomType,B,1.0
+289,Meal,HB,1.0
+289,MarketSegment,Offline TA/TO,1.0
+289,CustomerType,Transient,1.0
+289,ReservedRoomType,A,1.0
+290,Meal,BB,1.0
+290,MarketSegment,Online TA,1.0
+290,CustomerType,Transient,1.0
+290,ReservedRoomType,G,1.0
+291,Meal,HB,1.0
+291,MarketSegment,Offline TA/TO,1.0
+291,CustomerType,Transient,1.0
+291,ReservedRoomType,A,1.0
+292,Meal,BB,1.0
+292,MarketSegment,Offline TA/TO,1.0
+292,CustomerType,Transient,1.0
+292,ReservedRoomType,A,1.0
+293,Meal,BB,1.0
+293,MarketSegment,Online TA,1.0
+293,CustomerType,Transient,1.0
+293,ReservedRoomType,A,1.0
+294,Meal,HB,1.0
+294,MarketSegment,Direct,1.0
+294,CustomerType,Transient,1.0
+294,ReservedRoomType,A,1.0
+295,Meal,BB,1.0
+295,MarketSegment,Direct,1.0
+295,CustomerType,Transient,1.0
+295,ReservedRoomType,A,1.0
+296,Meal,BB,1.0
+296,MarketSegment,Offline TA/TO,1.0
+296,CustomerType,Transient,1.0
+296,ReservedRoomType,A,1.0
+297,Meal,BB,1.0
+297,MarketSegment,Direct,1.0
+297,CustomerType,Transient,1.0
+297,ReservedRoomType,E,1.0
+298,Meal,BB,1.0
+298,MarketSegment,Online TA,1.0
+298,CustomerType,Transient-Party,1.0
+298,ReservedRoomType,D,1.0
+299,Meal,SC,1.0
+299,MarketSegment,Online TA,1.0
+299,CustomerType,Transient,1.0
+299,ReservedRoomType,A,1.0
+300,Meal,BB,1.0
+300,MarketSegment,Online TA,1.0
+300,CustomerType,Transient,1.0
+300,ReservedRoomType,D,1.0
+301,Meal,SC,1.0
+301,MarketSegment,Direct,1.0
+301,CustomerType,Transient,1.0
+301,ReservedRoomType,A,1.0
+302,Meal,SC,1.0
+302,MarketSegment,Online TA,1.0
+302,CustomerType,Transient,1.0
+302,ReservedRoomType,B,1.0
+303,Meal,BB,1.0
+303,MarketSegment,Direct,1.0
+303,CustomerType,Transient,1.0
+303,ReservedRoomType,E,1.0
+304,Meal,SC,1.0
+304,MarketSegment,Online TA,1.0
+304,CustomerType,Contract,1.0
+304,ReservedRoomType,A,1.0
+305,Meal,BB,1.0
+305,MarketSegment,Aviation,1.0
+305,CustomerType,Transient,1.0
+305,ReservedRoomType,A,1.0
+306,Meal,BB,1.0
+306,MarketSegment,Online TA,1.0
+306,CustomerType,Transient,1.0
+306,ReservedRoomType,F,1.0
+307,Meal,HB,1.0
+307,MarketSegment,Online TA,1.0
+307,CustomerType,Transient,1.0
+307,ReservedRoomType,D,1.0
+308,Meal,SC,1.0
+308,MarketSegment,Direct,1.0
+308,CustomerType,Transient,1.0
+308,ReservedRoomType,A,1.0
+309,Meal,BB,1.0
+309,MarketSegment,Direct,1.0
+309,CustomerType,Transient,1.0
+309,ReservedRoomType,E,1.0
+310,Meal,BB,1.0
+310,MarketSegment,Online TA,1.0
+310,CustomerType,Transient,1.0
+310,ReservedRoomType,G,1.0
+311,Meal,BB,1.0
+311,MarketSegment,Online TA,1.0
+311,CustomerType,Transient-Party,1.0
+311,ReservedRoomType,D,1.0
+312,Meal,BB,1.0
+312,MarketSegment,Online TA,1.0
+312,CustomerType,Transient,1.0
+312,ReservedRoomType,G,1.0
+313,Meal,HB,1.0
+313,MarketSegment,Online TA,1.0
+313,CustomerType,Transient,1.0
+313,ReservedRoomType,D,1.0
+314,Meal,BB,1.0
+314,MarketSegment,Groups,1.0
+314,CustomerType,Transient,1.0
+314,ReservedRoomType,A,1.0
+315,Meal,HB,1.0
+315,MarketSegment,Online TA,1.0
+315,CustomerType,Transient,1.0
+315,ReservedRoomType,F,1.0
+316,Meal,HB,1.0
+316,MarketSegment,Online TA,1.0
+316,CustomerType,Transient,1.0
+316,ReservedRoomType,A,1.0
+317,Meal,HB,1.0
+317,MarketSegment,Online TA,1.0
+317,CustomerType,Transient,1.0
+317,ReservedRoomType,A,1.0
+318,Meal,SC,1.0
+318,MarketSegment,Offline TA/TO,1.0
+318,CustomerType,Transient,1.0
+318,ReservedRoomType,A,1.0
+319,Meal,BB,1.0
+319,MarketSegment,Online TA,1.0
+319,CustomerType,Transient,1.0
+319,ReservedRoomType,E,1.0
+320,Meal,BB,1.0
+320,MarketSegment,Online TA,1.0
+320,CustomerType,Transient,1.0
+320,ReservedRoomType,A,1.0
+321,Meal,BB,1.0
+321,MarketSegment,Online TA,1.0
+321,CustomerType,Transient,1.0
+321,ReservedRoomType,A,1.0
+322,Meal,HB,1.0
+322,MarketSegment,Online TA,1.0
+322,CustomerType,Transient,1.0
+322,ReservedRoomType,D,1.0
+323,Meal,BB,1.0
+323,MarketSegment,Aviation,1.0
+323,CustomerType,Transient,1.0
+323,ReservedRoomType,D,1.0
+324,Meal,BB,1.0
+324,MarketSegment,Online TA,1.0
+324,CustomerType,Transient-Party,1.0
+324,ReservedRoomType,D,1.0
+325,Meal,BB,1.0
+325,MarketSegment,Online TA,1.0
+325,CustomerType,Transient,1.0
+325,ReservedRoomType,F,1.0
+326,Meal,BB,1.0
+326,MarketSegment,Direct,1.0
+326,CustomerType,Transient,1.0
+326,ReservedRoomType,F,1.0
+327,Meal,BB,1.0
+327,MarketSegment,Direct,1.0
+327,CustomerType,Transient,1.0
+327,ReservedRoomType,E,1.0
+328,Meal,BB,1.0
+328,MarketSegment,Aviation,1.0
+328,CustomerType,Transient,1.0
+328,ReservedRoomType,A,1.0
+329,Meal,BB,1.0
+329,MarketSegment,Online TA,1.0
+329,CustomerType,Contract,1.0
+329,ReservedRoomType,D,1.0
+330,Meal,BB,1.0
+330,MarketSegment,Online TA,1.0
+330,CustomerType,Transient,1.0
+330,ReservedRoomType,B,1.0
+331,Meal,BB,1.0
+331,MarketSegment,Online TA,1.0
+331,CustomerType,Transient-Party,1.0
+331,ReservedRoomType,A,1.0
+332,Meal,BB,1.0
+332,MarketSegment,Aviation,1.0
+332,CustomerType,Transient,1.0
+332,ReservedRoomType,D,1.0
+333,Meal,BB,1.0
+333,MarketSegment,Online TA,1.0
+333,CustomerType,Transient-Party,1.0
+333,ReservedRoomType,D,1.0
+334,Meal,BB,1.0
+334,MarketSegment,Offline TA/TO,1.0
+334,CustomerType,Transient,1.0
+334,ReservedRoomType,A,1.0
+335,Meal,BB,1.0
+335,MarketSegment,Offline TA/TO,1.0
+335,CustomerType,Transient,1.0
+335,ReservedRoomType,D,1.0
+336,Meal,BB,1.0
+336,MarketSegment,Aviation,1.0
+336,CustomerType,Transient,1.0
+336,ReservedRoomType,D,1.0
+337,Meal,BB,1.0
+337,MarketSegment,Corporate,1.0
+337,CustomerType,Transient,1.0
+337,ReservedRoomType,D,1.0
+338,Meal,BB,1.0
+338,MarketSegment,Groups,1.0
+338,CustomerType,Transient-Party,1.0
+338,ReservedRoomType,A,1.0
+339,Meal,HB,1.0
+339,MarketSegment,Online TA,1.0
+339,CustomerType,Transient,1.0
+339,ReservedRoomType,D,1.0
+340,Meal,BB,1.0
+340,MarketSegment,Online TA,1.0
+340,CustomerType,Transient,1.0
+340,ReservedRoomType,G,1.0
+341,Meal,BB,1.0
+341,MarketSegment,Online TA,1.0
+341,CustomerType,Transient,1.0
+341,ReservedRoomType,G,1.0
+342,Meal,BB,1.0
+342,MarketSegment,Aviation,1.0
+342,CustomerType,Transient,1.0
+342,ReservedRoomType,D,1.0
+343,Meal,SC,1.0
+343,MarketSegment,Offline TA/TO,1.0
+343,CustomerType,Transient,1.0
+343,ReservedRoomType,A,1.0
+344,Meal,BB,1.0
+344,MarketSegment,Direct,1.0
+344,CustomerType,Transient-Party,1.0
+344,ReservedRoomType,A,1.0
+345,Meal,BB,1.0
+345,MarketSegment,Online TA,1.0
+345,CustomerType,Transient,1.0
+345,ReservedRoomType,F,1.0
+346,Meal,BB,1.0
+346,MarketSegment,Direct,1.0
+346,CustomerType,Transient-Party,1.0
+346,ReservedRoomType,D,1.0
+347,Meal,BB,1.0
+347,MarketSegment,Online TA,1.0
+347,CustomerType,Transient-Party,1.0
+347,ReservedRoomType,A,1.0
+348,Meal,BB,1.0
+348,MarketSegment,Direct,1.0
+348,CustomerType,Transient,1.0
+348,ReservedRoomType,E,1.0
+349,Meal,BB,1.0
+349,MarketSegment,Groups,1.0
+349,CustomerType,Transient-Party,1.0
+349,ReservedRoomType,A,1.0
+350,Meal,BB,1.0
+350,MarketSegment,Online TA,1.0
+350,CustomerType,Transient-Party,1.0
+350,ReservedRoomType,D,1.0
+351,Meal,BB,1.0
+351,MarketSegment,Corporate,1.0
+351,CustomerType,Transient,1.0
+351,ReservedRoomType,D,1.0
+352,Meal,HB,1.0
+352,MarketSegment,Offline TA/TO,1.0
+352,CustomerType,Transient,1.0
+352,ReservedRoomType,A,1.0
+353,Meal,BB,1.0
+353,MarketSegment,Direct,1.0
+353,CustomerType,Transient-Party,1.0
+353,ReservedRoomType,D,1.0
+354,Meal,BB,1.0
+354,MarketSegment,Online TA,1.0
+354,CustomerType,Transient,1.0
+354,ReservedRoomType,D,1.0
+355,Meal,BB,1.0
+355,MarketSegment,Offline TA/TO,1.0
+355,CustomerType,Transient-Party,1.0
+355,ReservedRoomType,A,1.0
+356,Meal,BB,1.0
+356,MarketSegment,Complementary,1.0
+356,CustomerType,Transient,1.0
+356,ReservedRoomType,A,1.0
+357,Meal,SC,1.0
+357,MarketSegment,Offline TA/TO,1.0
+357,CustomerType,Transient,1.0
+357,ReservedRoomType,A,1.0
+358,Meal,BB,1.0
+358,MarketSegment,Offline TA/TO,1.0
+358,CustomerType,Transient,1.0
+358,ReservedRoomType,A,1.0
+359,Meal,HB,1.0
+359,MarketSegment,Online TA,1.0
+359,CustomerType,Transient,1.0
+359,ReservedRoomType,D,1.0
+360,Meal,BB,1.0
+360,MarketSegment,Offline TA/TO,1.0
+360,CustomerType,Transient,1.0
+360,ReservedRoomType,E,1.0
+361,Meal,BB,1.0
+361,MarketSegment,Direct,1.0
+361,CustomerType,Transient-Party,1.0
+361,ReservedRoomType,E,1.0
+362,Meal,SC,1.0
+362,MarketSegment,Online TA,1.0
+362,CustomerType,Transient,1.0
+362,ReservedRoomType,A,1.0
+363,Meal,HB,1.0
+363,MarketSegment,Offline TA/TO,1.0
+363,CustomerType,Transient,1.0
+363,ReservedRoomType,D,1.0
+364,Meal,BB,1.0
+364,MarketSegment,Online TA,1.0
+364,CustomerType,Transient,1.0
+364,ReservedRoomType,G,1.0
+365,Meal,BB,1.0
+365,MarketSegment,Online TA,1.0
+365,CustomerType,Transient,1.0
+365,ReservedRoomType,B,1.0
+366,Meal,SC,1.0
+366,MarketSegment,Offline TA/TO,1.0
+366,CustomerType,Transient,1.0
+366,ReservedRoomType,E,1.0
+367,Meal,BB,1.0
+367,MarketSegment,Direct,1.0
+367,CustomerType,Transient,1.0
+367,ReservedRoomType,G,1.0
+368,Meal,BB,1.0
+368,MarketSegment,Online TA,1.0
+368,CustomerType,Transient,1.0
+368,ReservedRoomType,G,1.0
+369,Meal,BB,1.0
+369,MarketSegment,Offline TA/TO,1.0
+369,CustomerType,Transient-Party,1.0
+369,ReservedRoomType,D,1.0
+370,Meal,BB,1.0
+370,MarketSegment,Online TA,1.0
+370,CustomerType,Transient-Party,1.0
+370,ReservedRoomType,D,1.0
+371,Meal,HB,1.0
+371,MarketSegment,Groups,1.0
+371,CustomerType,Transient,1.0
+371,ReservedRoomType,A,1.0
+372,Meal,HB,1.0
+372,MarketSegment,Direct,1.0
+372,CustomerType,Transient,1.0
+372,ReservedRoomType,E,1.0
+373,Meal,BB,1.0
+373,MarketSegment,Online TA,1.0
+373,CustomerType,Transient,1.0
+373,ReservedRoomType,D,1.0
+374,Meal,HB,1.0
+374,MarketSegment,Online TA,1.0
+374,CustomerType,Transient,1.0
+374,ReservedRoomType,D,1.0
+375,Meal,BB,1.0
+375,MarketSegment,Online TA,1.0
+375,CustomerType,Transient,1.0
+375,ReservedRoomType,B,1.0
+376,Meal,BB,1.0
+376,MarketSegment,Direct,1.0
+376,CustomerType,Transient-Party,1.0
+376,ReservedRoomType,B,1.0
+377,Meal,BB,1.0
+377,MarketSegment,Online TA,1.0
+377,CustomerType,Transient,1.0
+377,ReservedRoomType,G,1.0
+378,Meal,BB,1.0
+378,MarketSegment,Direct,1.0
+378,CustomerType,Transient,1.0
+378,ReservedRoomType,D,1.0
+379,Meal,BB,1.0
+379,MarketSegment,Online TA,1.0
+379,CustomerType,Transient-Party,1.0
+379,ReservedRoomType,A,1.0
+380,Meal,BB,1.0
+380,MarketSegment,Corporate,1.0
+380,CustomerType,Transient-Party,1.0
+380,ReservedRoomType,E,1.0
+381,Meal,BB,1.0
+381,MarketSegment,Offline TA/TO,1.0
+381,CustomerType,Transient,1.0
+381,ReservedRoomType,D,1.0
+382,Meal,BB,1.0
+382,MarketSegment,Online TA,1.0
+382,CustomerType,Transient,1.0
+382,ReservedRoomType,G,1.0
+383,Meal,HB,1.0
+383,MarketSegment,Online TA,1.0
+383,CustomerType,Transient,1.0
+383,ReservedRoomType,A,1.0
+384,Meal,HB,1.0
+384,MarketSegment,Direct,1.0
+384,CustomerType,Transient,1.0
+384,ReservedRoomType,A,1.0
+385,Meal,BB,1.0
+385,MarketSegment,Direct,1.0
+385,CustomerType,Transient,1.0
+385,ReservedRoomType,D,1.0
+386,Meal,HB,1.0
+386,MarketSegment,Online TA,1.0
+386,CustomerType,Transient,1.0
+386,ReservedRoomType,A,1.0
+387,Meal,BB,1.0
+387,MarketSegment,Direct,1.0
+387,CustomerType,Transient,1.0
+387,ReservedRoomType,A,1.0
+388,Meal,BB,1.0
+388,MarketSegment,Direct,1.0
+388,CustomerType,Transient-Party,1.0
+388,ReservedRoomType,E,1.0
+389,Meal,HB,1.0
+389,MarketSegment,Online TA,1.0
+389,CustomerType,Transient,1.0
+389,ReservedRoomType,F,1.0
+390,Meal,BB,1.0
+390,MarketSegment,Direct,1.0
+390,CustomerType,Transient-Party,1.0
+390,ReservedRoomType,A,1.0
+391,Meal,BB,1.0
+391,MarketSegment,Online TA,1.0
+391,CustomerType,Transient,1.0
+391,ReservedRoomType,A,1.0
+392,Meal,BB,1.0
+392,MarketSegment,Offline TA/TO,1.0
+392,CustomerType,Transient,1.0
+392,ReservedRoomType,E,1.0
+393,Meal,BB,1.0
+393,MarketSegment,Direct,1.0
+393,CustomerType,Transient-Party,1.0
+393,ReservedRoomType,B,1.0
+394,Meal,BB,1.0
+394,MarketSegment,Offline TA/TO,1.0
+394,CustomerType,Transient,1.0
+394,ReservedRoomType,D,1.0
+395,Meal,SC,1.0
+395,MarketSegment,Direct,1.0
+395,CustomerType,Transient,1.0
+395,ReservedRoomType,A,1.0
+396,Meal,BB,1.0
+396,MarketSegment,Direct,1.0
+396,CustomerType,Transient,1.0
+396,ReservedRoomType,D,1.0
+397,Meal,BB,1.0
+397,MarketSegment,Online TA,1.0
+397,CustomerType,Transient,1.0
+397,ReservedRoomType,F,1.0
+398,Meal,BB,1.0
+398,MarketSegment,Online TA,1.0
+398,CustomerType,Transient,1.0
+398,ReservedRoomType,F,1.0
+399,Meal,SC,1.0
+399,MarketSegment,Online TA,1.0
+399,CustomerType,Transient,1.0
+399,ReservedRoomType,B,1.0
+400,Meal,BB,1.0
+400,MarketSegment,Offline TA/TO,1.0
+400,CustomerType,Transient,1.0
+400,ReservedRoomType,E,1.0
+401,Meal,SC,1.0
+401,MarketSegment,Corporate,1.0
+401,CustomerType,Transient-Party,1.0
+401,ReservedRoomType,A,1.0
+402,Meal,BB,1.0
+402,MarketSegment,Online TA,1.0
+402,CustomerType,Transient,1.0
+402,ReservedRoomType,A,1.0
+403,Meal,BB,1.0
+403,MarketSegment,Corporate,1.0
+403,CustomerType,Transient,1.0
+403,ReservedRoomType,E,1.0
+404,Meal,BB,1.0
+404,MarketSegment,Direct,1.0
+404,CustomerType,Transient,1.0
+404,ReservedRoomType,A,1.0
+405,Meal,BB,1.0
+405,MarketSegment,Aviation,1.0
+405,CustomerType,Transient,1.0
+405,ReservedRoomType,D,1.0
+406,Meal,SC,1.0
+406,MarketSegment,Online TA,1.0
+406,CustomerType,Transient-Party,1.0
+406,ReservedRoomType,A,1.0
+407,Meal,BB,1.0
+407,MarketSegment,Online TA,1.0
+407,CustomerType,Contract,1.0
+407,ReservedRoomType,B,1.0
+408,Meal,BB,1.0
+408,MarketSegment,Offline TA/TO,1.0
+408,CustomerType,Transient,1.0
+408,ReservedRoomType,D,1.0
+409,Meal,BB,1.0
+409,MarketSegment,Online TA,1.0
+409,CustomerType,Transient,1.0
+409,ReservedRoomType,F,1.0
+410,Meal,HB,1.0
+410,MarketSegment,Online TA,1.0
+410,CustomerType,Transient,1.0
+410,ReservedRoomType,A,1.0
+411,Meal,BB,1.0
+411,MarketSegment,Offline TA/TO,1.0
+411,CustomerType,Transient,1.0
+411,ReservedRoomType,D,1.0
+412,Meal,BB,1.0
+412,MarketSegment,Online TA,1.0
+412,CustomerType,Transient-Party,1.0
+412,ReservedRoomType,A,1.0
+413,Meal,BB,1.0
+413,MarketSegment,Corporate,1.0
+413,CustomerType,Transient,1.0
+413,ReservedRoomType,D,1.0
+414,Meal,BB,1.0
+414,MarketSegment,Online TA,1.0
+414,CustomerType,Transient,1.0
+414,ReservedRoomType,F,1.0
+415,Meal,BB,1.0
+415,MarketSegment,Direct,1.0
+415,CustomerType,Transient-Party,1.0
+415,ReservedRoomType,A,1.0
+416,Meal,SC,1.0
+416,MarketSegment,Offline TA/TO,1.0
+416,CustomerType,Transient,1.0
+416,ReservedRoomType,A,1.0
+417,Meal,BB,1.0
+417,MarketSegment,Aviation,1.0
+417,CustomerType,Transient,1.0
+417,ReservedRoomType,A,1.0
+418,Meal,BB,1.0
+418,MarketSegment,Online TA,1.0
+418,CustomerType,Transient,1.0
+418,ReservedRoomType,E,1.0
+419,Meal,BB,1.0
+419,MarketSegment,Online TA,1.0
+419,CustomerType,Transient,1.0
+419,ReservedRoomType,D,1.0
+420,Meal,HB,1.0
+420,MarketSegment,Direct,1.0
+420,CustomerType,Transient,1.0
+420,ReservedRoomType,A,1.0
+421,Meal,SC,1.0
+421,MarketSegment,Complementary,1.0
+421,CustomerType,Transient,1.0
+421,ReservedRoomType,P,1.0
+422,Meal,HB,1.0
+422,MarketSegment,Online TA,1.0
+422,CustomerType,Transient,1.0
+422,ReservedRoomType,D,1.0
+423,Meal,BB,1.0
+423,MarketSegment,Online TA,1.0
+423,CustomerType,Transient,1.0
+423,ReservedRoomType,E,1.0
+424,Meal,BB,1.0
+424,MarketSegment,Groups,1.0
+424,CustomerType,Transient,1.0
+424,ReservedRoomType,D,1.0
+425,Meal,BB,1.0
+425,MarketSegment,Groups,1.0
+425,CustomerType,Transient-Party,1.0
+425,ReservedRoomType,D,1.0
+426,Meal,SC,1.0
+426,MarketSegment,Online TA,1.0
+426,CustomerType,Transient,1.0
+426,ReservedRoomType,A,1.0
+427,Meal,HB,1.0
+427,MarketSegment,Online TA,1.0
+427,CustomerType,Transient,1.0
+427,ReservedRoomType,E,1.0
+428,Meal,HB,1.0
+428,MarketSegment,Direct,1.0
+428,CustomerType,Transient,1.0
+428,ReservedRoomType,D,1.0
+429,Meal,HB,1.0
+429,MarketSegment,Online TA,1.0
+429,CustomerType,Transient,1.0
+429,ReservedRoomType,A,1.0
+430,Meal,BB,1.0
+430,MarketSegment,Groups,1.0
+430,CustomerType,Transient-Party,1.0
+430,ReservedRoomType,D,1.0
+431,Meal,BB,1.0
+431,MarketSegment,Online TA,1.0
+431,CustomerType,Transient,1.0
+431,ReservedRoomType,E,1.0
+432,Meal,BB,1.0
+432,MarketSegment,Online TA,1.0
+432,CustomerType,Transient,1.0
+432,ReservedRoomType,E,1.0
+433,Meal,BB,1.0
+433,MarketSegment,Corporate,1.0
+433,CustomerType,Transient-Party,1.0
+433,ReservedRoomType,A,1.0
+434,Meal,HB,1.0
+434,MarketSegment,Online TA,1.0
+434,CustomerType,Transient,1.0
+434,ReservedRoomType,E,1.0
+435,Meal,SC,1.0
+435,MarketSegment,Online TA,1.0
+435,CustomerType,Transient,1.0
+435,ReservedRoomType,A,1.0
+436,Meal,BB,1.0
+436,MarketSegment,Offline TA/TO,1.0
+436,CustomerType,Transient,1.0
+436,ReservedRoomType,D,1.0
+437,Meal,BB,1.0
+437,MarketSegment,Corporate,1.0
+437,CustomerType,Transient,1.0
+437,ReservedRoomType,D,1.0
+438,Meal,HB,1.0
+438,MarketSegment,Online TA,1.0
+438,CustomerType,Transient,1.0
+438,ReservedRoomType,D,1.0
+439,Meal,HB,1.0
+439,MarketSegment,Online TA,1.0
+439,CustomerType,Transient,1.0
+439,ReservedRoomType,E,1.0
+440,Meal,BB,1.0
+440,MarketSegment,Online TA,1.0
+440,CustomerType,Transient,1.0
+440,ReservedRoomType,E,1.0
+441,Meal,BB,1.0
+441,MarketSegment,Online TA,1.0
+441,CustomerType,Transient,1.0
+441,ReservedRoomType,E,1.0
+442,Meal,HB,1.0
+442,MarketSegment,Online TA,1.0
+442,CustomerType,Transient,1.0
+442,ReservedRoomType,F,1.0
+443,Meal,BB,1.0
+443,MarketSegment,Direct,1.0
+443,CustomerType,Transient,1.0
+443,ReservedRoomType,A,1.0
+444,Meal,BB,1.0
+444,MarketSegment,Online TA,1.0
+444,CustomerType,Transient,1.0
+444,ReservedRoomType,B,1.0
+445,Meal,BB,1.0
+445,MarketSegment,Online TA,1.0
+445,CustomerType,Transient,1.0
+445,ReservedRoomType,E,1.0
+446,Meal,BB,1.0
+446,MarketSegment,Direct,1.0
+446,CustomerType,Transient,1.0
+446,ReservedRoomType,D,1.0
+447,Meal,BB,1.0
+447,MarketSegment,Online TA,1.0
+447,CustomerType,Transient,1.0
+447,ReservedRoomType,E,1.0
+448,Meal,BB,1.0
+448,MarketSegment,Corporate,1.0
+448,CustomerType,Transient-Party,1.0
+448,ReservedRoomType,D,1.0
+449,Meal,BB,1.0
+449,MarketSegment,Direct,1.0
+449,CustomerType,Transient,1.0
+449,ReservedRoomType,G,1.0
+450,Meal,BB,1.0
+450,MarketSegment,Direct,1.0
+450,CustomerType,Transient,1.0
+450,ReservedRoomType,G,1.0
+451,Meal,BB,1.0
+451,MarketSegment,Offline TA/TO,1.0
+451,CustomerType,Transient-Party,1.0
+451,ReservedRoomType,D,1.0
+452,Meal,BB,1.0
+452,MarketSegment,Corporate,1.0
+452,CustomerType,Transient,1.0
+452,ReservedRoomType,A,1.0
+453,Meal,BB,1.0
+453,MarketSegment,Direct,1.0
+453,CustomerType,Transient,1.0
+453,ReservedRoomType,G,1.0
+454,Meal,BB,1.0
+454,MarketSegment,Direct,1.0
+454,CustomerType,Transient,1.0
+454,ReservedRoomType,F,1.0
+455,Meal,BB,1.0
+455,MarketSegment,Direct,1.0
+455,CustomerType,Transient,1.0
+455,ReservedRoomType,F,1.0
+456,Meal,HB,1.0
+456,MarketSegment,Online TA,1.0
+456,CustomerType,Transient,1.0
+456,ReservedRoomType,F,1.0
+457,Meal,BB,1.0
+457,MarketSegment,Direct,1.0
+457,CustomerType,Transient,1.0
+457,ReservedRoomType,E,1.0
+458,Meal,BB,1.0
+458,MarketSegment,Direct,1.0
+458,CustomerType,Transient,1.0
+458,ReservedRoomType,G,1.0
+459,Meal,HB,1.0
+459,MarketSegment,Groups,1.0
+459,CustomerType,Transient-Party,1.0
+459,ReservedRoomType,A,1.0
+460,Meal,BB,1.0
+460,MarketSegment,Aviation,1.0
+460,CustomerType,Transient,1.0
+460,ReservedRoomType,A,1.0
+461,Meal,BB,1.0
+461,MarketSegment,Online TA,1.0
+461,CustomerType,Transient,1.0
+461,ReservedRoomType,G,1.0
+462,Meal,HB,1.0
+462,MarketSegment,Groups,1.0
+462,CustomerType,Transient-Party,1.0
+462,ReservedRoomType,A,1.0
+463,Meal,BB,1.0
+463,MarketSegment,Groups,1.0
+463,CustomerType,Contract,1.0
+463,ReservedRoomType,A,1.0
+464,Meal,BB,1.0
+464,MarketSegment,Complementary,1.0
+464,CustomerType,Transient,1.0
+464,ReservedRoomType,D,1.0
+465,Meal,BB,1.0
+465,MarketSegment,Complementary,1.0
+465,CustomerType,Transient-Party,1.0
+465,ReservedRoomType,A,1.0
+466,Meal,BB,1.0
+466,MarketSegment,Corporate,1.0
+466,CustomerType,Transient-Party,1.0
+466,ReservedRoomType,A,1.0
+467,Meal,BB,1.0
+467,MarketSegment,Corporate,1.0
+467,CustomerType,Transient-Party,1.0
+467,ReservedRoomType,A,1.0
+468,Meal,HB,1.0
+468,MarketSegment,Offline TA/TO,1.0
+468,CustomerType,Transient-Party,1.0
+468,ReservedRoomType,A,1.0
+469,Meal,BB,1.0
+469,MarketSegment,Complementary,1.0
+469,CustomerType,Transient,1.0
+469,ReservedRoomType,G,1.0
+470,Meal,BB,1.0
+470,MarketSegment,Complementary,1.0
+470,CustomerType,Transient,1.0
+470,ReservedRoomType,G,1.0
+471,Meal,HB,1.0
+471,MarketSegment,Offline TA/TO,1.0
+471,CustomerType,Transient-Party,1.0
+471,ReservedRoomType,A,1.0
+472,Meal,BB,1.0
+472,MarketSegment,Online TA,1.0
+472,CustomerType,Contract,1.0
+472,ReservedRoomType,D,1.0
+473,Meal,BB,1.0
+473,MarketSegment,Groups,1.0
+473,CustomerType,Transient,1.0
+473,ReservedRoomType,A,1.0
+474,Meal,BB,1.0
+474,MarketSegment,Online TA,1.0
+474,CustomerType,Contract,1.0
+474,ReservedRoomType,F,1.0
+475,Meal,BB,1.0
+475,MarketSegment,Offline TA/TO,1.0
+475,CustomerType,Contract,1.0
+475,ReservedRoomType,A,1.0
+476,Meal,BB,1.0
+476,MarketSegment,Online TA,1.0
+476,CustomerType,Contract,1.0
+476,ReservedRoomType,B,1.0
+477,Meal,BB,1.0
+477,MarketSegment,Online TA,1.0
+477,CustomerType,Contract,1.0
+477,ReservedRoomType,D,1.0
+478,Meal,HB,1.0
+478,MarketSegment,Offline TA/TO,1.0
+478,CustomerType,Transient,1.0
+478,ReservedRoomType,A,1.0
+479,Meal,BB,1.0
+479,MarketSegment,Online TA,1.0
+479,CustomerType,Contract,1.0
+479,ReservedRoomType,B,1.0
+480,Meal,BB,1.0
+480,MarketSegment,Direct,1.0
+480,CustomerType,Transient,1.0
+480,ReservedRoomType,A,1.0
+481,Meal,BB,1.0
+481,MarketSegment,Direct,1.0
+481,CustomerType,Transient-Party,1.0
+481,ReservedRoomType,A,1.0
+482,Meal,BB,1.0
+482,MarketSegment,Online TA,1.0
+482,CustomerType,Contract,1.0
+482,ReservedRoomType,B,1.0
+483,Meal,BB,1.0
+483,MarketSegment,Online TA,1.0
+483,CustomerType,Transient,1.0
+483,ReservedRoomType,A,1.0
+484,Meal,BB,1.0
+484,MarketSegment,Online TA,1.0
+484,CustomerType,Contract,1.0
+484,ReservedRoomType,D,1.0
+485,Meal,BB,1.0
+485,MarketSegment,Online TA,1.0
+485,CustomerType,Contract,1.0
+485,ReservedRoomType,A,1.0
+486,Meal,BB,1.0
+486,MarketSegment,Offline TA/TO,1.0
+486,CustomerType,Transient-Party,1.0
+486,ReservedRoomType,A,1.0
+487,Meal,BB,1.0
+487,MarketSegment,Direct,1.0
+487,CustomerType,Transient,1.0
+487,ReservedRoomType,D,1.0
+488,Meal,BB,1.0
+488,MarketSegment,Corporate,1.0
+488,CustomerType,Transient-Party,1.0
+488,ReservedRoomType,A,1.0
+489,Meal,BB,1.0
+489,MarketSegment,Direct,1.0
+489,CustomerType,Transient,1.0
+489,ReservedRoomType,A,1.0
+490,Meal,BB,1.0
+490,MarketSegment,Direct,1.0
+490,CustomerType,Transient,1.0
+490,ReservedRoomType,D,1.0
+491,Meal,BB,1.0
+491,MarketSegment,Direct,1.0
+491,CustomerType,Transient,1.0
+491,ReservedRoomType,E,1.0
+492,Meal,BB,1.0
+492,MarketSegment,Online TA,1.0
+492,CustomerType,Contract,1.0
+492,ReservedRoomType,D,1.0
+493,Meal,BB,1.0
+493,MarketSegment,Groups,1.0
+493,CustomerType,Transient,1.0
+493,ReservedRoomType,A,1.0
+494,Meal,HB,1.0
+494,MarketSegment,Groups,1.0
+494,CustomerType,Transient-Party,1.0
+494,ReservedRoomType,A,1.0
+495,Meal,BB,1.0
+495,MarketSegment,Offline TA/TO,1.0
+495,CustomerType,Group,1.0
+495,ReservedRoomType,D,1.0
+496,Meal,BB,1.0
+496,MarketSegment,Offline TA/TO,1.0
+496,CustomerType,Transient-Party,1.0
+496,ReservedRoomType,D,1.0
+497,Meal,BB,1.0
+497,MarketSegment,Offline TA/TO,1.0
+497,CustomerType,Group,1.0
+497,ReservedRoomType,D,1.0
+498,Meal,BB,1.0
+498,MarketSegment,Online TA,1.0
+498,CustomerType,Contract,1.0
+498,ReservedRoomType,D,1.0
+499,Meal,BB,1.0
+499,MarketSegment,Online TA,1.0
+499,CustomerType,Contract,1.0
+499,ReservedRoomType,A,1.0
+500,Meal,BB,1.0
+500,MarketSegment,Offline TA/TO,1.0
+500,CustomerType,Transient,1.0
+500,ReservedRoomType,A,1.0
+501,Meal,BB,1.0
+501,MarketSegment,Online TA,1.0
+501,CustomerType,Group,1.0
+501,ReservedRoomType,A,1.0
+502,Meal,HB,1.0
+502,MarketSegment,Groups,1.0
+502,CustomerType,Transient,1.0
+502,ReservedRoomType,A,1.0
+503,Meal,BB,1.0
+503,MarketSegment,Online TA,1.0
+503,CustomerType,Contract,1.0
+503,ReservedRoomType,D,1.0
+504,Meal,BB,1.0
+504,MarketSegment,Online TA,1.0
+504,CustomerType,Contract,1.0
+504,ReservedRoomType,B,1.0
+505,Meal,HB,1.0
+505,MarketSegment,Groups,1.0
+505,CustomerType,Transient,1.0
+505,ReservedRoomType,A,1.0
+506,Meal,BB,1.0
+506,MarketSegment,Groups,1.0
+506,CustomerType,Transient-Party,1.0
+506,ReservedRoomType,A,1.0
+507,Meal,HB,1.0
+507,MarketSegment,Groups,1.0
+507,CustomerType,Transient,1.0
+507,ReservedRoomType,A,1.0
+508,Meal,BB,1.0
+508,MarketSegment,Direct,1.0
+508,CustomerType,Transient,1.0
+508,ReservedRoomType,D,1.0
+509,Meal,BB,1.0
+509,MarketSegment,Direct,1.0
+509,CustomerType,Transient,1.0
+509,ReservedRoomType,A,1.0
+510,Meal,SC,1.0
+510,MarketSegment,Online TA,1.0
+510,CustomerType,Contract,1.0
+510,ReservedRoomType,A,1.0
+511,Meal,BB,1.0
+511,MarketSegment,Direct,1.0
+511,CustomerType,Transient,1.0
+511,ReservedRoomType,E,1.0
+512,Meal,SC,1.0
+512,MarketSegment,Direct,1.0
+512,CustomerType,Transient,1.0
+512,ReservedRoomType,A,1.0
+513,Meal,BB,1.0
+513,MarketSegment,Direct,1.0
+513,CustomerType,Transient,1.0
+513,ReservedRoomType,B,1.0
+514,Meal,BB,1.0
+514,MarketSegment,Corporate,1.0
+514,CustomerType,Transient-Party,1.0
+514,ReservedRoomType,E,1.0
+515,Meal,BB,1.0
+515,MarketSegment,Online TA,1.0
+515,CustomerType,Transient,1.0
+515,ReservedRoomType,A,1.0
+516,Meal,BB,1.0
+516,MarketSegment,Corporate,1.0
+516,CustomerType,Transient-Party,1.0
+516,ReservedRoomType,E,1.0
+517,Meal,BB,1.0
+517,MarketSegment,Direct,1.0
+517,CustomerType,Transient,1.0
+517,ReservedRoomType,D,1.0
+518,Meal,BB,1.0
+518,MarketSegment,Aviation,1.0
+518,CustomerType,Transient,1.0
+518,ReservedRoomType,A,1.0
+519,Meal,BB,1.0
+519,MarketSegment,Aviation,1.0
+519,CustomerType,Transient,1.0
+519,ReservedRoomType,D,1.0
+520,Meal,BB,1.0
+520,MarketSegment,Offline TA/TO,1.0
+520,CustomerType,Transient,1.0
+520,ReservedRoomType,A,1.0
+521,Meal,SC,1.0
+521,MarketSegment,Online TA,1.0
+521,CustomerType,Transient,1.0
+521,ReservedRoomType,A,1.0
+522,Meal,BB,1.0
+522,MarketSegment,Corporate,1.0
+522,CustomerType,Transient,1.0
+522,ReservedRoomType,E,1.0
+523,Meal,BB,1.0
+523,MarketSegment,Groups,1.0
+523,CustomerType,Transient,1.0
+523,ReservedRoomType,A,1.0
+524,Meal,HB,1.0
+524,MarketSegment,Offline TA/TO,1.0
+524,CustomerType,Transient-Party,1.0
+524,ReservedRoomType,A,1.0
+525,Meal,HB,1.0
+525,MarketSegment,Offline TA/TO,1.0
+525,CustomerType,Transient-Party,1.0
+525,ReservedRoomType,A,1.0
+526,Meal,BB,1.0
+526,MarketSegment,Online TA,1.0
+526,CustomerType,Transient-Party,1.0
+526,ReservedRoomType,A,1.0
+527,Meal,BB,1.0
+527,MarketSegment,Corporate,1.0
+527,CustomerType,Transient-Party,1.0
+527,ReservedRoomType,D,1.0
+528,Meal,BB,1.0
+528,MarketSegment,Offline TA/TO,1.0
+528,CustomerType,Group,1.0
+528,ReservedRoomType,D,1.0
+529,Meal,BB,1.0
+529,MarketSegment,Direct,1.0
+529,CustomerType,Transient-Party,1.0
+529,ReservedRoomType,D,1.0
+530,Meal,HB,1.0
+530,MarketSegment,Direct,1.0
+530,CustomerType,Transient,1.0
+530,ReservedRoomType,A,1.0
+531,Meal,BB,1.0
+531,MarketSegment,Online TA,1.0
+531,CustomerType,Transient-Party,1.0
+531,ReservedRoomType,A,1.0
+532,Meal,HB,1.0
+532,MarketSegment,Groups,1.0
+532,CustomerType,Transient-Party,1.0
+532,ReservedRoomType,A,1.0
+533,Meal,BB,1.0
+533,MarketSegment,Direct,1.0
+533,CustomerType,Transient,1.0
+533,ReservedRoomType,G,1.0
+534,Meal,BB,1.0
+534,MarketSegment,Offline TA/TO,1.0
+534,CustomerType,Transient-Party,1.0
+534,ReservedRoomType,D,1.0
+535,Meal,HB,1.0
+535,MarketSegment,Online TA,1.0
+535,CustomerType,Transient-Party,1.0
+535,ReservedRoomType,D,1.0
+536,Meal,BB,1.0
+536,MarketSegment,Direct,1.0
+536,CustomerType,Transient,1.0
+536,ReservedRoomType,G,1.0
+537,Meal,HB,1.0
+537,MarketSegment,Offline TA/TO,1.0
+537,CustomerType,Transient-Party,1.0
+537,ReservedRoomType,A,1.0
+538,Meal,BB,1.0
+538,MarketSegment,Online TA,1.0
+538,CustomerType,Transient,1.0
+538,ReservedRoomType,F,1.0
+539,Meal,BB,1.0
+539,MarketSegment,Online TA,1.0
+539,CustomerType,Transient-Party,1.0
+539,ReservedRoomType,D,1.0
+540,Meal,BB,1.0
+540,MarketSegment,Direct,1.0
+540,CustomerType,Transient,1.0
+540,ReservedRoomType,D,1.0
+541,Meal,HB,1.0
+541,MarketSegment,Offline TA/TO,1.0
+541,CustomerType,Transient,1.0
+541,ReservedRoomType,A,1.0
+542,Meal,SC,1.0
+542,MarketSegment,Online TA,1.0
+542,CustomerType,Group,1.0
+542,ReservedRoomType,A,1.0
+543,Meal,BB,1.0
+543,MarketSegment,Direct,1.0
+543,CustomerType,Transient-Party,1.0
+543,ReservedRoomType,D,1.0
+544,Meal,HB,1.0
+544,MarketSegment,Offline TA/TO,1.0
+544,CustomerType,Transient,1.0
+544,ReservedRoomType,A,1.0
+545,Meal,HB,1.0
+545,MarketSegment,Offline TA/TO,1.0
+545,CustomerType,Transient,1.0
+545,ReservedRoomType,A,1.0
+546,Meal,BB,1.0
+546,MarketSegment,Direct,1.0
+546,CustomerType,Transient,1.0
+546,ReservedRoomType,F,1.0
+547,Meal,BB,1.0
+547,MarketSegment,Offline TA/TO,1.0
+547,CustomerType,Transient,1.0
+547,ReservedRoomType,A,1.0
+548,Meal,BB,1.0
+548,MarketSegment,Online TA,1.0
+548,CustomerType,Transient,1.0
+548,ReservedRoomType,F,1.0
+549,Meal,BB,1.0
+549,MarketSegment,Direct,1.0
+549,CustomerType,Transient,1.0
+549,ReservedRoomType,E,1.0
+550,Meal,BB,1.0
+550,MarketSegment,Offline TA/TO,1.0
+550,CustomerType,Transient-Party,1.0
+550,ReservedRoomType,B,1.0
+551,Meal,BB,1.0
+551,MarketSegment,Offline TA/TO,1.0
+551,CustomerType,Transient-Party,1.0
+551,ReservedRoomType,A,1.0
+552,Meal,BB,1.0
+552,MarketSegment,Online TA,1.0
+552,CustomerType,Transient,1.0
+552,ReservedRoomType,A,1.0
+553,Meal,BB,1.0
+553,MarketSegment,Online TA,1.0
+553,CustomerType,Transient,1.0
+553,ReservedRoomType,E,1.0
+554,Meal,BB,1.0
+554,MarketSegment,Offline TA/TO,1.0
+554,CustomerType,Transient,1.0
+554,ReservedRoomType,D,1.0
+555,Meal,BB,1.0
+555,MarketSegment,Direct,1.0
+555,CustomerType,Transient,1.0
+555,ReservedRoomType,E,1.0
+556,Meal,BB,1.0
+556,MarketSegment,Online TA,1.0
+556,CustomerType,Transient-Party,1.0
+556,ReservedRoomType,F,1.0
+557,Meal,SC,1.0
+557,MarketSegment,Online TA,1.0
+557,CustomerType,Transient,1.0
+557,ReservedRoomType,D,1.0
+558,Meal,BB,1.0
+558,MarketSegment,Offline TA/TO,1.0
+558,CustomerType,Transient,1.0
+558,ReservedRoomType,A,1.0
+559,Meal,HB,1.0
+559,MarketSegment,Online TA,1.0
+559,CustomerType,Transient-Party,1.0
+559,ReservedRoomType,A,1.0
+560,Meal,BB,1.0
+560,MarketSegment,Direct,1.0
+560,CustomerType,Transient,1.0
+560,ReservedRoomType,G,1.0
+561,Meal,BB,1.0
+561,MarketSegment,Online TA,1.0
+561,CustomerType,Transient-Party,1.0
+561,ReservedRoomType,D,1.0
+562,Meal,HB,1.0
+562,MarketSegment,Offline TA/TO,1.0
+562,CustomerType,Transient,1.0
+562,ReservedRoomType,D,1.0
+563,Meal,BB,1.0
+563,MarketSegment,Online TA,1.0
+563,CustomerType,Transient,1.0
+563,ReservedRoomType,E,1.0
+564,Meal,SC,1.0
+564,MarketSegment,Online TA,1.0
+564,CustomerType,Transient,1.0
+564,ReservedRoomType,A,1.0
+565,Meal,BB,1.0
+565,MarketSegment,Offline TA/TO,1.0
+565,CustomerType,Transient-Party,1.0
+565,ReservedRoomType,A,1.0
+566,Meal,BB,1.0
+566,MarketSegment,Direct,1.0
+566,CustomerType,Transient-Party,1.0
+566,ReservedRoomType,A,1.0
+567,Meal,BB,1.0
+567,MarketSegment,Online TA,1.0
+567,CustomerType,Transient,1.0
+567,ReservedRoomType,F,1.0
+568,Meal,BB,1.0
+568,MarketSegment,Offline TA/TO,1.0
+568,CustomerType,Group,1.0
+568,ReservedRoomType,A,1.0
+569,Meal,SC,1.0
+569,MarketSegment,Online TA,1.0
+569,CustomerType,Transient,1.0
+569,ReservedRoomType,D,1.0
+570,Meal,SC,1.0
+570,MarketSegment,Online TA,1.0
+570,CustomerType,Transient,1.0
+570,ReservedRoomType,E,1.0
+571,Meal,BB,1.0
+571,MarketSegment,Corporate,1.0
+571,CustomerType,Transient,1.0
+571,ReservedRoomType,E,1.0
+572,Meal,BB,1.0
+572,MarketSegment,Online TA,1.0
+572,CustomerType,Transient,1.0
+572,ReservedRoomType,F,1.0
+573,Meal,SC,1.0
+573,MarketSegment,Online TA,1.0
+573,CustomerType,Transient-Party,1.0
+573,ReservedRoomType,A,1.0
+574,Meal,BB,1.0
+574,MarketSegment,Online TA,1.0
+574,CustomerType,Transient,1.0
+574,ReservedRoomType,G,1.0
+575,Meal,SC,1.0
+575,MarketSegment,Online TA,1.0
+575,CustomerType,Transient,1.0
+575,ReservedRoomType,A,1.0
+576,Meal,BB,1.0
+576,MarketSegment,Direct,1.0
+576,CustomerType,Transient,1.0
+576,ReservedRoomType,E,1.0
+577,Meal,BB,1.0
+577,MarketSegment,Online TA,1.0
+577,CustomerType,Transient,1.0
+577,ReservedRoomType,A,1.0
+578,Meal,BB,1.0
+578,MarketSegment,Corporate,1.0
+578,CustomerType,Transient,1.0
+578,ReservedRoomType,A,1.0
+579,Meal,SC,1.0
+579,MarketSegment,Direct,1.0
+579,CustomerType,Transient,1.0
+579,ReservedRoomType,A,1.0
+580,Meal,BB,1.0
+580,MarketSegment,Corporate,1.0
+580,CustomerType,Transient,1.0
+580,ReservedRoomType,D,1.0
+581,Meal,HB,1.0
+581,MarketSegment,Direct,1.0
+581,CustomerType,Transient,1.0
+581,ReservedRoomType,D,1.0
+582,Meal,BB,1.0
+582,MarketSegment,Online TA,1.0
+582,CustomerType,Transient,1.0
+582,ReservedRoomType,A,1.0
+583,Meal,BB,1.0
+583,MarketSegment,Corporate,1.0
+583,CustomerType,Transient,1.0
+583,ReservedRoomType,E,1.0
+584,Meal,BB,1.0
+584,MarketSegment,Offline TA/TO,1.0
+584,CustomerType,Transient,1.0
+584,ReservedRoomType,A,1.0
+585,Meal,HB,1.0
+585,MarketSegment,Direct,1.0
+585,CustomerType,Transient-Party,1.0
+585,ReservedRoomType,A,1.0
+586,Meal,HB,1.0
+586,MarketSegment,Corporate,1.0
+586,CustomerType,Transient-Party,1.0
+586,ReservedRoomType,A,1.0

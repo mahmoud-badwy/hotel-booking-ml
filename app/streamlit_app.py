@@ -319,18 +319,21 @@ def main():
         st.header("Task C — Unsupervised Booking Segmentation")
         clu_out = out_root / "clustering"
         algorithm = st.selectbox(
-            "Inspect tuned clustering model",
+            "Inspect clustering algorithm",
             ["kmeans", "agglomerative", "gmm", "dbscan"],
             format_func=lambda name: {
                 "kmeans": "K-Means", "agglomerative": "Agglomerative",
                 "gmm": "Gaussian Mixture", "dbscan": "DBSCAN",
             }[name],
         )
-        model_out = clu_out / algorithm
+        stage = st.selectbox("Model stage", ["baseline", "tuned"], index=1)
+        model_out = clu_out / algorithm / stage if stage == "baseline" else clu_out / algorithm
         if algorithm == "agglomerative":
             st.caption("Agglomerative was fitted and profiled on the 2,000-booking search sample.")
         else:
-            st.caption("This tuned model was fitted and profiled on all 79,330 bookings.")
+            st.caption("This model was fitted and profiled on all 79,330 bookings.")
+        if algorithm == "dbscan" and stage == "baseline":
+            st.warning("DBSCAN baseline uses the untuned parameters and creates many small clusters; inspect the comparison metrics before interpreting its groups.")
 
         sel = _read_json_if_exists(clu_out / "selected_model.json")
         if sel:
@@ -349,7 +352,8 @@ def main():
                 st.subheader("Baseline vs Tuned Clustering Algorithms")
                 st.dataframe(comp_df, width="stretch")
                 st.subheader("Selected Model Results")
-                st.dataframe(comp_df[comp_df["algorithm"] == algorithm], width="stretch")
+                st.dataframe(comp_df[(comp_df["algorithm"] == algorithm)
+                                     & (comp_df["stage"] == stage)], width="stretch")
             search_df = _read_csv_if_exists(clu_out / "search_results.csv")
             if search_df is not None:
                 st.subheader("Parameter Search Results")
@@ -360,7 +364,7 @@ def main():
             c1, c2 = st.columns(2)
             with c1:
                 _show_image_if_exists(model_out / "clusters_pca.png", f"{algorithm} 2D PCA Cluster Projection")
-                _show_image_if_exists(model_out / "cluster_sizes.png", f"{algorithm} Tuned Cluster Sizes")
+                _show_image_if_exists(model_out / "cluster_sizes.png", f"{algorithm} {stage} Cluster Sizes")
             with c2:
                 _show_image_if_exists(clu_out / "hierarchical_dendrogram.png", "Agglomerative Hierarchical Dendrogram")
                 _show_image_if_exists(clu_out / "pca_explained_variance.png", "PCA Explained Variance (Clustering)")
@@ -368,7 +372,7 @@ def main():
         with tab_prof:
             prof_df = _read_csv_if_exists(model_out / "cluster_profiles.csv")
             if prof_df is not None:
-                st.subheader(f"{algorithm} Tuned Cluster Profiles")
+                st.subheader(f"{algorithm} {stage} Cluster Profiles")
                 st.dataframe(prof_df, width="stretch")
             else:
                 st.info("Run the clustering training pipeline to generate this model's profiles.")
@@ -409,7 +413,8 @@ def main():
         clu_artifacts = [
             a for a in list_artifacts("clustering", cfg=cfg)
             if a.startswith(("kmeans_", "gmm_"))
-            or a in ("agglomerative_tuned_assigner", "dbscan_tuned_assigner")
+            or a in ("agglomerative_baseline_assigner", "agglomerative_tuned_assigner",
+                     "dbscan_baseline_assigner", "dbscan_tuned_assigner")
         ]
 
         use_reg = pred_mode == "Regression (ADR)"
@@ -528,22 +533,22 @@ def main():
                 cluster_name = "Noise / unassigned" if cluster_id == -1 else f"Cluster {cluster_id}"
                 st.metric("Assigned Customer Segment", cluster_name)
                 st.caption(f"Clustering artifact: `{selected_clu}.joblib`")
-                if selected_clu == "agglomerative_tuned_assigner":
+                if selected_clu.startswith("agglomerative_"):
                     st.caption("Approximate assignment: label of the nearest booking in the 2,000-row fitted sample. Agglomerative clustering has no native predict method.")
-                elif selected_clu == "dbscan_tuned_assigner":
+                elif selected_clu.startswith("dbscan_"):
                     st.caption("Out-of-sample assignment: nearest fitted DBSCAN core booking within eps; otherwise noise. This does not refit DBSCAN.")
                 clu_out = out_root / "clustering"
-                algorithm = selected_clu.split("_")[0]
-                if "tuned" in selected_clu:
-                    prof_df = _read_csv_if_exists(clu_out / algorithm / "cluster_profiles.csv")
-                    if prof_df is not None and cluster_id in prof_df["cluster"].values:
-                        c_row = prof_df[prof_df["cluster"] == cluster_id].iloc[0]
-                        st.info(
-                            f"**Segment Share:** {c_row['percent']}% • "
-                            f"**Median LeadTime:** {c_row['median_LeadTime']:.0f}d • "
-                            f"**Median Nights:** {c_row['median_TotalNights']:.0f} • "
-                            f"**Top Segment:** {c_row['top_MarketSegment']}"
-                        )
+                algorithm, stage = selected_clu.split("_")[:2]
+                model_out = clu_out / algorithm / stage if stage == "baseline" else clu_out / algorithm
+                prof_df = _read_csv_if_exists(model_out / "cluster_profiles.csv")
+                if prof_df is not None and cluster_id in prof_df["cluster"].values:
+                    c_row = prof_df[prof_df["cluster"] == cluster_id].iloc[0]
+                    st.info(
+                        f"**Segment Share:** {c_row['percent']}% • "
+                        f"**Median LeadTime:** {c_row['median_LeadTime']:.0f}d • "
+                        f"**Median Nights:** {c_row['median_TotalNights']:.0f} • "
+                        f"**Top Segment:** {c_row['top_MarketSegment']}"
+                    )
 
     # ------------------------------------------------------------------
     # 6. Train & Saved Artifacts

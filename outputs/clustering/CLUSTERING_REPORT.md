@@ -36,16 +36,16 @@ After search, baseline and tuned K-Means, GMM, and DBSCAN are fitted on the enti
 
 | algorithm | stage | parameters | fit_rows | fit_clusters | fit_noise_percent | silhouette | silhouette_scored_rows | davies_bouldin | noise_percent | smallest_cluster_percent | fit_seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| kmeans | baseline | {"n_clusters": 4, "n_init": 10} | 79330 | 4 | 0.00% | 0.1915 | 900 | 1.6291 | 0.00% | 6.20% | 2.74 |
-| kmeans | tuned | {"n_clusters": 2, "n_init": 10} | 79330 | 2 | 0.00% | 0.2240 | 900 | 1.9265 | 0.00% | 29.15% | 2.48 |
-| agglomerative | baseline | {"linkage": "ward", "n_clusters": 4} | 2000 | 4 | 0.00% | 0.1918 | 900 | 1.5840 | 0.00% | 5.95% | 0.20 |
+| kmeans | baseline | {"n_clusters": 4, "n_init": 10} | 79330 | 4 | 0.00% | 0.1915 | 900 | 1.6291 | 0.00% | 6.20% | 3.17 |
+| kmeans | tuned | {"n_clusters": 2, "n_init": 10} | 79330 | 2 | 0.00% | 0.2240 | 900 | 1.9265 | 0.00% | 29.15% | 3.68 |
+| agglomerative | baseline | {"linkage": "ward", "n_clusters": 4} | 2000 | 4 | 0.00% | 0.1918 | 900 | 1.5840 | 0.00% | 5.95% | 0.21 |
 | agglomerative | tuned | {"linkage": "ward", "n_clusters": 3} | 2000 | 3 | 0.00% | 0.2709 | 900 | 1.4737 | 0.00% | 5.95% | 0.22 |
-| gmm | baseline | {"covariance_type": "diag", "n_clusters": 4} | 79330 | 4 | 0.00% | 0.0663 | 900 | 3.1725 | 0.00% | 2.40% | 3.08 |
-| gmm | tuned | {"covariance_type": "spherical", "n_clusters": 2} | 79330 | 2 | 0.00% | 0.2013 | 900 | 2.3826 | 0.00% | 39.70% | 1.70 |
-| dbscan | baseline | {"eps": 0.5, "min_samples": 5} | 79330 | 587 | 4.49% | 0.2577 | 860 | 0.8582 | 4.65% | 0.05% | 4.16 |
-| dbscan | tuned | {"eps": 1.5, "min_samples": 793} | 79330 | 3 | 5.12% | 0.2805 | 849 | 1.3886 | 5.60% | 3.80% | 5.65 |
+| gmm | baseline | {"covariance_type": "diag", "n_clusters": 4} | 79330 | 4 | 0.00% | 0.0663 | 900 | 3.1725 | 0.00% | 2.40% | 3.29 |
+| gmm | tuned | {"covariance_type": "spherical", "n_clusters": 2} | 79330 | 2 | 0.00% | 0.2013 | 900 | 2.3826 | 0.00% | 39.70% | 2.01 |
+| dbscan | baseline | {"eps": 0.5, "min_samples": 5} | 79330 | 587 | 4.49% | 0.2577 | 860 | 0.8582 | 4.65% | 0.05% | 6.60 |
+| dbscan | tuned | {"eps": 1.5, "min_samples": 793} | 79330 | 3 | 5.12% | 0.2805 | 849 | 1.3886 | 5.60% | 3.80% | 7.31 |
 
-Each tuned family has its own assignments, numeric and categorical profiles, and size chart under `outputs/clustering/<algorithm>/`. Agglomerative's files describe its 2,000-row fitted sample; the other three describe all 79,330 bookings. The application exposes all four profiles and size charts. For a new booking, K-Means and GMM use native `predict`. The agglomerative GUI assignment takes the nearest fitted sample booking's label; DBSCAN takes the nearest fitted core booking's label only within `eps`, and otherwise returns noise. These fixed-model extensions are documented in `docs/clustering/inference.md`; they do not refit the algorithms.
+Each family has tuned assignments, numeric and categorical profiles, a size chart, and a PCA view under `outputs/clustering/<algorithm>/`; its baseline files are under `outputs/clustering/<algorithm>/baseline/`. Agglomerative's files describe its 2,000-row fitted sample; the other three describe all 79,330 bookings. The application exposes both stages for all four algorithms. For a new booking, K-Means and GMM use native `predict`. The agglomerative GUI assignment takes the nearest fitted sample booking's label; DBSCAN takes the nearest fitted core booking's label only within `eps`, and otherwise returns noise. These fixed-model extensions are documented in `docs/clustering/inference.md`; they do not refit the algorithms. The untuned DBSCAN baseline produces many small groups, so its results are chiefly useful for comparison.
 
 ## DBSCAN segments and noise
 
