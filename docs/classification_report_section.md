@@ -50,7 +50,7 @@ Original data paper: https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/ . PDF Sec
 
 The stateless cleaner strips text, formats Agent IDs, and selects the policy columns. A pipeline learns numeric medians and StandardScaler values and categorical Unknown imputation and one-hot categories inside each training fold. Median handles missing numbers. Scaling helps LR, PCA and LDA. One-hot avoids a false order between categories. Unknown categories are ignored at prediction. No feature is engineered.
 
-The user owns Decision Tree (DT), Random Forest (RF), DT PCA and the shared workflow. The teammate owns Logistic Regression (LR). The LR rows here are same-protocol reference measurements, not the teammate's saved numbers or the user's model contribution. See outputs/classification/lr_protocol_note.md. Each family has an untuned baseline and a tuned setting. F1 balances missed cancellations and false alarms better than accuracy alone. Five shuffled stratified folds with seed 42 are shared by every configuration. Search uses F1. LR and reduced configurations use GridSearchCV; DT and RF use RandomizedSearchCV with 30 and 15 trials. Searches refit on the full development data. CV on the chosen settings is optimistic because the same folds selected them.
+The user owns Decision Tree (DT), Random Forest (RF), DT PCA and the shared workflow. The teammate owns Logistic Regression (LR). The LR rows here are same-protocol reference measurements, not the teammate's saved numbers or the user's model contribution. See outputs/classification/lr_protocol_note.md. Each family has an untuned baseline and a tuned setting. F1 balances missed cancellations and false alarms better than accuracy alone. Five shuffled stratified folds with seed 42 are shared by every configuration. Search uses F1. LR and reduced configurations use GridSearchCV; DT and RF use RandomizedSearchCV with 30 and 15 trials. The chosen settings are fitted on full development data after search. CV on the chosen settings is optimistic because the same folds selected them.
 
 ## Search spaces and best settings
 
@@ -63,7 +63,7 @@ Full parameter values are in search_spaces.json; every candidate is in the match
 | RF_baseline | baseline | 1 | sklearn defaults stated in source |
 | LR_tuned | grid | 10 | C=0.1, class_weight=balanced |
 | DT_tuned | random | 30 | min_samples_split=20, min_samples_leaf=1, max_depth=8, criterion=entropy, class_weight=balanced |
-| RF_tuned | random | 15 | n_estimators=200, min_samples_leaf=1, max_features=sqrt, max_depth=20, class_weight=balanced |
+| RF_tuned | random | 15 | n_estimators=100, min_samples_leaf=10, max_features=0.3, max_depth=20, class_weight=balanced |
 | LR_PCA | grid | 9 | C=10, PCA n_components=0.99 |
 | DT_PCA | grid | 12 | max_depth=8, min_samples_leaf=20, PCA n_components=0.99 |
 | LR_LDA | grid | 5 | C=0.1 |
@@ -72,12 +72,12 @@ Full parameter values are in search_spaces.json; every candidate is in the match
 
 | Configuration | Ownership | CV F1 | CV std | Historical F1 | Precision | Recall | ROC-AUC | PR-AUC | Components |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| LR_baseline | LR reference run - teammate owns LR | 0.3655 | 0.0072 | 0.3610 | 0.6377 | 0.2517 | 0.7395 | 0.5507 | 260 |
+| LR_baseline | LR reference run - teammate owns LR | 0.3655 | 0.0072 | 0.3625 | 0.6394 | 0.2530 | 0.7397 | 0.5510 | 260 |
 | DT_baseline | user owns DT/RF | 0.4932 | 0.0048 | 0.4976 | 0.4989 | 0.4963 | 0.6428 | 0.4042 | 260 |
 | RF_baseline | user owns DT/RF | 0.5040 | 0.0038 | 0.4981 | 0.5807 | 0.4361 | 0.7617 | 0.5757 | 260 |
 | LR_tuned | LR reference run - teammate owns LR | 0.5745 | 0.0012 | 0.5675 | 0.4533 | 0.7586 | 0.7377 | 0.5450 | 260 |
 | DT_tuned | user owns DT/RF | 0.5846 | 0.0026 | 0.5804 | 0.4821 | 0.7290 | 0.7477 | 0.5309 | 260 |
-| RF_tuned | user owns DT/RF | 0.5992 | 0.0020 | 0.5950 | 0.4972 | 0.7408 | 0.7755 | 0.6002 | 260 |
+| RF_tuned | user owns DT/RF | 0.5974 | 0.0028 | 0.5933 | 0.4981 | 0.7336 | 0.7797 | 0.6107 | 260 |
 | LR_PCA | LR reference run - teammate owns LR | 0.5678 | 0.0019 | 0.5624 | 0.4491 | 0.7520 | 0.7310 | 0.5381 | 45 |
 | DT_PCA | user owns DT/RF | 0.5625 | 0.0028 | 0.5537 | 0.4626 | 0.6894 | 0.7217 | 0.5271 | 45 |
 | LR_LDA | LR reference run - teammate owns LR | 0.5673 | 0.0031 | 0.5613 | 0.4545 | 0.7336 | 0.7312 | 0.5323 | 1 |
@@ -100,15 +100,15 @@ The chosen reduction counts and variance are in final_results.csv. Lower reduced
 
 | Policy | CV F1 | Precision | Recall | ROC-AUC | PR-AUC |
 |---|---:|---:|---:|---:|---:|
-| P1 | 0.5992 | 0.5015 | 0.7441 | 0.7718 | 0.5992 |
-| P2 | 0.6023 | 0.5030 | 0.7505 | 0.7771 | 0.6147 |
-| P3 | 0.6404 | 0.5130 | 0.8523 | 0.8308 | 0.6712 |
+| P1 | 0.5974 | 0.5013 | 0.7392 | 0.7763 | 0.6101 |
+| P2 | 0.6000 | 0.5043 | 0.7405 | 0.7809 | 0.6243 |
+| P3 | 0.6471 | 0.5291 | 0.8329 | 0.8385 | 0.6811 |
 
-RF settings found on P1 stay fixed for P2 and P3. The P1 result is reused. P2 and P3 are never evaluated on the holdout. P2 and P3 score higher in CV (0.6023 and 0.6404 versus 0.5992), but DepositType and Country timing is unverified. Higher F1 does not establish booking-entry availability.
+RF settings found on P1 stay fixed for P2 and P3. The P1 result is reused. P2 and P3 are never evaluated on the holdout. P2 and P3 score higher in CV (0.6000 and 0.6471 versus 0.5974), but DepositType and Country timing is unverified. Higher F1 does not establish booking-entry availability.
 
 ## Selection and leakage audit
 
-RF_tuned has the highest development CV mean F1 (0.5992). Exact ties use lower CV F1 standard deviation. Its saved full pipeline is loaded for inference, without retraining.
+RF_tuned has the highest development CV mean F1 (0.5974) after regularization. Its saved full pipeline is loaded for inference, without retraining. The RF search first finds the top CV F1, then considers settings within one fold standard deviation of it. It chooses the largest minimum leaf and then fewer trees. This lowers the fold training-to-validation F1 gap from 0.0635 to 0.0378 and approximately halves fit time. CV F1 falls by 0.0018. The remaining gap is still evidence of some overfitting.
 
 Direct leakage: IsCanceled, ReservationStatus and ReservationStatusDate reveal the final outcome. Indirect leakage: AssignedRoomType, BookingChanges, DaysInWaitingList, ADR, deposit payments, parking and request totals may contain later activity. Country may change at check-in. P1 stay, guest, meal, channel and room fields are assumed to reflect the initial request; this remains unproved. Previous booking counts concern earlier bookings. Agent identifies the booking agency. LeadTime and planned arrival date are known at entry. Imputation, scaling, one-hot, PCA/LDA and search are fit within development folds. The holdout is read only after model selection.
 
@@ -133,7 +133,7 @@ Transient has the highest observed CustomerType cancellation rate: 32.42% across
 April has the highest observed ArrivalDateMonth cancellation rate: 34.89% across 4018 development rows.
 
 ![cv_f1_comparison.png](../outputs/classification/rework/cv_f1_comparison.png)
-RF_tuned has the highest development mean F1, 0.5992.
+RF_tuned has the highest development mean F1 among the selected settings, 0.5974.
 
 ![pca_variance.png](../outputs/classification/rework/pca_variance.png)
 PCA reaches 90%, 95% and 99% variance with 18 components, 26 components, 45 components.
@@ -145,10 +145,10 @@ The largest fitted DT_tuned importance is categorical__Agent_9: 0.2945.
 The largest fitted RF_tuned importance is numeric__LeadTime: 0.2063.
 
 ![roc_curves.png](../outputs/classification/rework/roc_curves.png)
-Selected RF_tuned historical ROC-AUC is 0.7755.
+Selected RF_tuned historical ROC-AUC is 0.7797.
 
 ![pr_curves.png](../outputs/classification/rework/pr_curves.png)
-Selected RF_tuned historical PR-AUC is 0.6002.
+Selected RF_tuned historical PR-AUC is 0.6107.
 
 ![confusion_matrix_DT_baseline.png](../outputs/classification/rework/confusion_matrix_DT_baseline.png)
 DT_baseline: TN=5876, FP=1600, FN=1617, TP=1593 on the historical holdout.
@@ -160,13 +160,13 @@ RF_baseline: TN=6465, FP=1011, FN=1810, TP=1400 on the historical holdout.
 DT_tuned: TN=4962, FP=2514, FN=870, TP=2340 on the historical holdout.
 
 ![confusion_matrix_RF_tuned.png](../outputs/classification/rework/confusion_matrix_RF_tuned.png)
-RF_tuned: TN=5071, FP=2405, FN=832, TP=2378 on the historical holdout.
+RF_tuned: TN=5103, FP=2373, FN=855, TP=2355 on the historical holdout.
 
 ![confusion_matrix_DT_PCA.png](../outputs/classification/rework/confusion_matrix_DT_PCA.png)
 DT_PCA: TN=4905, FP=2571, FN=997, TP=2213 on the historical holdout.
 
 ![confusion_matrix_LR_baseline.png](../outputs/classification/rework/confusion_matrix_LR_baseline.png)
-LR_baseline: TN=7017, FP=459, FN=2402, TP=808 on the historical holdout. LR reference run.
+LR_baseline: TN=7018, FP=458, FN=2398, TP=812 on the historical holdout. LR reference run.
 
 ![confusion_matrix_LR_tuned.png](../outputs/classification/rework/confusion_matrix_LR_tuned.png)
 LR_tuned: TN=4539, FP=2937, FN=775, TP=2435 on the historical holdout. LR reference run.

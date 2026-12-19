@@ -82,7 +82,8 @@
       ]
     },
     "candidates": 15,
-    "scoring": "f1"
+    "scoring": "f1",
+    "selection_rule": "Among settings within one fold standard deviation of the highest CV F1, use the largest minimum leaf and then fewer trees."
   },
   "LR_PCA": {
     "method": "grid",

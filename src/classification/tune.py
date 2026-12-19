@@ -44,11 +44,11 @@ def search_plan(name, best):
 
 def run_search(name, pipeline, features, labels, seed, cv, folder, save_json, method, space, count):
     if method == "grid":
-        search = GridSearchCV(pipeline, space, scoring="f1", cv=cv, refit=True,
+        search = GridSearchCV(pipeline, space, scoring="f1", cv=cv, refit=False,
                               n_jobs=-1, error_score="raise")
     else:
         search = RandomizedSearchCV(pipeline, space, n_iter=count, random_state=seed,
-                                    scoring="f1", cv=cv, refit=True, n_jobs=-1,
+                                    scoring="f1", cv=cv, refit=False, n_jobs=-1,
                                     error_score="raise")
     started = time.perf_counter()
     with warnings.catch_warnings(record=True) as caught:
@@ -58,5 +58,17 @@ def run_search(name, pipeline, features, labels, seed, cv, folder, save_json, me
     if caught:
         save_json(folder / ("warnings_" + name + ".json"), [str(item.message) for item in caught])
     pd.DataFrame(search.cv_results_).to_csv(folder / ("tuning_results_" + name + ".csv"), index=False)
+    chosen = search.best_index_
     plan = {"method": method, "space": space, "candidates": len(search.cv_results_["params"]), "scoring": "f1"}
-    return clone(search.best_estimator_), search.best_params_, tuning_time, plan, search.best_score_
+    if name == "RF_tuned":
+        scores = search.cv_results_["mean_test_score"]
+        limit = search.best_score_ - search.cv_results_["std_test_score"][chosen]
+        close = [index for index, score in enumerate(scores) if score >= limit]
+        chosen = max(close, key=lambda index: (
+            search.cv_results_["params"][index]["model__min_samples_leaf"],
+            -search.cv_results_["params"][index]["model__n_estimators"],
+            scores[index],
+        ))
+        plan["selection_rule"] = "Among settings within one fold standard deviation of the highest CV F1, use the largest minimum leaf and then fewer trees."
+    settings = search.cv_results_["params"][chosen]
+    return clone(pipeline).set_params(**settings), settings, tuning_time, plan, float(search.cv_results_["mean_test_score"][chosen])

@@ -11,9 +11,9 @@
     "model__class_weight": "balanced"
   },
   "RF_tuned": {
-    "model__n_estimators": 200,
-    "model__min_samples_leaf": 1,
-    "model__max_features": "sqrt",
+    "model__n_estimators": 100,
+    "model__min_samples_leaf": 10,
+    "model__max_features": 0.3,
     "model__max_depth": 20,
     "model__class_weight": "balanced"
   },

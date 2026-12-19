@@ -86,9 +86,10 @@ def run():
     selected = json.loads((folder / "selection.json").read_text(encoding="utf-8"))
     settings = best.get(selected["config"], {})
     (folder / "selection.txt").write_text(
-        f"Selected: {selected['config']}\nPolicy: P1\nCriterion: highest development CV mean F1; exact tie uses lower std\n"
+        f"Selected: {selected['config']}\nPolicy: P1\nCriterion: RF one-standard-deviation simplification rule; then highest development CV mean F1\n"
         f"CV F1: {selected['cv_f1_mean']:.6f} (std {selected['cv_f1_std']:.6f})\n"
         f"Hyperparameters: {json.dumps(settings)}\n"
+        "RF tuning: among settings within one fold standard deviation of the top CV F1, prefer larger leaves and fewer trees.\n"
         "Historical holdout was inspected before this work; it was not used for selection.\n",
         encoding="utf-8"
     )

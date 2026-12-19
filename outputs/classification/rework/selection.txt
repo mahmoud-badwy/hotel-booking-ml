@@ -1,6 +1,7 @@
 Selected: RF_tuned
 Policy: P1
-Criterion: highest development CV mean F1; exact tie uses lower std
-CV F1: 0.599182 (std 0.002044)
-Hyperparameters: {"model__n_estimators": 200, "model__min_samples_leaf": 1, "model__max_features": "sqrt", "model__max_depth": 20, "model__class_weight": "balanced"}
+Criterion: RF one-standard-deviation simplification rule; then highest development CV mean F1
+CV F1: 0.597428 (std 0.002824)
+Hyperparameters: {"model__n_estimators": 100, "model__min_samples_leaf": 10, "model__max_features": 0.3, "model__max_depth": 20, "model__class_weight": "balanced"}
+RF tuning: among settings within one fold standard deviation of the top CV F1, prefer larger leaves and fewer trees.
 Historical holdout was inspected before this work; it was not used for selection.
