@@ -1,0 +1,4 @@
+variance_threshold,components
+0.9,18
+0.95,26
+0.99,45

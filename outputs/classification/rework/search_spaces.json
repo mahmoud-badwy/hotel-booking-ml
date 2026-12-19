@@ -1,0 +1,138 @@
+{
+  "LR_tuned": {
+    "method": "grid",
+    "space": {
+      "model__C": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "model__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "candidates": 10,
+    "scoring": "f1"
+  },
+  "DT_tuned": {
+    "method": "random",
+    "space": {
+      "model__max_depth": [
+        3,
+        5,
+        8,
+        12,
+        16,
+        20,
+        null
+      ],
+      "model__min_samples_leaf": [
+        1,
+        5,
+        10,
+        20,
+        50
+      ],
+      "model__min_samples_split": [
+        2,
+        10,
+        20
+      ],
+      "model__criterion": [
+        "gini",
+        "entropy"
+      ],
+      "model__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "candidates": 30,
+    "scoring": "f1"
+  },
+  "RF_tuned": {
+    "method": "random",
+    "space": {
+      "model__n_estimators": [
+        100,
+        200
+      ],
+      "model__max_depth": [
+        10,
+        20,
+        30,
+        null
+      ],
+      "model__min_samples_leaf": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "model__max_features": [
+        "sqrt",
+        0.3
+      ],
+      "model__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "candidates": 15,
+    "scoring": "f1"
+  },
+  "LR_PCA": {
+    "method": "grid",
+    "space": {
+      "model__C": [
+        0.1,
+        1,
+        10
+      ],
+      "reduction__n_components": [
+        0.9,
+        0.95,
+        0.99
+      ]
+    },
+    "candidates": 9,
+    "scoring": "f1"
+  },
+  "DT_PCA": {
+    "method": "grid",
+    "space": {
+      "model__max_depth": [
+        8,
+        5,
+        10
+      ],
+      "model__min_samples_leaf": [
+        1,
+        20
+      ],
+      "reduction__n_components": [
+        0.95,
+        0.99
+      ]
+    },
+    "candidates": 12,
+    "scoring": "f1"
+  },
+  "LR_LDA": {
+    "method": "grid",
+    "space": {
+      "model__C": [
+        0.1,
+        0.01,
+        1,
+        10,
+        100
+      ]
+    },
+    "candidates": 5,
+    "scoring": "f1"
+  }
+}

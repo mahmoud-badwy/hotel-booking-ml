@@ -42,28 +42,30 @@ Modular implementation in `src/regression/` (`data.py`, `pipeline.py`, `train.py
 
 ---
 
-## Task B — Classification (`IsCanceled`)
+## Task B - Classification (IsCanceled)
 
-See [the classification file map](docs/Discussion.md#where-to-find-each-step). Training starts in src/classification/train.py. Fixed baseline fitting, tuning and preprocessing live in separate modules. Each grid includes its fixed baseline, so the baseline uses the matching CV scores and a separate full-development fit. The baseline settings are fixed before looking at scores.
+This later improvement branch predicts all City Hotel cancellations at booking entry. The user owns Decision Tree, Random Forest, DT PCA, feature selection, preprocessing, comparison, evaluation, saved inference, and GUI integration. Logistic Regression is the teammate's part; the LR rows here are same-protocol reference runs, not the user's work. The teammate's saved LR protocol differs, as recorded in outputs/classification/lr_protocol_note.md. The original milestone submission is unchanged. The historical holdout was inspected before this work; its scores are diagnostic, not a new independent test. See docs/classification_report_section.md for the 31-column feature audit, experiments, results, and limitations.
 
-### Reproduce Classification in Windows PowerShell
+GitHub repository URL: https://github.com/mahmoud-badwy/hotel-booking-ml
+Development commit SHA: 2f0a2f9589ad03f3e58294732771d9e195e53cbb (classification code stage)
+Submitted Milestone 2 commit SHA: <FILL IN>
+Base commit before this work: d13d96033b8f6c286b3ac36c74f47750515bffb6
 
-```powershell
-$env:OPENBLAS_NUM_THREADS = '1'
-$env:OMP_NUM_THREADS = '1'
-.\.venv\Scripts\python.exe main.py classification --action analyze
-.\.venv\Scripts\python.exe main.py classification --action train --model all --n-jobs 2
-.\.venv\Scripts\python.exe main.py classification --action results
-.\.venv\Scripts\python.exe main.py classification --action tuning
-.\.venv\Scripts\python.exe main.py classification --action predict --booking docs/example_booking.json
-.\.venv\Scripts\python.exe -m pytest tests/test_classification.py -q
-```
+Install Python 3.11, create a virtual environment, and install requirements.txt. Download H2.csv from https://raw.githubusercontent.com/afaq-ahmad/Hotel-booking-demand-Case-Study/master/H2.csv into data/raw/H2.csv. Use the source labels unchanged. The team-saved deduplicated split is in data/splits/. Keep the source CSV bytes consistent with the saved split.
 
-For a quick demo, install the pins and extract Classification_Artifacts.zip into the same folder so artifacts/classification is beside src. Start at results. Load only trusted joblib files. Keep fitted files out of the submission. Rerun all after any interrupted training. Times vary by machine. Preserve source and data bytes when extracting. A Git clone uses .gitattributes to restore the tested H2.csv with CRLF endings and the split and model script with LF. If using GitHub Download ZIP with LF-only H2.csv, save that CSV with CRLF in your editor before training.
+Run in PowerShell from the repository root:
 
-Enter the actual PMS entry date in YYYY-MM-DD and the integer IsRepeatedGuest flag (0 or 1) in a copy of docs/example_booking.json. Provide only those two keys. Replace the booking filename in the command. Use at entry, before a cancellation. The app cannot check PMS history. Dates outside the observed entry period are extrapolation. The balanced model's score is uncalibrated.
+    python -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\python.exe main.py classification --action analyze
+    .\.venv\Scripts\python.exe main.py train --task classification --model all
+    .\.venv\Scripts\python.exe main.py tune --task classification
+    .\.venv\Scripts\python.exe main.py evaluate --task classification
+    .\.venv\Scripts\python.exe main.py classification --action predict --booking docs/example_request.json
+    .\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+    .\.venv\Scripts\python.exe -m pytest tests/test_classification.py tests/test_classification_gui.py -q
 
-Results are in outputs/classification/reviewed_m2. The shared train --task classification command accepts baseline, dummy, logistic for preliminary CV and all for the complete run. Individual --action train --model logistic, random_forest or decision_tree runs are exploratory and write individual results. Only all updates deployment. The historical holdout was previously inspected. See docs/classification.md, docs/Leakage.md, docs/Audit.md and docs/Discussion.md.
+Training performs all nine configurations, P1/P2/P3 development sensitivity, and one historical holdout evaluation for each P1 configuration. The commands for tune and evaluate display saved results; they do not rerun experiments. Artifacts remain in artifacts/classification/ locally and are omitted from the source ZIP. All new tables and plots are in outputs/classification/rework/. The deployed P1 model requires the 18 fields in docs/example_request.json. Run the GUI after training; it loads the saved model.
 
 ## Existing team instructions
 
@@ -100,4 +102,6 @@ Put the original City Hotel `H2.csv` in `data/raw/H2.csv` before running. The cl
 
 
 Results, PCA and hierarchical figures, and the generated report are in `outputs/clustering/`. Fitted objects are saved in the ignored `artifacts/clustering/` folder. See [the implementation guide](docs/clustering/README.md) and [the measured report](outputs/clustering/CLUSTERING_REPORT.md). This workflow does not use cancellation or ADR as model inputs or read the supervised split.
+
+
 

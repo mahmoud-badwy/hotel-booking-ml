@@ -1,0 +1,73 @@
+Raw shape: (79330, 31)
+Clean shape: (53428, 31)
+Full exact duplicates: 25902
+Development exact duplicates: 0
+Test rows exactly matching development: 0
+Raw cancellation rate: 0.417270
+Clean cancellation rate: 0.300386
+Development rows: 42742; test rows: 10686
+Development cancellation rate: 0.300384; test: 0.300393
+Company NULL/not-applicable rate in raw H2: 0.953498
+Company NULL/not-applicable rate after dedup: 0.947930
+Identical rows may represent genuine separate bookings; the team's shared deduplication and split are preserved.
+All 31 source columns: dtype, missing or NULL, unique values, range
+IsCanceled: dtype=int64, missing_or_NULL=0, unique=2, min=0, max=1
+LeadTime: dtype=int64, missing_or_NULL=0, unique=453, min=0, max=629
+ArrivalDateYear: dtype=int64, missing_or_NULL=0, unique=3, min=2015, max=2017
+ArrivalDateMonth: dtype=object, missing_or_NULL=0, unique=12, min=, max=
+ArrivalDateWeekNumber: dtype=int64, missing_or_NULL=0, unique=53, min=1, max=53
+ArrivalDateDayOfMonth: dtype=int64, missing_or_NULL=0, unique=31, min=1, max=31
+StaysInWeekendNights: dtype=int64, missing_or_NULL=0, unique=14, min=0, max=16
+StaysInWeekNights: dtype=int64, missing_or_NULL=0, unique=29, min=0, max=41
+Adults: dtype=int64, missing_or_NULL=0, unique=5, min=0, max=4
+Children: dtype=float64, missing_or_NULL=4, unique=4, min=0.0, max=3.0
+Babies: dtype=int64, missing_or_NULL=0, unique=5, min=0, max=10
+Meal: dtype=object, missing_or_NULL=0, unique=4, min=, max=
+Country: dtype=object, missing_or_NULL=6, unique=166, min=, max=
+MarketSegment: dtype=object, missing_or_NULL=0, unique=8, min=, max=
+DistributionChannel: dtype=object, missing_or_NULL=0, unique=5, min=, max=
+IsRepeatedGuest: dtype=int64, missing_or_NULL=0, unique=2, min=0, max=1
+PreviousCancellations: dtype=int64, missing_or_NULL=0, unique=10, min=0, max=21
+PreviousBookingsNotCanceled: dtype=int64, missing_or_NULL=0, unique=73, min=0, max=72
+ReservedRoomType: dtype=object, missing_or_NULL=0, unique=8, min=, max=
+AssignedRoomType: dtype=object, missing_or_NULL=0, unique=9, min=, max=
+BookingChanges: dtype=int64, missing_or_NULL=0, unique=21, min=0, max=21
+DepositType: dtype=object, missing_or_NULL=0, unique=3, min=, max=
+Agent: dtype=object, missing_or_NULL=5587, unique=223, min=, max=
+Company: dtype=object, missing_or_NULL=50646, unique=207, min=, max=
+DaysInWaitingList: dtype=int64, missing_or_NULL=0, unique=115, min=0, max=391
+CustomerType: dtype=object, missing_or_NULL=0, unique=4, min=, max=
+ADR: dtype=float64, missing_or_NULL=0, unique=5405, min=0.0, max=5400.0
+RequiredCarParkingSpaces: dtype=int64, missing_or_NULL=0, unique=4, min=0, max=3
+TotalOfSpecialRequests: dtype=int64, missing_or_NULL=0, unique=6, min=0, max=5
+ReservationStatus: dtype=object, missing_or_NULL=0, unique=3, min=, max=
+ReservationStatusDate: dtype=object, missing_or_NULL=0, unique=864, min=, max=
+LeadTime: missing=0, categories=numeric, min=0, max=629
+ArrivalDateMonth: missing=0, categories=12, min=, max=
+ArrivalDateWeekNumber: missing=0, categories=numeric, min=1, max=53
+ArrivalDateDayOfMonth: missing=0, categories=numeric, min=1, max=31
+StaysInWeekendNights: missing=0, categories=numeric, min=0, max=16
+StaysInWeekNights: missing=0, categories=numeric, min=0, max=41
+Adults: missing=0, categories=numeric, min=0, max=4
+Children: missing=2, categories=numeric, min=0.0, max=3.0
+Babies: missing=0, categories=numeric, min=0, max=10
+Meal: missing=0, categories=4, min=, max=
+MarketSegment: missing=0, categories=8, min=, max=
+DistributionChannel: missing=0, categories=5, min=, max=
+IsRepeatedGuest: missing=0, categories=numeric, min=0, max=1
+PreviousCancellations: missing=0, categories=numeric, min=0, max=21
+PreviousBookingsNotCanceled: missing=0, categories=numeric, min=0, max=72
+ReservedRoomType: missing=0, categories=8, min=, max=
+CustomerType: missing=0, categories=4, min=, max=
+Agent: missing=4464, categories=207, min=, max=
+DepositType: missing=0, categories=3, min=, max=
+Country: missing=5, categories=157, min=, max=
+Company: missing=40527, categories=193, min=, max=
+LeadTime skew=1.566, q1=14.00, q3=118.00, max=629, negative=0
+StaysInWeekendNights skew=1.264, q1=0.00, q3=2.00, max=16, negative=0
+StaysInWeekNights skew=3.117, q1=1.00, q3=3.00, max=41, negative=0
+Adults skew=-0.318, q1=2.00, q3=2.00, max=4, negative=0
+Children skew=3.490, q1=0.00, q3=0.00, max=3.0, negative=0
+Babies skew=39.077, q1=0.00, q3=0.00, max=10, negative=0
+PreviousCancellations skew=23.193, q1=0.00, q3=0.00, max=21, negative=0
+PreviousBookingsNotCanceled skew=19.107, q1=0.00, q3=0.00, max=72, negative=0

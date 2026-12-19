@@ -1,0 +1,32 @@
+column,meaning,decision,reason,category
+IsCanceled,Final cancellation target,excluded,This is the answer,target
+LeadTime,Days from booking entry to arrival,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+ArrivalDateYear,Arrival year,excluded,Historical arrival year is unsuitable for future-year requests,generalization concern
+ArrivalDateMonth,Arrival month,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+ArrivalDateWeekNumber,Arrival week,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+ArrivalDateDayOfMonth,Arrival day,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+StaysInWeekendNights,Weekend nights requested,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+StaysInWeekNights,Weekday nights requested,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+Adults,Adult guests,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+Children,Child guests,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+Babies,Infant guests,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+Meal,Meal package,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+Country,Country of origin,P3 only,Nationality may be corrected at check-in,not available at prediction point
+MarketSegment,Market segment,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+DistributionChannel,Booking channel,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+IsRepeatedGuest,Repeat guest flag,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+PreviousCancellations,Earlier canceled bookings,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+PreviousBookingsNotCanceled,Earlier uncanceled bookings,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+ReservedRoomType,Room type requested,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+AssignedRoomType,Room type ultimately assigned,excluded,Recorded value may include later booking activity,indirect leakage
+BookingChanges,Later booking amendments,excluded,Recorded value may include later booking activity,indirect leakage
+DepositType,Deposit status derived from transactions,P2 only,Paper derives deposit from transactions up to arrival/cancellation,indirect leakage
+Agent,Travel agency ID,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+Company,Company ID,excluded,NULL/not applicable in 94.8% of deduplicated records,missingness
+DaysInWaitingList,Time spent awaiting confirmation,excluded,Recorded value may include later booking activity,indirect leakage
+CustomerType,Customer type,P1,Assumed initial request or known history; recorded value may have changed,eligible at prediction point (under documented assumptions)
+ADR,Average daily rate,excluded,Recorded value may include later booking activity,indirect leakage
+RequiredCarParkingSpaces,Parking requests,excluded,Recorded value may include later booking activity,indirect leakage
+TotalOfSpecialRequests,Special requests,excluded,Recorded value may include later booking activity,indirect leakage
+ReservationStatus,Final reservation state,excluded,Final outcome or its date,direct leakage
+ReservationStatusDate,Date final state set,excluded,Final outcome or its date,direct leakage

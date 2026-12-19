@@ -1,0 +1,37 @@
+feature,value,count,cancel_rate
+BookingChanges,0,35646,0.32685294282668464
+BookingChanges,1,4833,0.1378026070763501
+BookingChanges,2,1658,0.24125452352231605
+BookingChanges,3,365,0.19726027397260273
+BookingChanges,4,139,0.18705035971223022
+BookingChanges,5,37,0.32432432432432434
+BookingChanges,6,20,0.45
+BookingChanges,7,14,0.07142857142857142
+BookingChanges,8,7,0.0
+BookingChanges,9,4,0.25
+BookingChanges,10,2,0.0
+BookingChanges,11,2,0.0
+BookingChanges,12,1,0.0
+BookingChanges,13,3,0.0
+BookingChanges,14,5,0.2
+BookingChanges,15,2,0.0
+BookingChanges,17,1,0.0
+BookingChanges,18,1,0.0
+BookingChanges,20,1,0.0
+BookingChanges,21,1,0.0
+RequiredCarParkingSpaces,0,41212,0.31153547510433854
+RequiredCarParkingSpaces,1,1528,0.0
+RequiredCarParkingSpaces,2,2,0.0
+TotalOfSpecialRequests,0,21082,0.3824589697372166
+TotalOfSpecialRequests,1,14429,0.2298149559914062
+TotalOfSpecialRequests,2,5879,0.21228100017009696
+TotalOfSpecialRequests,3,1178,0.16553480475382004
+TotalOfSpecialRequests,4,155,0.1032258064516129
+TotalOfSpecialRequests,5,19,0.05263157894736842
+DepositType,No Deposit,42075,0.2898871063576946
+DepositType,Non Refund,653,0.9693721286370597
+DepositType,Refundable,14,0.6428571428571429
+DaysInWaitingList>0,False,42165,0.2991580694889126
+DaysInWaitingList>0,True,577,0.389948006932409
+AssignedRoomType==ReservedRoomType,False,4887,0.053202373644362595
+AssignedRoomType==ReservedRoomType,True,37855,0.33229428080834766

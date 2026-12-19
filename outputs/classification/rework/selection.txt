@@ -1,0 +1,6 @@
+Selected: RF_tuned
+Policy: P1
+Criterion: highest development CV mean F1; exact tie uses lower std
+CV F1: 0.599182 (std 0.002044)
+Hyperparameters: {"model__n_estimators": 200, "model__min_samples_leaf": 1, "model__max_features": "sqrt", "model__max_depth": 20, "model__class_weight": "balanced"}
+Historical holdout was inspected before this work; it was not used for selection.

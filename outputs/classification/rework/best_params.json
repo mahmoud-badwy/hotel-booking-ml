@@ -1,0 +1,32 @@
+{
+  "LR_tuned": {
+    "model__C": 0.1,
+    "model__class_weight": "balanced"
+  },
+  "DT_tuned": {
+    "model__min_samples_split": 20,
+    "model__min_samples_leaf": 1,
+    "model__max_depth": 8,
+    "model__criterion": "entropy",
+    "model__class_weight": "balanced"
+  },
+  "RF_tuned": {
+    "model__n_estimators": 200,
+    "model__min_samples_leaf": 1,
+    "model__max_features": "sqrt",
+    "model__max_depth": 20,
+    "model__class_weight": "balanced"
+  },
+  "LR_PCA": {
+    "model__C": 10,
+    "reduction__n_components": 0.99
+  },
+  "DT_PCA": {
+    "model__max_depth": 8,
+    "model__min_samples_leaf": 20,
+    "reduction__n_components": 0.99
+  },
+  "LR_LDA": {
+    "model__C": 0.1
+  }
+}
