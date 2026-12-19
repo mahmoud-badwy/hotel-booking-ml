@@ -14,6 +14,8 @@ from src.data.loader import load_clean_data
 from src.data.split import get_splits
 from src.features.classification_features import EXCLUDED, P1, POLICIES, clean_booking_data
 from src.utils.config import load_config, resolve
+from src.classification.evaluate import make_cv
+from src.classification.tune import run_search
 
 def test_policies():
     for columns in POLICIES.values():
@@ -80,3 +82,26 @@ def test_prediction_rejects_outcome_fields():
     import pytest
     with pytest.raises(ValueError):
         predict_cancellation(booking)
+
+def test_overfitting_results_and_seed():
+    report = pd.read_csv(resolve("outputs/classification/overfitting_report.csv"))
+    assert len(report) == 9
+    assert {"train_f1_mean", "cv_f1_mean", "gap_f1", "train_roc_auc_mean",
+            "cv_roc_auc_mean", "gap_roc_auc", "overfit"} <= set(report)
+    assert report["config"].is_unique
+    assert report.loc[report.config.isin(["DT_baseline", "RF_baseline"]), "overfit"].all()
+    assert not report.loc[report.config.str.endswith(("tuned", "PCA", "LDA")), "overfit"].any()
+    assert make_cv(5, 42).random_state == 42
+
+def test_tuning_uses_only_supplied_development_rows(tmp_path, monkeypatch):
+    features, labels = load_classification_data("dev")
+    import src.classification.data as classification_data
+    monkeypatch.setattr(classification_data, "load_classification_data",
+                        lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("Unexpected data load")))
+    model = build_classification_pipeline("decision_tree", 42)
+    fitted, settings, duration, plan, score = run_search(
+        "DT_tuned", model, features.iloc[:200], labels.iloc[:200], 42,
+        make_cv(2, 42), tmp_path, lambda *args: None,
+        "grid", {"model__max_depth": [3, 4]}, 2)
+    assert settings["model__max_depth"] in [3, 4]
+    assert plan["candidates"] == 2

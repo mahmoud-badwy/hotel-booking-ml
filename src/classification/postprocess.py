@@ -54,7 +54,8 @@ def run():
             pipeline = build_classification_pipeline("random_forest", seed, policy)
             pipeline.set_params(**best["RF_tuned"])
             started = time.perf_counter()
-            scores = cross_validate(pipeline, features, labels, cv=cv, scoring=SCORING, n_jobs=-1, error_score="raise")
+            scores = cross_validate(pipeline, features, labels, cv=cv, scoring=SCORING,
+                                    n_jobs=-1, error_score="raise", return_train_score=True)
             record = {"policy": policy, "cv_time_s": time.perf_counter() - started, **cv_summary(scores)}
         policies.append(record)
         pd.DataFrame(policies).to_csv(folder / "feature_policy_sensitivity.csv", index=False)
@@ -86,10 +87,10 @@ def run():
     selected = json.loads((folder / "selection.json").read_text(encoding="utf-8"))
     settings = best.get(selected["config"], {})
     (folder / "selection.txt").write_text(
-        f"Selected: {selected['config']}\nPolicy: P1\nCriterion: RF one-standard-deviation simplification rule; then highest development CV mean F1\n"
+        f"Selected: {selected['config']}\nPolicy: P1\nCriterion: same gap-aware one-standard-deviation rule for each tuned search, then highest development CV F1\n"
         f"CV F1: {selected['cv_f1_mean']:.6f} (std {selected['cv_f1_std']:.6f})\n"
         f"Hyperparameters: {json.dumps(settings)}\n"
-        "RF tuning: among settings within one fold standard deviation of the top CV F1, prefer larger leaves and fewer trees.\n"
+        "Tuning: among settings within one fold standard deviation of top CV F1, prefer the smallest training-validation F1 gap.\n"
         "Historical holdout was inspected before this work; it was not used for selection.\n",
         encoding="utf-8"
     )

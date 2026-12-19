@@ -8,5 +8,5 @@ def build_classification_preprocessor(policy="P1"):
     numeric = [name for name in POLICIES[policy] if name in NUMERIC]
     categorical = [name for name in POLICIES[policy] if name not in NUMERIC]
     numbers = Pipeline([("imputer", SimpleImputer(strategy="median")), ("scaler", StandardScaler())])
-    categories = Pipeline([("imputer", SimpleImputer(strategy="constant", fill_value="Unknown")), ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False))])
+    categories = Pipeline([("imputer", SimpleImputer(strategy="constant", fill_value="Unknown")), ("onehot", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=50, sparse_output=False))])
     return ColumnTransformer([("numeric", numbers, numeric), ("categorical", categories, categorical)])

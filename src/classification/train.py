@@ -19,7 +19,7 @@ from src.classification.evaluate import SCORING, classification_metrics, make_cv
 from src.classification.pipeline import build_classification_pipeline
 from src.classification.tune import run_search, search_plan
 from src.classification.baseline import baseline_scores
-from src.features.classification_features import EXCLUDED, P1
+from src.features.classification_features import EXCLUDED, NUMERIC, P1
 from src.utils.config import load_config, resolve
 
 CONFIGS = ["LR_baseline", "DT_baseline", "RF_baseline", "LR_tuned", "DT_tuned",
@@ -40,6 +40,9 @@ def cv_summary(scores):
         values = scores["test_" + name]
         result["cv_" + name + "_mean"] = float(np.mean(values))
         result["cv_" + name + "_std"] = float(np.std(values))
+        if "train_" + name in scores:
+            result["train_" + name + "_mean"] = float(np.mean(scores["train_" + name]))
+            result["gap_" + name] = result["train_" + name + "_mean"] - result["cv_" + name + "_mean"]
     result["cv_fit_time_s"] = float(np.mean(scores["fit_time"]))
     return result
 
@@ -58,7 +61,7 @@ def evaluate_config(name, features, labels, seed, cv, best, folder):
     if name.endswith("baseline"):
         print(name, "baseline", flush=True)
         return pipeline, {}, 0.0, None
-    method, space, count = search_plan(name, best)
+    method, space, count = search_plan(name)
     fitted, settings, duration, plan, score = run_search(
         name, pipeline, features, labels, seed, cv, folder, save_json,
         method, space, count
@@ -84,13 +87,18 @@ def run(model="all", n_jobs=1):
             plans[name] = plan
         started = time.perf_counter()
         scores = baseline_scores(clone(pipeline), features, labels, cv) if name.endswith("baseline") else cross_validate(
-            clone(pipeline), features, labels, cv=cv, scoring=SCORING, n_jobs=-1, error_score="raise")
+            clone(pipeline), features, labels, cv=cv, scoring=SCORING, n_jobs=-1,
+            error_score="raise", return_train_score=True)
         cv_time = time.perf_counter() - started
         summary = cv_summary(scores)
         row = {"config": name, "policy": "P1", "params": json.dumps(settings, default=str),
                "tuning_time_s": tuning_time, "cv_time_s": cv_time, **summary}
         rows.append(row)
         pd.DataFrame(rows).to_csv(folder / "comparison_cv.csv", index=False)
+        gap_table = pd.DataFrame(rows)[["config", "train_f1_mean", "cv_f1_mean", "gap_f1",
+                                        "train_roc_auc_mean", "cv_roc_auc_mean", "gap_roc_auc"]]
+        gap_table["overfit"] = (gap_table["gap_f1"] > 0.05) | (gap_table["gap_roc_auc"] > 0.05)
+        gap_table.to_csv(resolve("outputs/classification/overfitting_report.csv"), index=False)
         save_json(folder / "best_params.json", best)
         save_json(folder / "search_spaces.json", plans)
         print(name, "CV F1", summary["cv_f1_mean"], flush=True)
@@ -98,7 +106,7 @@ def run(model="all", n_jobs=1):
         return pd.DataFrame(rows)
     winner = sorted(rows, key=lambda row: (-row["cv_f1_mean"], row["cv_f1_std"]))[0]
     save_json(folder / "selection.json", winner)
-    (folder / "selection.txt").write_text(f"Selected {winner['config']} with P1 by highest development CV F1 ({winner['cv_f1_mean']:.6f}).\n", encoding="utf-8")
+    (folder / "selection.txt").write_text(f"Selected {winner['config']} with P1 by highest development CV F1 after each search's gap rule ({winner['cv_f1_mean']:.6f}).\n", encoding="utf-8")
     table = finish(rows, best, winner, features, labels, seed, folder)
     from src.classification.postprocess import run as save_extra_results
     save_extra_results()
@@ -145,16 +153,14 @@ def finish(rows, best, winner, features, labels, seed, folder):
     selected = joblib.load(model_folder / (winner["config"] + ".joblib"))
     joblib.dump(selected, artifact_folder / "best_pipeline.joblib", compress=3)
     selected_row = next(row for row in rows if row["config"] == winner["config"])
-    options = {name: sorted(features[name].dropna().astype(str).unique().tolist()) for name in P1 if name not in ["LeadTime", "ArrivalDateWeekNumber", "ArrivalDateDayOfMonth", "StaysInWeekendNights", "StaysInWeekNights", "Adults", "Children", "Babies", "IsRepeatedGuest", "PreviousCancellations", "PreviousBookingsNotCanceled"]}
-    save_json(artifact_folder / "metadata.json", {"selected_model": winner["config"], "policy": "P1", "features": P1, "excluded": EXCLUDED, "hyperparameters": best.get(winner["config"], {}), "seed": seed, "development_size": len(features), "cv_metrics": {key: value for key, value in selected_row.items() if key.startswith("cv_")}, "test_metrics": {key: value for key, value in selected_row.items() if key.startswith("test_")}, "options": options, "python": platform.python_version(), "sklearn": sklearn.__version__, "pandas": pd.__version__, "numpy": np.__version__})
+    options = {name: sorted(features[name].dropna().astype(str).unique().tolist())
+               for name in P1 if name not in NUMERIC}
+    save_json(artifact_folder / "metadata.json", {"selected_model": winner["config"], "policy": "P1", "features": P1, "excluded": EXCLUDED, "hyperparameters": best.get(winner["config"], {}), "seed": seed, "development_size": len(features), "cv_metrics": {key: value for key, value in selected_row.items() if key.startswith("cv_")}, "train_metrics": {key: value for key, value in selected_row.items() if key.startswith("train_") or key.startswith("gap_")}, "search_space": json.loads((folder / "search_spaces.json").read_text(encoding="utf-8")), "test_metrics": {key: value for key, value in selected_row.items() if key.startswith("test_")}, "options": options, "python": platform.python_version(), "sklearn": sklearn.__version__, "pandas": pd.__version__, "numpy": np.__version__})
     (folder / "classification_report.txt").write_text(classification_report(test_labels, selected.predict(test_features)), encoding="utf-8")
     for kind, display_type, filename in [("roc", RocCurveDisplay, "roc_curves.png"), ("pr", PrecisionRecallDisplay, "pr_curves.png")]:
         fig, ax = plt.subplots()
         for name, probability in curves.items():
-            if kind == "roc":
-                display_type.from_predictions(test_labels, probability, name=name, ax=ax)
-            else:
-                display_type.from_predictions(test_labels, probability, name=name, ax=ax)
+            display_type.from_predictions(test_labels, probability, name=name, ax=ax)
         fig.savefig(folder / filename)
         plt.close(fig)
     pd.DataFrame(rows).to_csv(folder / "final_results.csv", index=False)
