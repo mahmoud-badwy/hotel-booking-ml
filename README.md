@@ -47,7 +47,7 @@ Modular implementation in `src/regression/` (`data.py`, `pipeline.py`, `train.py
 This later improvement branch predicts all City Hotel cancellations at booking entry. The user owns Decision Tree, Random Forest, DT PCA, feature selection, preprocessing, comparison, evaluation, saved inference, and GUI integration. Logistic Regression is the teammate's part; the LR rows here are same-protocol reference runs, not the user's work. The teammate's saved LR protocol differs, as recorded in outputs/classification/lr_protocol_note.md. The original milestone submission is unchanged. The historical holdout was inspected before this work; its scores are diagnostic, not a new independent test. See docs/classification_report_section.md for the 31-column feature audit, experiments, results, and limitations.
 
 GitHub repository URL: https://github.com/mahmoud-badwy/hotel-booking-ml
-Development commit SHA: <FILL IN>
+Development commit SHA: 20732e83d8a98a11d10dfdf3d75771c7df51a8b3 (verified branch push)
 Submitted Milestone 2 commit SHA: <FILL IN>
 Base commit before this work: d13d96033b8f6c286b3ac36c74f47750515bffb6
 
