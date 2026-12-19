@@ -192,9 +192,19 @@ def run_pca_experiment(models: list[str] | None = None, variance_threshold: floa
         pipe = build_pca_regression_pipeline(name, reg_cfg, n_components=variance_threshold, seed=seed)
         scores = cross_validate_pipeline(pipe, X, y, n_splits, seed, n_jobs=n_jobs)
         print(f"         MAE={scores['cv_mae_mean']:.2f}  RMSE={scores['cv_rmse_mean']:.2f}  R2={scores['cv_r2_mean']:.3f}")
+        rep = f"pca_{int(variance_threshold * 100)}"
+        pipe.fit(X, y)
+        save_artifact(
+            pipe, "regression", f"{name}_pca{int(variance_threshold * 100)}",
+            metadata={"input_columns": list(X.columns), "seed": seed,
+                      "representation": rep,
+                      "pca_variance_threshold": variance_threshold,
+                      "cv_metrics": scores},
+            cfg=cfg,
+        )
         rows.append({
             "task": "regression", "model": name, "config": "baseline",
-            "representation": f"pca_{int(variance_threshold * 100)}",
+            "representation": rep,
             "n_train": len(X), "params": json.dumps({"pca_n_components": variance_threshold}),
             **scores,
         })
