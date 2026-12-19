@@ -197,15 +197,22 @@ def _run():
         _profiles(features.iloc[row_indices], labels, model_out)
 
         if algorithm == "agglomerative":
-            assigner = NearestClusterAssigner(preprocessor, subset, labels)
-            joblib.dump(assigner, artifact_dir / "agglomerative_tuned_assigner.joblib")
+            for stage in ("baseline", "tuned"):
+                _, stage_labels = fitted[(algorithm, stage)]
+                assigner = NearestClusterAssigner(preprocessor, subset, stage_labels)
+                joblib.dump(assigner, artifact_dir / f"agglomerative_{stage}_assigner.joblib")
         elif algorithm == "dbscan":
-            core_idx = estimator.core_sample_indices_
-            if len(core_idx):
-                assigner = NearestClusterAssigner(
-                    preprocessor, estimator.components_, estimator.labels_[core_idx],
-                    eps=estimator.eps)
-                joblib.dump(assigner, artifact_dir / "dbscan_tuned_assigner.joblib")
+            for stage in ("baseline", "tuned"):
+                stage_estimator, _ = fitted[(algorithm, stage)]
+                core_idx = stage_estimator.core_sample_indices_
+                if len(core_idx):
+                    assigner = NearestClusterAssigner(
+                        preprocessor,
+                        stage_estimator.components_,
+                        stage_estimator.labels_[core_idx],
+                        eps=stage_estimator.eps,
+                    )
+                    joblib.dump(assigner, artifact_dir / f"dbscan_{stage}_assigner.joblib")
 
     dbscan_profiles = pd.read_csv(out / "dbscan" / "cluster_profiles.csv")
 
