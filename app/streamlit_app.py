@@ -12,7 +12,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.artifacts.loader import list_artifacts, load_artifact
-from src.classification.predict import predict as predict_cancel
+from src.classification.predict import predict_cancellation as predict_cancel
 from src.data.loader import load_clean_data, load_raw
 from src.regression.pipeline import predict_adr
 from src.utils.config import load_config, load_tuning_config, resolve
@@ -255,63 +255,42 @@ def main():
     # 3. Classification (IsCanceled)
     # ------------------------------------------------------------------
     elif page == "3. Classification (IsCanceled)":
-        st.header("Task B — Booking Cancellation Classification (IsCanceled)")
-        cls_out = out_root / "classification"
-
-        sel = _read_json_if_exists(cls_out / "selected_model.json")
-        if sel:
-            st.success(
-                f"**Selected Final Model:** `{sel['artifact']}` ({sel['criterion']}) • "
-                f"CV F1: **{sel['cv_f1']:.4f}** • CV ROC-AUC: **{sel['cv_roc_auc']:.4f}**"
-            )
-
-        tab_comp, tab_tune, tab_pca_lda, tab_cm = st.tabs(
-            ["CV & Test Comparison", "Hyperparameter Tuning (Optuna)", "PCA & LDA Experiment", "Confusion Matrices"]
-        )
-
-        with tab_comp:
-            cv_df = _read_csv_if_exists(cls_out / "comparison_cv.csv")
-            if cv_df is not None:
-                st.subheader("5-Fold CV Comparison (Dev Set)")
-                st.dataframe(cv_df, width="stretch")
-            test_df = _read_csv_if_exists(cls_out / "comparison_test.csv")
-            if test_df is not None:
-                st.subheader("Final Held-Out Test Comparison")
-                st.dataframe(test_df, width="stretch")
-            _show_image_if_exists(cls_out / "roc_comparison.png", "ROC Curve Comparison (Test Set)")
-
-        with tab_tune:
-            for model_name in ["logistic", "random_forest", "decision_tree"]:
-                best_p = _read_json_if_exists(cls_out / f"{model_name}_best_params.json")
-                if best_p:
-                    with st.expander(f"{model_name} — Best Hyperparameters & Trials"):
-                        st.json(best_p)
-                        trials_df = _read_csv_if_exists(cls_out / f"{model_name}_tuning_trials.csv")
-                        if trials_df is not None:
-                            st.dataframe(trials_df, width="stretch")
-
-        with tab_pca_lda:
-            pca_lda_df = _read_csv_if_exists(cls_out / "pca_lda_cv.csv")
-            if pca_lda_df is not None:
-                st.subheader("Original vs PCA vs LDA Comparison (5-Fold CV)")
-                st.dataframe(pca_lda_df, width="stretch")
-            _show_image_if_exists(cls_out / "pca_variance.png", "PCA Cumulative Explained Variance (Classification)")
-
-        with tab_cm:
-            for model_name in ["logistic", "random_forest", "decision_tree"]:
-                st.subheader(model_name.replace("_", " ").title())
-                c1, c2 = st.columns(2)
-                with c1:
-                    _show_image_if_exists(
-                        cls_out / f"{model_name}_baseline_confusion.png",
-                        f"{model_name} (Baseline)",
-                    )
-                with c2:
-                    _show_image_if_exists(
-                        cls_out / f"{model_name}_tuned_confusion.png",
-                        f"{model_name} (Tuned)",
-                    )
-
+        st.header("Task B — Booking Cancellation Classification")
+        cls_out = out_root / "classification" / "rework"
+        meta = _read_json_if_exists(PROJECT_ROOT / "artifacts" / "classification" / "metadata.json")
+        selection = _read_json_if_exists(cls_out / "selection.json")
+        if selection:
+            st.success(f"Selected: {selection['config']} | Development CV F1: {selection['cv_f1_mean']:.4f}")
+        st.caption("P1 uses booking-request fields. P2 adds DepositType; P3 adds Country. P2 and P3 are sensitivity checks only. The historical holdout was inspected in earlier work.")
+        tabs = st.tabs(["Model comparison", "Tuning", "PCA and LDA", "Figures"])
+        with tabs[0]:
+            for filename in ["final_results.csv", "baseline_vs_tuned.csv", "feature_policy_sensitivity.csv"]:
+                table = _read_csv_if_exists(cls_out / filename)
+                if table is not None:
+                    st.subheader(filename)
+                    st.dataframe(table, width="stretch")
+        with tabs[1]:
+            settings = _read_json_if_exists(cls_out / "best_params.json")
+            if settings:
+                st.json(settings)
+            for name in ["LR_tuned", "DT_tuned", "RF_tuned", "LR_PCA", "DT_PCA", "LR_LDA"]:
+                table = _read_csv_if_exists(cls_out / ("tuning_results_" + name + ".csv"))
+                if table is not None:
+                    with st.expander(name):
+                        st.dataframe(table, width="stretch")
+        with tabs[2]:
+            for filename in ["lr_original_pca_lda.csv", "dt_original_vs_pca.csv"]:
+                table = _read_csv_if_exists(cls_out / filename)
+                if table is not None:
+                    st.dataframe(table, width="stretch")
+            _show_image_if_exists(cls_out / "pca_variance.png", "PCA cumulative explained variance")
+        with tabs[3]:
+            if selection:
+                _show_image_if_exists(cls_out / ("confusion_matrix_" + selection["config"] + ".png"), "Selected confusion matrix")
+            _show_image_if_exists(cls_out / "roc_curves.png", "ROC curves")
+            _show_image_if_exists(cls_out / "pr_curves.png", "Precision-recall curves")
+        if meta:
+            st.caption(f"Loaded inference artifact: {meta['selected_model']}")
     # ------------------------------------------------------------------
     # 4. Clustering
     # ------------------------------------------------------------------
@@ -380,30 +359,48 @@ def main():
             horizontal=True,
         )
 
+        if pred_mode == "Classification (IsCanceled)":
+            from src.features.classification_features import NUMERIC, P1
+            meta = _read_json_if_exists(PROJECT_ROOT / "artifacts" / "classification" / "metadata.json")
+            if not meta:
+                st.warning("Train classification to create the saved pipeline and category options.")
+                st.stop()
+            st.caption(f"Selected model: {meta['selected_model']} | Only P1 booking-entry fields are used.")
+            with st.form("classification_booking"):
+                booking = {}
+                for name in P1:
+                    if name in NUMERIC:
+                        booking[name] = st.number_input(name, min_value=0, value=0 if name != "Adults" else 2)
+                    else:
+                        options = meta["options"].get(name, [])
+                        booking[name] = st.selectbox(name, options) if options else st.text_input(name)
+                submitted = st.form_submit_button("Run Prediction")
+            if submitted:
+                try:
+                    result = predict_cancel(booking)
+                    st.metric("Predicted Cancellation", result["label"])
+                    st.metric("Cancellation probability", f"{result['cancellation_probability']:.1%}")
+                    st.caption(f"Development CV F1: {meta['cv_metrics']['cv_f1_mean']:.4f}; historical holdout F1: {meta['test_metrics']['test_f1']:.4f}")
+                except (ValueError, OSError) as error:
+                    st.error(str(error))
+            st.stop()
+
         preset_name = st.selectbox("Load Booking Preset", list(BOOKING_PRESETS.keys()))
         defaults = BOOKING_PRESETS[preset_name]
 
         reg_artifacts = list_artifacts("regression", cfg=cfg)
-        cls_artifacts = list_artifacts("classification", cfg=cfg)
         clu_artifacts = [a for a in list_artifacts("clustering", cfg=cfg) if a.startswith(("kmeans", "gmm"))]
 
         use_reg = pred_mode == "Regression (ADR)"
-        use_cls = pred_mode == "Classification (IsCanceled)"
         use_clu = pred_mode == "Clustering (Customer Segment)"
 
-        selected_reg = selected_cls = selected_clu = None
+        selected_reg = selected_clu = None
         if use_reg:
             if reg_artifacts:
                 reg_idx = reg_artifacts.index("final_model") if "final_model" in reg_artifacts else 0
                 selected_reg = st.selectbox("Regression Artifact (ADR)", reg_artifacts, index=reg_idx)
             else:
                 st.warning("No regression artifacts found locally.")
-        elif use_cls:
-            if cls_artifacts:
-                cls_idx = cls_artifacts.index("selected_model") if "selected_model" in cls_artifacts else 0
-                selected_cls = st.selectbox("Classification Artifact (IsCanceled)", cls_artifacts, index=cls_idx)
-            else:
-                st.warning("No classification artifacts found locally.")
         elif use_clu:
             if clu_artifacts:
                 clu_idx = clu_artifacts.index("kmeans_tuned") if "kmeans_tuned" in clu_artifacts else 0
@@ -482,18 +479,6 @@ def main():
                 preds, _ = predict_adr(payload, model_name=selected_reg, cfg=cfg)
                 st.metric("Predicted Average Daily Rate (ADR)", f"{preds[0]:.2f} EUR / night")
                 st.caption(f"Regression artifact: `{selected_reg}.joblib`")
-
-            if selected_cls:
-                from datetime import datetime
-                from src.classification.predict import FORBIDDEN_INPUTS
-                dt = datetime.strptime(f"{arrival_year}-{arrival_month}-{arrival_day}", "%Y-%B-%d")
-                cls_payload = {k: v for k, v in payload.items() if k not in FORBIDDEN_INPUTS}
-                cls_payload["ArrivalDateWeekNumber"] = int(dt.isocalendar().week)
-                cls_res = predict_cancel(cls_payload, model_name=selected_cls, cfg=cfg)
-                label = "Canceled (1)" if cls_res["IsCanceled"] == 1 else "Not Canceled (0)"
-                prob = cls_res["cancellation_probability"] * 100
-                st.metric("Predicted Cancellation", label, delta=f"{prob:.1f}% probability", delta_color="inverse")
-                st.caption(f"Classification artifact: `{selected_cls}.joblib`")
 
             if selected_clu:
                 from src.clustering.data import INPUT_COLUMNS as CLU_INPUTS
