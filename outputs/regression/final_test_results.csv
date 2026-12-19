@@ -1,2 +1,2 @@
 selected_model,config,params,cv_mae_mean,cv_rmse_mean,cv_r2_mean,n_test,test_mae,test_mse,test_rmse,test_r2
-xgboost,tuned,"{""colsample_bytree"": 0.9, ""learning_rate"": 0.07, ""max_depth"": 10, ""min_child_weight"": 1, ""n_estimators"": 1500, ""reg_alpha"": 0.5, ""reg_lambda"": 1.0, ""subsample"": 0.9}",9.734571647644042,16.17956657409668,0.8323154449462891,10456,9.082254409790039,221.45558166503906,14.881383728169872,0.8594691753387451
+xgboost,tuned,"{""colsample_bytree"": 0.9, ""learning_rate"": 0.07, ""max_depth"": 10, ""min_child_weight"": 1, ""n_estimators"": 1500, ""reg_alpha"": 0.5, ""reg_lambda"": 1.0, ""subsample"": 0.9}",9.726338727053228,16.14059155678177,0.8331108122277879,10456,9.08896859782599,221.7264323429114,14.890481266329555,0.8592972680688913
