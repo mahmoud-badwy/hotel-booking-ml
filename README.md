@@ -2,7 +2,7 @@
 
 - **GitHub Repository:** https://github.com/mahmoud-badwy/hotel-booking-ml
 - **Branching Guide:** See [BRANCHING.md](BRANCHING.md)
-- **Submitted Commit SHA:** _(fill in final `main` commit SHA before ZIP submission)_
+- **Submitted Commit SHA:** <FILL IN>
 
 ## 1. Environment Setup (Windows PowerShell)
 
@@ -47,7 +47,7 @@ Modular implementation in `src/regression/` (`data.py`, `pipeline.py`, `train.py
 This later improvement branch predicts all City Hotel cancellations at booking entry. The user owns Decision Tree, Random Forest, DT PCA, feature selection, preprocessing, comparison, evaluation, saved inference, and GUI integration. Logistic Regression is the teammate's part; the LR rows here are same-protocol reference runs, not the user's work. The teammate's saved LR protocol differs, as recorded in outputs/classification/lr_protocol_note.md. The original milestone submission is unchanged. The historical holdout was inspected before this work; its scores are diagnostic, not a new independent test. See docs/classification_report_section.md for the 31-column feature audit, experiments, results, and limitations.
 
 GitHub repository URL: https://github.com/mahmoud-badwy/hotel-booking-ml
-Development commit SHA: 2f0a2f9589ad03f3e58294732771d9e195e53cbb (classification code stage)
+Development commit SHA: <FILL IN>
 Submitted Milestone 2 commit SHA: <FILL IN>
 Base commit before this work: d13d96033b8f6c286b3ac36c74f47750515bffb6
 
@@ -65,7 +65,7 @@ Run in PowerShell from the repository root:
     .\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
     .\.venv\Scripts\python.exe -m pytest tests/test_classification.py tests/test_classification_gui.py -q
 
-Training performs all nine configurations, P1/P2/P3 development sensitivity, and one historical holdout evaluation for each P1 configuration. The commands for tune and evaluate display saved results; they do not rerun experiments. Artifacts remain in artifacts/classification/ locally and are omitted from the source ZIP. All new tables and plots are in outputs/classification/rework/. The deployed P1 model requires the 18 fields in docs/example_request.json. Run the GUI after training; it loads the saved model.
+Training performs all nine configurations, P1/P2/P3 development sensitivity, and one historical holdout evaluation for each P1 configuration. The commands for tune and evaluate display saved results; they do not rerun experiments. Artifacts remain in artifacts/classification/ locally and are omitted from the source ZIP. All new tables and plots are in outputs/classification/rework/. This is the current classification output; outputs/classification/reviewed_m2/ and older top-level classification files are historical. The deployed P1 model requires the 18 fields in docs/example_request.json. Run the GUI after training; it loads the saved model.
 
 ## Existing team instructions
 
@@ -102,6 +102,7 @@ Put the original City Hotel `H2.csv` in `data/raw/H2.csv` before running. The cl
 
 
 Results, PCA and hierarchical figures, and the generated report are in `outputs/clustering/`. Fitted objects are saved in the ignored `artifacts/clustering/` folder. See [the implementation guide](docs/clustering/README.md) and [the measured report](outputs/clustering/CLUSTERING_REPORT.md). This workflow does not use cancellation or ADR as model inputs or read the supervised split.
+
 
 
 

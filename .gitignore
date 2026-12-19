@@ -6,3 +6,4 @@ venv/
 artifacts/*
 !artifacts/.gitkeep
 data/raw/H2.csv
+materials/project_description.pdf
