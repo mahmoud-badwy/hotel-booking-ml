@@ -21,8 +21,9 @@ from src.clustering.data import (CATEGORICAL, NUMERIC, INPUT_COLUMNS, audit,
                                  load_h2, make_features)
 from src.clustering.experiments import (ALGORITHMS, BASELINES, PREDICTIVE_ALGORITHMS,
                                         fit_model, internal_scores, search)
+from src.clustering.inference import NearestClusterAssigner
 from src.clustering.plots import (hierarchy_dendrogram, input_distributions,
-                                  pca_plots, search_plot)
+                                  cluster_projection, pca_plots, search_plot)
 from src.clustering.preprocessing import build_preprocessor
 from src.clustering.report import write_report
 from src.utils.config import load_config, load_yaml, resolve
@@ -184,15 +185,39 @@ def _run():
                   "cluster": selected_labels}).to_csv(out / "cluster_assignments.csv", index=False)
     profiles = _profiles(features, selected_labels, out)
 
-    dbscan_out = out / "dbscan"
-    dbscan_out.mkdir(exist_ok=True)
-    _, dbscan_labels = fitted[("dbscan", "tuned")]
-    pd.DataFrame({"source_row_0based": assignments_idx,
-                  "cluster": dbscan_labels}).to_csv(dbscan_out / "cluster_assignments.csv", index=False)
-    dbscan_profiles = _profiles(features, dbscan_labels, dbscan_out)
+    # One comparable tuned profile per algorithm. Agglomerative clustering was
+    # fitted on the search sample; the other models cover the full H2 cohort.
+    for algorithm in ALGORITHMS:
+        model_out = out / algorithm
+        model_out.mkdir(exist_ok=True)
+        estimator, labels = fitted[(algorithm, "tuned")]
+        row_indices = sample_idx if algorithm == "agglomerative" else assignments_idx
+        pd.DataFrame({"source_row_0based": row_indices, "cluster": labels}).to_csv(
+            model_out / "cluster_assignments.csv", index=False)
+        _profiles(features.iloc[row_indices], labels, model_out)
+
+        if algorithm == "agglomerative":
+            assigner = NearestClusterAssigner(preprocessor, subset, labels)
+            joblib.dump(assigner, artifact_dir / "agglomerative_tuned_assigner.joblib")
+        elif algorithm == "dbscan":
+            core_idx = estimator.core_sample_indices_
+            if len(core_idx):
+                assigner = NearestClusterAssigner(
+                    preprocessor, estimator.components_, estimator.labels_[core_idx],
+                    eps=estimator.eps)
+                joblib.dump(assigner, artifact_dir / "dbscan_tuned_assigner.joblib")
+
+    dbscan_profiles = pd.read_csv(out / "dbscan" / "cluster_profiles.csv")
 
     pca = PCA(svd_solver="full").fit(values)
-    pca_plots(pca, pca.transform(subset)[:, :2], selected_labels[sample_idx], out)
+    pca_coordinates = pca.transform(subset)[:, :2]
+    pca_plots(pca, pca_coordinates, selected_labels[sample_idx], out)
+    for algorithm in ALGORITHMS:
+        labels = fitted[(algorithm, "tuned")][1]
+        plotted_labels = labels if algorithm == "agglomerative" else labels[sample_idx]
+        cluster_projection(pca, pca_coordinates, plotted_labels,
+                           out / algorithm / "clusters_pca.png",
+                           f"{algorithm} tuned, PCA display only")
     dendro_linkage = tuned_params["agglomerative"]["linkage"]
     hierarchy_dendrogram(subset[:settings["dendrogram_rows"]], dendro_linkage,
                           out / "hierarchical_dendrogram.png")

@@ -86,6 +86,8 @@ After search, baseline and tuned K-Means, GMM, and DBSCAN are fitted on the enti
 
 {_table(metrics, ['algorithm', 'stage', 'parameters', 'fit_rows', 'fit_clusters', 'fit_noise_percent', 'silhouette', 'silhouette_scored_rows', 'davies_bouldin', 'noise_percent', 'smallest_cluster_percent', 'fit_seconds'])}
 
+Each tuned family has its own assignments, numeric and categorical profiles, and size chart under `outputs/clustering/<algorithm>/`. Agglomerative's files describe its {settings['search_rows']:,}-row fitted sample; the other three describe all 79,330 bookings. The application exposes all four profiles and size charts. For a new booking, K-Means and GMM use native `predict`. The agglomerative GUI assignment takes the nearest fitted sample booking's label; DBSCAN takes the nearest fitted core booking's label only within `eps`, and otherwise returns noise. These fixed-model extensions are documented in `docs/clustering/inference.md`; they do not refit the algorithms.
+
 ## DBSCAN segments and noise
 
 On the full cohort, the tuned DBSCAN configuration `{dbscan_row['parameters']}` produced {dbscan_row['fit_clusters']} clusters and labeled {dbscan_row['fit_noise_percent']:.2f}% of bookings as noise. Noise indicates sparse local neighborhoods under these settings. Membership and original-unit profiles are in `dbscan/cluster_assignments.csv` and `dbscan/cluster_profiles.csv`.

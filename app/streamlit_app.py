@@ -318,6 +318,19 @@ def main():
     elif page == "4. Clustering":
         st.header("Task C — Unsupervised Booking Segmentation")
         clu_out = out_root / "clustering"
+        algorithm = st.selectbox(
+            "Inspect tuned clustering model",
+            ["kmeans", "agglomerative", "gmm", "dbscan"],
+            format_func=lambda name: {
+                "kmeans": "K-Means", "agglomerative": "Agglomerative",
+                "gmm": "Gaussian Mixture", "dbscan": "DBSCAN",
+            }[name],
+        )
+        model_out = clu_out / algorithm
+        if algorithm == "agglomerative":
+            st.caption("Agglomerative was fitted and profiled on the 2,000-booking search sample.")
+        else:
+            st.caption("This tuned model was fitted and profiled on all 79,330 bookings.")
 
         sel = _read_json_if_exists(clu_out / "selected_model.json")
         if sel:
@@ -335,6 +348,8 @@ def main():
             if comp_df is not None:
                 st.subheader("Baseline vs Tuned Clustering Algorithms")
                 st.dataframe(comp_df, width="stretch")
+                st.subheader("Selected Model Results")
+                st.dataframe(comp_df[comp_df["algorithm"] == algorithm], width="stretch")
             search_df = _read_csv_if_exists(clu_out / "search_results.csv")
             if search_df is not None:
                 st.subheader("Parameter Search Results")
@@ -344,21 +359,27 @@ def main():
         with tab_vis:
             c1, c2 = st.columns(2)
             with c1:
-                _show_image_if_exists(clu_out / "clusters_pca.png", "2D PCA Cluster Projection")
-                _show_image_if_exists(clu_out / "cluster_sizes.png", "Cluster Sizes")
+                _show_image_if_exists(model_out / "clusters_pca.png", f"{algorithm} 2D PCA Cluster Projection")
+                _show_image_if_exists(model_out / "cluster_sizes.png", f"{algorithm} Tuned Cluster Sizes")
             with c2:
                 _show_image_if_exists(clu_out / "hierarchical_dendrogram.png", "Agglomerative Hierarchical Dendrogram")
                 _show_image_if_exists(clu_out / "pca_explained_variance.png", "PCA Explained Variance (Clustering)")
 
         with tab_prof:
-            prof_df = _read_csv_if_exists(clu_out / "cluster_profiles.csv")
+            prof_df = _read_csv_if_exists(model_out / "cluster_profiles.csv")
             if prof_df is not None:
-                st.subheader("Cluster Profiles")
+                st.subheader(f"{algorithm} Tuned Cluster Profiles")
                 st.dataframe(prof_df, width="stretch")
-            num_prof = _read_csv_if_exists(clu_out / "cluster_numeric_profiles.csv")
+            else:
+                st.info("Run the clustering training pipeline to generate this model's profiles.")
+            num_prof = _read_csv_if_exists(model_out / "cluster_numeric_profiles.csv")
             if num_prof is not None:
                 st.subheader("Numeric Profiles")
                 st.dataframe(num_prof, width="stretch")
+            cat_prof = _read_csv_if_exists(model_out / "cluster_categorical_profiles.csv")
+            if cat_prof is not None:
+                st.subheader("Categorical Profiles")
+                st.dataframe(cat_prof, width="stretch")
             report_md = clu_out / "CLUSTERING_REPORT.md"
             if report_md.exists():
                 with st.expander("Clustering Report & Interpretation (CLUSTERING_REPORT.md)", expanded=True):
@@ -385,7 +406,11 @@ def main():
 
         reg_artifacts = list_artifacts("regression", cfg=cfg)
         cls_artifacts = list_artifacts("classification", cfg=cfg)
-        clu_artifacts = [a for a in list_artifacts("clustering", cfg=cfg) if a.startswith(("kmeans", "gmm"))]
+        clu_artifacts = [
+            a for a in list_artifacts("clustering", cfg=cfg)
+            if a.startswith(("kmeans_", "gmm_"))
+            or a in ("agglomerative_tuned_assigner", "dbscan_tuned_assigner")
+        ]
 
         use_reg = pred_mode == "Regression (ADR)"
         use_cls = pred_mode == "Classification (IsCanceled)"
@@ -500,12 +525,17 @@ def main():
                 clu_pipe, _ = load_artifact("clustering", selected_clu, cfg=cfg)
                 clu_df = pd.DataFrame([{k: payload[k] for k in CLU_INPUTS}])
                 cluster_id = int(clu_pipe.predict(clu_df)[0])
-                st.metric("Assigned Customer Segment", f"Cluster {cluster_id}")
+                cluster_name = "Noise / unassigned" if cluster_id == -1 else f"Cluster {cluster_id}"
+                st.metric("Assigned Customer Segment", cluster_name)
                 st.caption(f"Clustering artifact: `{selected_clu}.joblib`")
+                if selected_clu == "agglomerative_tuned_assigner":
+                    st.caption("Approximate assignment: label of the nearest booking in the 2,000-row fitted sample. Agglomerative clustering has no native predict method.")
+                elif selected_clu == "dbscan_tuned_assigner":
+                    st.caption("Out-of-sample assignment: nearest fitted DBSCAN core booking within eps; otherwise noise. This does not refit DBSCAN.")
                 clu_out = out_root / "clustering"
-                profile_model = _read_json_if_exists(clu_out / "selected_model.json")
-                if profile_model and selected_clu == f"{profile_model['algorithm']}_{profile_model['stage']}":
-                    prof_df = _read_csv_if_exists(clu_out / "cluster_profiles.csv")
+                algorithm = selected_clu.split("_")[0]
+                if "tuned" in selected_clu:
+                    prof_df = _read_csv_if_exists(clu_out / algorithm / "cluster_profiles.csv")
                     if prof_df is not None and cluster_id in prof_df["cluster"].values:
                         c_row = prof_df[prof_df["cluster"] == cluster_id].iloc[0]
                         st.info(

@@ -1,0 +1,5 @@
+,LeadTime,LeadTime,TotalNights,TotalNights,Adults,Adults,Children,Children,Babies,Babies
+,mean,median,mean,median,mean,median,mean,median,mean,median
+cluster,,,,,,,,,,
+0,58.16684758316838,20.0,2.552103952493455,2.0,1.495051401570781,1.0,0.23143240309087426,0.0,0.012515165059702446,0.0
+1,143.38095734044325,110.0,3.2561031494750874,3.0,2.083194467588735,2.0,0.0,0.0,0.0,0.0

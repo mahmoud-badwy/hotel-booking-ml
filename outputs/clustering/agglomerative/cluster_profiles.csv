@@ -1,0 +1,4 @@
+cluster,count,percent,median_LeadTime,median_TotalNights,median_Adults,median_Children,median_Babies,top_Meal,top_MarketSegment,top_CustomerType,top_ReservedRoomType
+0,1483,74.2,79.0,3.0,2.0,0.0,0.0,BB (75.6%),Online TA (52.3%),Transient (77.5%),A (77.8%)
+1,398,19.9,32.0,2.0,1.0,0.0,0.0,BB (83.4%),Online TA (28.1%),Transient (65.3%),A (88.9%)
+2,119,5.9,55.0,3.0,2.0,1.0,0.0,BB (89.1%),Online TA (77.3%),Transient (89.9%),A (37.8%)
