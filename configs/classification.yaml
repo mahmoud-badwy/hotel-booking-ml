@@ -76,6 +76,8 @@ preprocessing:
 baseline_models:
   - dummy
   - logistic
+  - decision_tree
+  - random_forest
 
 tuning:
   metric: f1
@@ -88,7 +90,6 @@ tuning:
       log: true
     penalty: [l1, l2]
     class_weight: [null, balanced]
-    solver: liblinear
   random_forest:
     n_estimators: [50, 100]
     max_depth: [null, 8]

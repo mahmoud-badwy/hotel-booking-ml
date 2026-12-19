@@ -3,16 +3,15 @@ import pandas as pd
 
 from src.artifacts.loader import load_artifact
 from src.features.classification_features import (
-    LEAKAGE_DROP,
+    FORBIDDEN,
     NUMERIC,
     RAW_INPUT_COLUMNS,
     SKEWED_NUMERIC,
     TARGET,
-    TIMING_DROP,
 )
 from src.utils.config import load_config
 
-FORBIDDEN_INPUTS = set(LEAKAGE_DROP + TIMING_DROP + [TARGET])
+FORBIDDEN_INPUTS = set(FORBIDDEN) | {TARGET}
 REQUIRED_COLUMNS = [c for c in RAW_INPUT_COLUMNS if c not in ("Company", "Agent")]
 
 

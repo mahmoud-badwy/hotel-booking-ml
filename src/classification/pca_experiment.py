@@ -8,7 +8,7 @@ from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 
 from src.artifacts.saver import save_artifact
 from .evaluate import RESULT_COLUMNS, cross_validate_pipeline
-from .models import build_tuned_logistic_classifier
+from .models import MODEL_NAMES, build_tuned_logistic_classifier
 from .pipeline import build_classification_pipeline
 from .plots import save_pca_variance_plot
 
@@ -27,7 +27,7 @@ def run_reductions(
     n_splits = cfg["cv"]["n_splits"]
     rows = []
 
-    for name in ("logistic", "decision_tree"):
+    for name in MODEL_NAMES:
         if name not in tuned_info:
             continue
         info = tuned_info[name]

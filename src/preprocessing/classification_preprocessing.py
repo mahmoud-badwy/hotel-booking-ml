@@ -8,12 +8,11 @@ from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardSc
 from src.features.classification_features import (
     CATEGORICAL,
     ENGINEERED,
-    LEAKAGE_DROP,
+    FORBIDDEN,
     NUMERIC,
     RAW_INPUT_COLUMNS,
     SKEWED_NUMERIC,
     TARGET,
-    TIMING_DROP,
     add_classification_features,
 )
 
@@ -25,14 +24,14 @@ def resolve_features(cls_cfg: dict | None = None) -> dict:
         skewed_numeric = list(SKEWED_NUMERIC)
         numeric = list(NUMERIC)
         categorical = list(CATEGORICAL)
-        forbidden = set(LEAKAGE_DROP + TIMING_DROP + [TARGET])
+        forbidden = set(FORBIDDEN) | {TARGET}
     else:
         feats = cls_cfg["features"]
         input_columns = list(cls_cfg["input_columns"])
         skewed_numeric = list(feats["skewed_numeric"])
         numeric = list(feats["numeric"])
         categorical = list(feats["categorical"])
-        forbidden = set(cls_cfg.get("forbidden", LEAKAGE_DROP + TIMING_DROP + [TARGET]))
+        forbidden = set(cls_cfg.get("forbidden", FORBIDDEN)) | {TARGET}
 
     all_features = skewed_numeric + numeric + categorical
     bad = forbidden & (set(all_features) | set(input_columns))

@@ -118,8 +118,18 @@ def run(
     tuned_info = {}
 
     if model == "all":
-        _, dummy_fitted = _run_baselines(["dummy"], X_train, y_train, cfg, cls_cfg, n_jobs, out_dir)
-        dummy_pipe, dummy_cv, dummy_time = dummy_fitted["dummy"]
+        print("[cv] dummy baseline ...")
+        dummy_pipe, dummy_cv, dummy_time = run_baseline(
+            "dummy", X_train, y_train, cls_cfg=cls_cfg, n_splits=n_splits, seed=seed, n_jobs=n_jobs
+        )
+        print(f"     F1={dummy_cv['cv_f1_mean']:.4f}  ROC-AUC={dummy_cv['cv_roc_auc_mean']:.4f}")
+        save_artifact(
+            dummy_pipe,
+            "classification",
+            "dummy_baseline",
+            metadata={"input_columns": list(X_train.columns), "seed": seed, "cv_metrics": dummy_cv},
+            cfg=cfg,
+        )
         rows.append(_make_row("dummy", "baseline", len(X_train), {}, dummy_cv, dummy_time))
         fitted_pipes[("dummy", "baseline")] = dummy_pipe
 
