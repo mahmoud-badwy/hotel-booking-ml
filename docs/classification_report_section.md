@@ -54,177 +54,19 @@ The user owns Decision Tree (DT), Random Forest (RF), DT PCA and the shared work
 
 ## Search spaces and best settings
 
-{
-  "LR_tuned": {
-    "method": "grid",
-    "space": {
-      "model__C": [
-        0.01,
-        0.1,
-        1,
-        10,
-        100
-      ],
-      "model__class_weight": [
-        null,
-        "balanced"
-      ]
-    },
-    "candidates": 10,
-    "scoring": "f1"
-  },
-  "DT_tuned": {
-    "method": "random",
-    "space": {
-      "model__max_depth": [
-        3,
-        5,
-        8,
-        12,
-        16,
-        20,
-        null
-      ],
-      "model__min_samples_leaf": [
-        1,
-        5,
-        10,
-        20,
-        50
-      ],
-      "model__min_samples_split": [
-        2,
-        10,
-        20
-      ],
-      "model__criterion": [
-        "gini",
-        "entropy"
-      ],
-      "model__class_weight": [
-        null,
-        "balanced"
-      ]
-    },
-    "candidates": 30,
-    "scoring": "f1"
-  },
-  "RF_tuned": {
-    "method": "random",
-    "space": {
-      "model__n_estimators": [
-        100,
-        200
-      ],
-      "model__max_depth": [
-        10,
-        20,
-        30,
-        null
-      ],
-      "model__min_samples_leaf": [
-        1,
-        2,
-        5,
-        10
-      ],
-      "model__max_features": [
-        "sqrt",
-        0.3
-      ],
-      "model__class_weight": [
-        null,
-        "balanced"
-      ]
-    },
-    "candidates": 15,
-    "scoring": "f1"
-  },
-  "LR_PCA": {
-    "method": "grid",
-    "space": {
-      "model__C": [
-        0.1,
-        1,
-        10
-      ],
-      "reduction__n_components": [
-        0.9,
-        0.95,
-        0.99
-      ]
-    },
-    "candidates": 9,
-    "scoring": "f1"
-  },
-  "DT_PCA": {
-    "method": "grid",
-    "space": {
-      "model__max_depth": [
-        8,
-        5,
-        10
-      ],
-      "model__min_samples_leaf": [
-        1,
-        20
-      ],
-      "reduction__n_components": [
-        0.95,
-        0.99
-      ]
-    },
-    "candidates": 12,
-    "scoring": "f1"
-  },
-  "LR_LDA": {
-    "method": "grid",
-    "space": {
-      "model__C": [
-        0.1,
-        0.01,
-        1,
-        10,
-        100
-      ]
-    },
-    "candidates": 5,
-    "scoring": "f1"
-  }
-}
+Full parameter values are in search_spaces.json; every candidate is in the matching tuning_results CSV.
 
-{
-  "LR_tuned": {
-    "model__C": 0.1,
-    "model__class_weight": "balanced"
-  },
-  "DT_tuned": {
-    "model__min_samples_split": 20,
-    "model__min_samples_leaf": 1,
-    "model__max_depth": 8,
-    "model__criterion": "entropy",
-    "model__class_weight": "balanced"
-  },
-  "RF_tuned": {
-    "model__n_estimators": 200,
-    "model__min_samples_leaf": 1,
-    "model__max_features": "sqrt",
-    "model__max_depth": 20,
-    "model__class_weight": "balanced"
-  },
-  "LR_PCA": {
-    "model__C": 10,
-    "reduction__n_components": 0.99
-  },
-  "DT_PCA": {
-    "model__max_depth": 8,
-    "model__min_samples_leaf": 20,
-    "reduction__n_components": 0.99
-  },
-  "LR_LDA": {
-    "model__C": 0.1
-  }
-}
+| Configuration | Method | Candidates | Best setting |
+|---|---|---:|---|
+| LR_baseline | baseline | 1 | sklearn defaults stated in source |
+| DT_baseline | baseline | 1 | sklearn defaults stated in source |
+| RF_baseline | baseline | 1 | sklearn defaults stated in source |
+| LR_tuned | grid | 10 | C=0.1, class_weight=balanced |
+| DT_tuned | random | 30 | min_samples_split=20, min_samples_leaf=1, max_depth=8, criterion=entropy, class_weight=balanced |
+| RF_tuned | random | 15 | n_estimators=200, min_samples_leaf=1, max_features=sqrt, max_depth=20, class_weight=balanced |
+| LR_PCA | grid | 9 | C=10, PCA n_components=0.99 |
+| DT_PCA | grid | 12 | max_depth=8, min_samples_leaf=20, PCA n_components=0.99 |
+| LR_LDA | grid | 5 | C=0.1 |
 
 ## Nine measured configurations
 
@@ -252,7 +94,7 @@ PCA acts on the imputed, scaled, one-hot matrix. PCA is refitted inside each CV 
 | 95% | 26 |
 | 99% | 45 |
 
-The chosen reduction counts and variance are in final_results.csv. Lower reduced scores are retained.
+The chosen reduction counts and variance are in final_results.csv. Lower reduced scores are retained. LDA's reported 1.0 is class-discriminant variance by construction with one binary component, not PCA-style input variance kept. DT PCA selected 0.99, the highest threshold in its grid: 45 components and 99.02% explained input variance.
 
 ## Feature-policy sensitivity on development only
 
@@ -270,6 +112,79 @@ RF_tuned has the highest development CV mean F1 (0.5992). Exact ties use lower C
 
 Direct leakage: IsCanceled, ReservationStatus and ReservationStatusDate reveal the final outcome. Indirect leakage: AssignedRoomType, BookingChanges, DaysInWaitingList, ADR, deposit payments, parking and request totals may contain later activity. Country may change at check-in. P1 stay, guest, meal, channel and room fields are assumed to reflect the initial request; this remains unproved. Previous booking counts concern earlier bookings. Agent identifies the booking agency. LeadTime and planned arrival date are known at entry. Imputation, scaling, one-hot, PCA/LDA and search are fit within development folds. The holdout is read only after model selection.
 
+## Figures and measured takeaways
+
+![target_balance.png](../outputs/classification/rework/target_balance.png)
+Development has 12,839 cancellations among 42,742 rows (30.04%).
+
+![lead_time_histogram.png](../outputs/classification/rework/lead_time_histogram.png)
+LeadTime reaches 629 days and has skew 1.566.
+
+![cancellation_by_MarketSegment.png](../outputs/classification/rework/cancellation_by_MarketSegment.png)
+Undefined has the highest observed MarketSegment cancellation rate: 100.00% across 2 development rows.
+
+![cancellation_by_DistributionChannel.png](../outputs/classification/rework/cancellation_by_DistributionChannel.png)
+Undefined has the highest observed DistributionChannel cancellation rate: 100.00% across 2 development rows.
+
+![cancellation_by_CustomerType.png](../outputs/classification/rework/cancellation_by_CustomerType.png)
+Transient has the highest observed CustomerType cancellation rate: 32.42% across 35746 development rows.
+
+![cancellation_by_ArrivalDateMonth.png](../outputs/classification/rework/cancellation_by_ArrivalDateMonth.png)
+April has the highest observed ArrivalDateMonth cancellation rate: 34.89% across 4018 development rows.
+
+![cv_f1_comparison.png](../outputs/classification/rework/cv_f1_comparison.png)
+RF_tuned has the highest development mean F1, 0.5992.
+
+![pca_variance.png](../outputs/classification/rework/pca_variance.png)
+PCA reaches 90%, 95% and 99% variance with 18 components, 26 components, 45 components.
+
+![importance_DT_tuned.png](../outputs/classification/rework/importance_DT_tuned.png)
+The largest fitted DT_tuned importance is categorical__Agent_9: 0.2945.
+
+![importance_RF_tuned.png](../outputs/classification/rework/importance_RF_tuned.png)
+The largest fitted RF_tuned importance is numeric__LeadTime: 0.2063.
+
+![roc_curves.png](../outputs/classification/rework/roc_curves.png)
+Selected RF_tuned historical ROC-AUC is 0.7755.
+
+![pr_curves.png](../outputs/classification/rework/pr_curves.png)
+Selected RF_tuned historical PR-AUC is 0.6002.
+
+![confusion_matrix_DT_baseline.png](../outputs/classification/rework/confusion_matrix_DT_baseline.png)
+DT_baseline: TN=5876, FP=1600, FN=1617, TP=1593 on the historical holdout.
+
+![confusion_matrix_RF_baseline.png](../outputs/classification/rework/confusion_matrix_RF_baseline.png)
+RF_baseline: TN=6465, FP=1011, FN=1810, TP=1400 on the historical holdout.
+
+![confusion_matrix_DT_tuned.png](../outputs/classification/rework/confusion_matrix_DT_tuned.png)
+DT_tuned: TN=4962, FP=2514, FN=870, TP=2340 on the historical holdout.
+
+![confusion_matrix_RF_tuned.png](../outputs/classification/rework/confusion_matrix_RF_tuned.png)
+RF_tuned: TN=5071, FP=2405, FN=832, TP=2378 on the historical holdout.
+
+![confusion_matrix_DT_PCA.png](../outputs/classification/rework/confusion_matrix_DT_PCA.png)
+DT_PCA: TN=4905, FP=2571, FN=997, TP=2213 on the historical holdout.
+
+![confusion_matrix_LR_baseline.png](../outputs/classification/rework/confusion_matrix_LR_baseline.png)
+LR_baseline: TN=7017, FP=459, FN=2402, TP=808 on the historical holdout. LR reference run.
+
+![confusion_matrix_LR_tuned.png](../outputs/classification/rework/confusion_matrix_LR_tuned.png)
+LR_tuned: TN=4539, FP=2937, FN=775, TP=2435 on the historical holdout. LR reference run.
+
+![confusion_matrix_LR_PCA.png](../outputs/classification/rework/confusion_matrix_LR_PCA.png)
+LR_PCA: TN=4515, FP=2961, FN=796, TP=2414 on the historical holdout. LR reference run.
+
+![confusion_matrix_LR_LDA.png](../outputs/classification/rework/confusion_matrix_LR_LDA.png)
+LR_LDA: TN=4650, FP=2826, FN=855, TP=2355 on the historical holdout. LR reference run.
+
 ## Limits
 
 The historical holdout was inspected before this work. Deduplication changes class balance. Mutable fields may have changed after creation. CV after search is optimistic. The dataset spans 2015-2017 and may not represent future bookings. Independent entry-time data would be needed to verify deployment performance.
+
+Always predicting not canceled would be correct for 7,476 of 10,686 holdout bookings (accuracy 0.6996). RF_tuned accuracy is 0.6971, slightly lower. Always predicting canceled gives F1 0.4620. F1 tuning selected balanced class weights for all three tuned families, increasing cancellation recall while trading some accuracy.
+The team removed 25,902 exact duplicates: 79,330 raw rows became 53,428. Cancellation rate changed from 41.73% to 30.04%. Identical rows may still be real separate bookings.
+DT PCA selected the top grid threshold, 0.99, giving 45 components and 99.02% input variance. LDA's explained-variance value of 1.0 does not mean it kept all input variance.
+Tuned CV scores are slightly optimistic because each search chose settings on the same folds used to report the best estimator's CV scores.
+
+The repo's reports/final/ and reports/milestone_1/ contain only .gitkeep. The team report should be placed in reports/final/ by the report owner; this section is ready to insert. No report file was invented.
+

@@ -1,0 +1,3 @@
+Embedded images: 21
+Broken paths: 0
+Missing figure names: []
