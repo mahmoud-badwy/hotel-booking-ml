@@ -74,14 +74,25 @@ def cluster_projection(pca, coordinates: np.ndarray, labels: np.ndarray, path, t
         raise ValueError("PCA coordinates and cluster labels must align")
 
     fig, ax = plt.subplots(figsize=(8, 6))
-    for cluster in np.unique(labels):
-        match = labels == cluster
-        ax.scatter(coordinates[match, 0], coordinates[match, 1], s=8,
-                   alpha=0.45, label="Noise" if cluster == -1 else f"Cluster {cluster}")
+    unique = np.unique(labels)
+    if len(unique) > 20:
+        assigned = labels >= 0
+        ax.scatter(coordinates[assigned, 0], coordinates[assigned, 1], s=8,
+                   alpha=0.45, c=labels[assigned], cmap="tab20")
+        if (~assigned).any():
+            ax.scatter(coordinates[~assigned, 0], coordinates[~assigned, 1], s=8,
+                       alpha=0.45, color="black", label="Noise")
+        ax.set_title(f"{title} ({len(unique) - int(-1 in unique)} groups; see profiles)")
+    else:
+        for cluster in unique:
+            match = labels == cluster
+            ax.scatter(coordinates[match, 0], coordinates[match, 1], s=8,
+                       alpha=0.45, label="Noise" if cluster == -1 else f"Cluster {cluster}")
+        ax.set_title(title)
     ax.set(xlabel=f"PC1 ({pca.explained_variance_ratio_[0]:.1%})",
-           ylabel=f"PC2 ({pca.explained_variance_ratio_[1]:.1%})",
-           title=title)
-    ax.legend(markerscale=2, fontsize=8)
+           ylabel=f"PC2 ({pca.explained_variance_ratio_[1]:.1%})")
+    if len(unique) <= 20 or (labels < 0).any():
+        ax.legend(markerscale=2, fontsize=8)
     fig.tight_layout()
     fig.savefig(path, dpi=170)
     plt.close(fig)
