@@ -12,7 +12,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.artifacts.loader import list_artifacts, load_artifact
-from src.classification.predict import predict_cancellation as predict_cancel
+from src.classification.predict import predict as predict_cancel
 from src.data.loader import load_clean_data, load_raw
 from src.regression.pipeline import predict_adr
 from src.utils.config import load_config, load_tuning_config, resolve
@@ -134,7 +134,7 @@ def main():
             st.subheader("Task Cleaning & Data Scope Summary (All 3 Tasks)")
             t1, t2, t3 = st.columns(3)
             reg_clean = _read_json_if_exists(out_root / "regression" / "cleaning_report.json")
-            cls_clean = _read_json_if_exists(out_root / "classification" / "cleaning_report.json")
+            cls_clean = _read_json_if_exists(PROJECT_ROOT / "artifacts" / "classification" / "metadata.json")
             clu_qual = _read_json_if_exists(out_root / "clustering" / "data_quality.json")
             with t1:
                 st.markdown("**Task A — Regression (ADR)**")
@@ -143,7 +143,7 @@ def main():
             with t2:
                 st.markdown("**Task B — Classification (IsCanceled)**")
                 if cls_clean:
-                    st.write(f"Dev rows: `{cls_clean.get('rows_before')}` → `{cls_clean.get('rows_after')}`")
+                    st.write(f"Development rows: `{cls_clean.get('development_size')}`")
             with t3:
                 st.markdown("**Task C — Clustering (Unsupervised)**")
                 if clu_qual:
@@ -165,18 +165,18 @@ def main():
 
         with tab_plots:
             reg_out = out_root / "regression"
-            cls_eda = out_root / "classification" / "eda"
+            cls_eda = out_root / "classification" / "rework"
             clu_out = out_root / "clustering"
             col1, col2 = st.columns(2)
             with col1:
                 _show_image_if_exists(reg_out / "adr_distribution.png", "Task A: ADR Distribution (Raw vs log1p)")
                 _show_image_if_exists(reg_out / "adr_by_ReservedRoomType.png", "Task A: ADR by Reserved Room Type")
-                _show_image_if_exists(cls_eda / "target_distribution.png", "Task B: Cancellation Target Distribution")
+                _show_image_if_exists(cls_eda / "target_balance.png", "Task B: Cancellation Target Distribution")
                 _show_image_if_exists(clu_out / "feature_distributions.png", "Task C: Clustering Feature Distributions")
             with col2:
                 _show_image_if_exists(reg_out / "adr_by_ArrivalDateMonth.png", "Task A: ADR by Arrival Month")
                 _show_image_if_exists(reg_out / "adr_by_MarketSegment.png", "Task A: ADR by Market Segment")
-                _show_image_if_exists(cls_eda / "numeric_distributions.png", "Task B: Numeric Feature Distributions")
+                _show_image_if_exists(cls_eda / "lead_time_histogram.png", "Task B: Numeric Feature Distributions")
 
         with tab_leak:
             st.subheader("Leakage Audit Summary (All 3 Tasks)")
@@ -255,21 +255,38 @@ def main():
     # 3. Classification (IsCanceled)
     # ------------------------------------------------------------------
     elif page == "3. Classification (IsCanceled)":
-        st.header("Task B — Booking Cancellation Classification")
+        st.header("Task B — Booking Cancellation Classification (IsCanceled)")
         cls_out = out_root / "classification" / "rework"
         meta = _read_json_if_exists(PROJECT_ROOT / "artifacts" / "classification" / "metadata.json")
         selection = _read_json_if_exists(cls_out / "selection.json")
         if selection:
-            st.success(f"Selected: {selection['config']} | Development CV F1: {selection['cv_f1_mean']:.4f}")
-        st.caption("P1 uses booking-request fields. P2 adds DepositType; P3 adds Country. P2 and P3 are sensitivity checks only. The historical holdout was inspected in earlier work.")
-        tabs = st.tabs(["Model comparison", "Tuning", "PCA and LDA", "Figures"])
-        with tabs[0]:
-            for filename in ["final_results.csv", "baseline_vs_tuned.csv", "feature_policy_sensitivity.csv"]:
-                table = _read_csv_if_exists(cls_out / filename)
+            test_text = f" • Historical F1: **{meta['test_metrics']['test_f1']:.4f}**" if meta else ""
+            st.success(
+                f"**Selected Final Model:** `{selection['config']}` (highest development CV F1) • "
+                f"CV F1: **{selection['cv_f1_mean']:.4f}** • "
+                f"CV ROC-AUC: **{selection['cv_roc_auc_mean']:.4f}**" + test_text
+            )
+        st.caption("P1 uses booking-entry request fields. P2 adds DepositType and P3 adds Country for development sensitivity only. The historical holdout was inspected in earlier work.")
+
+        tab_comp, tab_tune, tab_pca_lda, tab_cm = st.tabs(
+            ["CV & Test Comparison", "Hyperparameter Tuning", "PCA & LDA Experiment", "Confusion Matrices"]
+        )
+
+        with tab_comp:
+            for name, label in [
+                ("comparison_cv.csv", "5-Fold CV Comparison (Development)"),
+                ("final_results.csv", "Historical Holdout Comparison"),
+                ("baseline_vs_tuned.csv", "Baseline vs Tuned"),
+                ("feature_policy_sensitivity.csv", "P1/P2/P3 Development Sensitivity"),
+            ]:
+                table = _read_csv_if_exists(cls_out / name)
                 if table is not None:
-                    st.subheader(filename)
+                    st.subheader(label)
                     st.dataframe(table, width="stretch")
-        with tabs[1]:
+            _show_image_if_exists(cls_out / "roc_curves.png", "ROC Curve Comparison (Historical Holdout)")
+            _show_image_if_exists(cls_out / "pr_curves.png", "Precision-Recall Comparison (Historical Holdout)")
+
+        with tab_tune:
             settings = _read_json_if_exists(cls_out / "best_params.json")
             if settings:
                 st.json(settings)
@@ -278,19 +295,26 @@ def main():
                 if table is not None:
                     with st.expander(name):
                         st.dataframe(table, width="stretch")
-        with tabs[2]:
+
+        with tab_pca_lda:
             for filename in ["lr_original_pca_lda.csv", "dt_original_vs_pca.csv"]:
                 table = _read_csv_if_exists(cls_out / filename)
                 if table is not None:
                     st.dataframe(table, width="stretch")
-            _show_image_if_exists(cls_out / "pca_variance.png", "PCA cumulative explained variance")
-        with tabs[3]:
+            _show_image_if_exists(cls_out / "pca_variance.png", "PCA Cumulative Explained Variance")
+
+        with tab_cm:
+            for prefix in ["LR", "RF", "DT"]:
+                st.subheader(prefix)
+                c1, c2 = st.columns(2)
+                with c1:
+                    _show_image_if_exists(cls_out / f"confusion_matrix_{prefix}_baseline.png", f"{prefix} Baseline")
+                with c2:
+                    _show_image_if_exists(cls_out / f"confusion_matrix_{prefix}_tuned.png", f"{prefix} Tuned")
+            _show_image_if_exists(cls_out / "confusion_matrix_DT_PCA.png", "Decision Tree PCA")
             if selection:
-                _show_image_if_exists(cls_out / ("confusion_matrix_" + selection["config"] + ".png"), "Selected confusion matrix")
-            _show_image_if_exists(cls_out / "roc_curves.png", "ROC curves")
-            _show_image_if_exists(cls_out / "pr_curves.png", "Precision-recall curves")
-        if meta:
-            st.caption(f"Loaded inference artifact: {meta['selected_model']}")
+                _show_image_if_exists(cls_out / ("confusion_matrix_" + selection["config"] + ".png"), "Selected Model")
+
     # ------------------------------------------------------------------
     # 4. Clustering
     # ------------------------------------------------------------------
@@ -533,11 +557,12 @@ def main():
         st.caption("Note: In Regression, only the selected final model (`final_model.joblib`) is evaluated on the locked test set; all other models show 5-fold CV dev metrics.")
         show_raw_json = st.checkbox("Show Raw Metadata (JSON)", value=False)
         clu_comp = _read_csv_if_exists(out_root / "clustering" / "comparison.csv")
-        cls_test = _read_csv_if_exists(out_root / "classification" / "comparison_test.csv")
 
         for task in ["regression", "classification", "clustering"]:
             st.markdown(f"### Task: {task.capitalize()}")
             arts = list_artifacts(task, cfg=cfg)
+            if task == "classification":
+                arts = ["best_pipeline"] if "best_pipeline" in arts else []
             if not arts:
                 st.write("No `.joblib` artifacts found locally.")
             else:
@@ -546,7 +571,10 @@ def main():
                 raw_metas = {}
                 art_dir = resolve(cfg["paths"]["artifacts_dir"]) / task
                 for name in arts:
-                    _, meta = load_artifact(task, name, cfg=cfg)
+                    if task == "classification":
+                        meta = _read_json_if_exists(art_dir / "metadata.json") or {}
+                    else:
+                        _, meta = load_artifact(task, name, cfg=cfg)
                     raw_metas[name] = meta
                     cv = meta.get("cv_metrics", {})
                     test_m = meta.get("test_metrics", {})
@@ -567,18 +595,10 @@ def main():
                         row["Test MAE"] = f"{test_m['mae']:.3f}" if "mae" in test_m else "— (CV only)"
                         row["Test R2"] = f"{test_m['r2']:.4f}" if "r2" in test_m else "— (CV only)"
                     elif task == "classification":
-                        t_f1 = meta.get("test_f1")
-                        t_auc = meta.get("test_roc_auc")
-                        if (t_f1 is None or t_auc is None) and cls_test is not None and "artifact" in meta:
-                            m_name = meta.get("model")
-                            match = cls_test[(cls_test["model"] == m_name) & (cls_test["config"] == "tuned")]
-                            if not match.empty:
-                                t_f1 = float(match.iloc[0]["test_f1"])
-                                t_auc = float(match.iloc[0]["test_roc_auc"])
-                        row["CV F1"] = f"{meta['cv_f1']:.4f}" if "cv_f1" in meta else "—"
-                        row["CV ROC-AUC"] = f"{meta['cv_roc_auc']:.4f}" if "cv_roc_auc" in meta else "—"
-                        row["Test F1"] = f"{t_f1:.4f}" if t_f1 is not None else "—"
-                        row["Test ROC-AUC"] = f"{t_auc:.4f}" if t_auc is not None else "—"
+                        row["CV F1"] = f"{cv['cv_f1_mean']:.4f}" if "cv_f1_mean" in cv else "—"
+                        row["CV ROC-AUC"] = f"{cv['cv_roc_auc_mean']:.4f}" if "cv_roc_auc_mean" in cv else "—"
+                        row["Test F1"] = f"{test_m['test_f1']:.4f}" if "test_f1" in test_m else "—"
+                        row["Test ROC-AUC"] = f"{test_m['test_roc_auc']:.4f}" if "test_roc_auc" in test_m else "—"
                     elif task == "clustering":
                         if clu_comp is not None and "_" in name:
                             alg, stg = name.split("_", 1)
@@ -605,3 +625,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
