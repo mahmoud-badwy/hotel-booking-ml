@@ -64,17 +64,26 @@ def pca_plots(pca, coordinates: np.ndarray, labels: np.ndarray, out):
     fig.savefig(out / "pca_explained_variance.png", dpi=160)
     plt.close(fig)
 
+    cluster_projection(pca, coordinates, labels, out / "clusters_pca.png",
+                       "Selected clustering, PCA display only")
+
+
+def cluster_projection(pca, coordinates: np.ndarray, labels: np.ndarray, path, title: str):
+    """Display fitted labels on a common PCA sample; do not cluster in PCA space."""
+    if len(coordinates) != len(labels):
+        raise ValueError("PCA coordinates and cluster labels must align")
+
     fig, ax = plt.subplots(figsize=(8, 6))
     for cluster in np.unique(labels):
         match = labels == cluster
         ax.scatter(coordinates[match, 0], coordinates[match, 1], s=8,
-                   alpha=0.45, label=f"Cluster {cluster}")
+                   alpha=0.45, label="Noise" if cluster == -1 else f"Cluster {cluster}")
     ax.set(xlabel=f"PC1 ({pca.explained_variance_ratio_[0]:.1%})",
            ylabel=f"PC2 ({pca.explained_variance_ratio_[1]:.1%})",
-           title="Selected clustering, PCA display only")
+           title=title)
     ax.legend(markerscale=2, fontsize=8)
     fig.tight_layout()
-    fig.savefig(out / "clusters_pca.png", dpi=170)
+    fig.savefig(path, dpi=170)
     plt.close(fig)
 
 

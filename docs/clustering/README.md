@@ -23,6 +23,7 @@ LDA is a supervised transform: it requires class labels. The specification assig
 | `src/clustering/data.py` | [data.md](data.md) | Strict H2 loading, allowlisted features, data audit |
 | `src/clustering/preprocessing.py` | [preprocessing.md](preprocessing.md) | Numeric and categorical transformations |
 | `src/clustering/experiments.py` | [experiments.md](experiments.md) | Clustering algorithms, search grids, internal scores |
+| `src/clustering/inference.py` | [inference.md](inference.md) | Explicit new-booking assignment for agglomerative and DBSCAN |
 | `src/clustering/plots.py` | [plots.md](plots.md) | EDA, search, PCA and hierarchy figures |
 | `src/clustering/report.py` | [report.md](report.md) | Report generated from actual measured outputs |
 | `src/clustering/train.py` | [train.md](train.md) | End-to-end run, saved tables and artifacts |
@@ -31,6 +32,6 @@ LDA is a supervised transform: it requires class labels. The specification assig
 
 ## Output files
 
-`data_audit.csv`, `numeric_summary.csv`, `input_outlier_summary.csv`, `data_quality.json` and `feature_distributions.png` describe the input. `search_sample_rows.csv`, `search_results.csv` and `search_silhouette.png` make tuning traceable. `comparison.csv` contains the eight baseline/tuned final comparisons. `selected_model.json`, `cluster_assignments.csv`, `cluster_profiles.csv`, the detailed numeric/categorical profiles and cluster-size figure describe the chosen segmentation. The `dbscan/` subdirectory contains the tuned density model's assignments and profiles, including rows labeled as noise. `clusters_pca.png`, `pca_explained_variance.png` and `hierarchical_dendrogram.png` are visual diagnostics. `run_manifest.json` records versions, features, configuration and input checksum. `CLUSTERING_REPORT.md` ties all results together.
+`data_audit.csv`, `numeric_summary.csv`, `input_outlier_summary.csv`, `data_quality.json` and `feature_distributions.png` describe the input. `search_sample_rows.csv`, `search_results.csv` and `search_silhouette.png` make tuning traceable. `comparison.csv` contains the eight baseline/tuned final comparisons. `selected_model.json` and the top-level assignment/profile files describe the chosen segmentation. Each tuned algorithm has its own `<algorithm>/` directory containing assignments, profiles, a cluster-size figure, and a PCA view; DBSCAN includes rows labeled as noise. `pca_explained_variance.png` and `hierarchical_dendrogram.png` are shared visual diagnostics. `run_manifest.json` records versions, features, configuration and input checksum. `CLUSTERING_REPORT.md` ties all results together.
 
-The project-wide app is deliberately outside this module. The existing CLI entry point simply calls `src.clustering.train.run`.
+The project-wide Streamlit app shows the comparison for all four algorithms and lets users inspect each tuned model's profiles and size chart. K-Means and GMM use native prediction. Agglomerative and DBSCAN use the documented fixed-model assignment rules in [inference.md](inference.md). The existing CLI entry point calls `src.clustering.train.run`.

@@ -8,6 +8,7 @@ from sklearn.metrics import davies_bouldin_score, silhouette_score
 
 from src.clustering.data import make_features
 from src.clustering.experiments import candidates, fit_model, internal_scores
+from src.clustering.inference import NearestClusterAssigner
 from src.clustering.preprocessing import build_preprocessor
 
 
@@ -81,6 +82,18 @@ class ClusteringTests(unittest.TestCase):
         self.assertEqual(all_noise["observed_clusters"], 0)
         self.assertEqual(all_noise["smallest_cluster_percent"], 0.0)
         self.assertTrue(np.isnan(all_noise["silhouette"]))
+
+    def test_out_of_sample_assigners_keep_reference_labels_and_reject_dbscan_noise(self):
+        frame = self.frame()
+        values = build_preprocessor().fit(make_features(frame))
+        transformed = values.transform(make_features(frame))
+        labels = np.array([3, 7])
+        nearest = NearestClusterAssigner(values, transformed[[0, 2]], labels)
+        self.assertEqual(nearest.predict(frame.iloc[[0]])[0], 3)
+        self.assertEqual(nearest.predict(frame.iloc[[2]])[0], 7)
+        density = NearestClusterAssigner(values, transformed[[0, 2]], labels, eps=0.0)
+        self.assertEqual(density.predict(frame.iloc[[0]])[0], 3)
+        self.assertEqual(density.predict(frame.iloc[[3]])[0], -1)
 
 
 if __name__ == "__main__":

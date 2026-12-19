@@ -1,8 +1,8 @@
 {
   "sha256": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
-  "python": "3.12.16",
-  "numpy": "2.3.5",
-  "pandas": "2.2.3",
+  "python": "3.14.3",
+  "numpy": "2.4.3",
+  "pandas": "3.0.2",
   "scikit_learn": "1.8.0",
   "settings": {
     "seed": 42,
