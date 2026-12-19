@@ -2,7 +2,7 @@
 
 - **GitHub Repository:** https://github.com/mahmoud-badwy/hotel-booking-ml
 - **Branching Guide:** See [BRANCHING.md](BRANCHING.md)
-- **Submitted Commit SHA:** <FILL IN>
+- **Classification branch:** `classification-rework`; the exact commit SHA is included in the source ZIP README after packaging.
 
 ## 1. Environment Setup (Windows PowerShell)
 
@@ -47,8 +47,8 @@ Modular implementation in `src/regression/` (`data.py`, `pipeline.py`, `train.py
 This later improvement branch predicts all City Hotel cancellations at booking entry. The user owns Decision Tree, Random Forest, DT PCA, feature selection, preprocessing, comparison, evaluation, saved inference, and GUI integration. Logistic Regression is the teammate's part; the LR rows here are same-protocol reference runs, not the user's work. The teammate's saved LR protocol differs, as recorded in outputs/classification/lr_protocol_note.md. The original milestone submission is unchanged. The historical holdout was inspected before this work; its scores are diagnostic, not a new independent test. See docs/classification_report_section.md for the 31-column feature audit, experiments, results, and limitations.
 
 GitHub repository URL: https://github.com/mahmoud-badwy/hotel-booking-ml
-Development commit SHA: 20732e83d8a98a11d10dfdf3d75771c7df51a8b3 (verified branch push)
-Submitted Milestone 2 commit SHA: <FILL IN>
+Earlier classification development commit SHA: 20732e83d8a98a11d10dfdf3d75771c7df51a8b3
+Current classification commit SHA: see the source ZIP README and `git rev-parse classification-rework`.
 Base commit before this work: d13d96033b8f6c286b3ac36c74f47750515bffb6
 
 Install Python 3.11, create a virtual environment, and install requirements.txt. Download H2.csv from https://raw.githubusercontent.com/afaq-ahmad/Hotel-booking-demand-Case-Study/master/H2.csv into data/raw/H2.csv. Use the source labels unchanged. The team-saved deduplicated split is in data/splits/. Keep the source CSV bytes consistent with the saved split.
@@ -66,6 +66,10 @@ Run in PowerShell from the repository root:
     .\.venv\Scripts\python.exe -m pytest tests/test_classification.py tests/test_classification_gui.py -q
 
 Training performs all nine configurations, P1/P2/P3 development sensitivity, and one historical holdout evaluation for each P1 configuration. The commands for tune and evaluate display saved results; they do not rerun experiments. Artifacts remain in artifacts/classification/ locally and are omitted from the source ZIP. All new tables and plots are in outputs/classification/rework/. This is the current classification output; outputs/classification/reviewed_m2/ and older top-level classification files are historical. The deployed P1 model requires the 18 fields in docs/example_request.json. Run the GUI after training; it loads the saved model.
+
+Overfitting control: `outputs/classification/overfitting_report.csv` records training F1 and ROC-AUC, development CV scores, and their gaps for all nine configurations. Baselines keep library defaults. Tuned searches use the same five seed-42 folds and choose the smallest training-to-CV F1 gap among settings within one fold standard deviation of the highest CV F1, preferring candidates with both F1 and ROC-AUC gaps at most 0.05. The final model is the chosen configuration with the highest development CV F1. `python -m src.classification.overfitting` generates DT and RF validation and learning curves in `outputs/classification/`. The historical holdout was previously inspected and cannot independently prove future performance.
+
+With the selected RF held fixed, removing arrival day, week, or month gave development CV F1 of 0.5897, 0.5910, and 0.5912 respectively, versus 0.5909 with all three. These differences are small. P1 remains unchanged so all nine configurations use the same 18 inputs and the GUI contract stays fixed.
 
 ## Existing team instructions
 

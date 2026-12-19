@@ -1,7 +1,7 @@
 Selected: RF_tuned
 Policy: P1
-Criterion: RF one-standard-deviation simplification rule; then highest development CV mean F1
-CV F1: 0.597428 (std 0.002824)
-Hyperparameters: {"model__n_estimators": 100, "model__min_samples_leaf": 10, "model__max_features": 0.3, "model__max_depth": 20, "model__class_weight": "balanced"}
-RF tuning: among settings within one fold standard deviation of the top CV F1, prefer larger leaves and fewer trees.
+Criterion: same gap-aware one-standard-deviation rule for each tuned search, then highest development CV F1
+CV F1: 0.590868 (std 0.001486)
+Hyperparameters: {"model__n_estimators": 200, "model__min_samples_leaf": 40, "model__max_samples": 0.65, "model__max_features": 0.2, "model__max_depth": 14, "model__class_weight": "balanced"}
+Tuning: among settings within one fold standard deviation of top CV F1, prefer the smallest training-validation F1 gap.
 Historical holdout was inspected before this work; it was not used for selection.

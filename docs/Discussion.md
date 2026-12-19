@@ -1,5 +1,7 @@
 # Individual discussion guide
 
+Historical notes for an earlier narrow-feature experiment. Current P1 work is in [classification_report_section.md](classification_report_section.md).
+
 **What do we predict?** At PMS entry, predict whether this H2 booking will eventually be canceled. Class 1 includes no-shows. A booking canceled weeks before arrival still belongs in this question.
 
 **What changed?** The old version counted only bookings still active the evening before arrival. It missed most cancellations by design. Its inputs described later snapshots. The new version uses the entry calendar and an existing-profile flag. This trades away information to limit timing risk.

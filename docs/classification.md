@@ -1,5 +1,7 @@
 # City Hotel cancellation prediction | Classification report
 
+Historical classification write-up. Current P1 experiments are in [classification_report_section.md](classification_report_section.md).
+
 **The tuned Random Forest ranked first on grouped development F1. Its precision is weak.** All holdout figures below come from previously inspected records. Fresh independent performance is BLOCKED.
 
 ## Population and preparation

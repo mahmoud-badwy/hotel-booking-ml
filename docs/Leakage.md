@@ -1,5 +1,7 @@
 # Independent classification leakage review
 
+Historical leakage review. Current P1 decisions are in [feature_audit.csv](../outputs/classification/rework/feature_audit.csv) and [classification_report_section.md](classification_report_section.md).
+
 Reviewed 2026-12-12. Read the complete 13-page specification; page 13 contains only its running title. This review concerns classification. It does not certify teammates' regression or clustering.
 
 ## Source and prediction point
