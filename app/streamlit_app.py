@@ -147,7 +147,7 @@ def main():
             with t3:
                 st.markdown("**Task C — Clustering (Unsupervised)**")
                 if clu_qual:
-                    st.write(f"Full cohort rows: `{clu_qual.get('rows', 'N/A')}`")
+                    st.write(f"Full cohort rows: `{clu_qual.get('source_rows', clu_qual.get('rows', 'N/A'))}`")
 
             col_a, col_b = st.columns([1, 2])
             with col_a:
@@ -413,8 +413,12 @@ def main():
         clu_artifacts = [
             a for a in list_artifacts("clustering", cfg=cfg)
             if a.startswith(("kmeans_", "gmm_"))
-            or a in ("agglomerative_baseline_assigner", "agglomerative_tuned_assigner",
-                     "dbscan_baseline_assigner", "dbscan_tuned_assigner")
+            or a in (
+                "agglomerative_baseline_assigner",
+                "agglomerative_tuned_assigner",
+                "dbscan_baseline_assigner",
+                "dbscan_tuned_assigner",
+            )
         ]
 
         use_reg = pred_mode == "Regression (ADR)"
@@ -533,9 +537,9 @@ def main():
                 cluster_name = "Noise / unassigned" if cluster_id == -1 else f"Cluster {cluster_id}"
                 st.metric("Assigned Customer Segment", cluster_name)
                 st.caption(f"Clustering artifact: `{selected_clu}.joblib`")
-                if selected_clu.startswith("agglomerative_"):
+                if selected_clu.startswith("agglomerative_") and selected_clu.endswith("_assigner"):
                     st.caption("Approximate assignment: label of the nearest booking in the 2,000-row fitted sample. Agglomerative clustering has no native predict method.")
-                elif selected_clu.startswith("dbscan_"):
+                elif selected_clu.startswith("dbscan_") and selected_clu.endswith("_assigner"):
                     st.caption("Out-of-sample assignment: nearest fitted DBSCAN core booking within eps; otherwise noise. This does not refit DBSCAN.")
                 clu_out = out_root / "clustering"
                 algorithm, stage = selected_clu.split("_")[:2]
@@ -632,6 +636,7 @@ def main():
                     elif task == "clustering":
                         if clu_comp is not None and "_" in name:
                             alg, stg = name.split("_", 1)
+                            stg = stg.removesuffix("_assigner")
                             match = clu_comp[(clu_comp["algorithm"] == alg) & (clu_comp["stage"] == stg)]
                             if not match.empty:
                                 r = match.iloc[0]
