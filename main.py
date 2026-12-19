@@ -50,7 +50,15 @@ def _classification(args):
             sel = out / "selected_model.json"
             if sel.exists():
                 print(sel.read_text(encoding="utf-8"))
-            for name in ["baseline_results.csv", "logistic_results.csv", "comparison_cv.csv", "comparison_test.csv", "pca_lda_cv.csv"]:
+            for name in [
+                "baseline_results.csv",
+                "logistic_results.csv",
+                "decision_tree_results.csv",
+                "random_forest_results.csv",
+                "comparison_cv.csv",
+                "comparison_test.csv",
+                "pca_lda_cv.csv",
+            ]:
                 path = out / name
                 if path.exists():
                     print(f"\n=== {name} ===")
@@ -61,6 +69,9 @@ def _tune(args):
     if args.task == "regression":
         from src.regression.train import run_tuning
         run_tuning(model=args.model, n_jobs=args.n_jobs, n_iter_override=args.n_iter)
+    elif args.task == "classification":
+        from src.classification.train import run
+        run(model=args.model, n_jobs=args.n_jobs, n_trials=args.n_iter, evaluate_test=False)
     else:
         raise SystemExit(f"Tuning for '{args.task}' is not implemented yet.")
 
@@ -70,6 +81,27 @@ def _pca(args):
         from src.regression.train import run_pca_experiment
         models = args.models.split(",") if args.models else None
         run_pca_experiment(models=models, variance_threshold=args.variance, n_jobs=args.n_jobs)
+    elif args.task == "classification":
+        from src.classification.data import load_classification_config, load_classification_data
+        from src.classification.models import MODEL_NAMES
+        from src.classification.pca_experiment import run_reductions
+        from src.classification.tune import tune_model
+        from src.utils.config import load_config, resolve
+
+        cfg = load_config()
+        cls_cfg = load_classification_config()
+        out_dir = resolve(cfg["paths"]["outputs_dir"]) / "classification"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        X_train, y_train, _ = load_classification_data("dev", cfg=cfg, cls_cfg=cls_cfg)
+        models = args.models.split(",") if args.models else MODEL_NAMES
+        tuned_info = {
+            name: tune_model(
+                name, X_train, y_train, cls_cfg=cls_cfg,
+                n_splits=cfg["cv"]["n_splits"], seed=cfg["project"]["seed"], n_jobs=args.n_jobs,
+            )
+            for name in models
+        }
+        run_reductions(tuned_info, X_train, y_train, cfg=cfg, cls_cfg=cls_cfg, out_dir=out_dir, n_jobs=args.n_jobs)
     else:
         raise SystemExit(f"PCA experiment for '{args.task}' is not implemented yet.")
 
@@ -78,6 +110,9 @@ def _evaluate(args):
     if args.task == "regression":
         from src.regression.evaluate import run_final_evaluation
         run_final_evaluation()
+    elif args.task == "classification":
+        from src.classification.train import run
+        run(model="all", evaluate_test=True)
     else:
         raise SystemExit(f"Final evaluation for '{args.task}' is not implemented yet.")
 
@@ -101,6 +136,21 @@ def _predict(args):
         preds, meta = predict_adr(payload, model_name=args.artifact)
         print(f"Artifact: {args.artifact} (selected={meta.get('selected_model', meta.get('name'))})")
         print(f"Predicted ADR: {preds[0]:.2f} EUR/night")
+    elif args.task == "classification":
+        import json
+        from src.classification.predict import predict
+        payload = json.loads(args.input_json) if args.input_json else {
+            "LeadTime": 30, "ArrivalDateMonth": "July",
+            "ArrivalDateWeekNumber": 28, "ArrivalDateDayOfMonth": 15,
+            "StaysInWeekendNights": 1, "StaysInWeekNights": 2,
+            "Adults": 2, "Children": 0, "Babies": 0, "Meal": "BB", "Country": "PRT",
+            "MarketSegment": "Online TA", "DistributionChannel": "TA/TO",
+            "IsRepeatedGuest": 0, "PreviousCancellations": 0, "PreviousBookingsNotCanceled": 0,
+            "ReservedRoomType": "A", "DepositType": "No Deposit", "Agent": "9",
+            "Company": None, "CustomerType": "Transient",
+        }
+        artifact = "selected_model" if args.artifact == "final_model" else args.artifact
+        print(json.dumps(predict(payload, model_name=artifact), indent=2))
     else:
         raise SystemExit(f"Predict for '{args.task}' is not implemented yet.")
 

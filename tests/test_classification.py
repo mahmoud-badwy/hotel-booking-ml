@@ -19,12 +19,11 @@ from src.classification.evaluate import cross_validate_pipeline
 from src.classification.models import build_tuned_logistic_classifier
 from src.classification.pipeline import build_classification_pipeline
 from src.classification.predict import predict
-from src.classification.tune import tune_logistic
+from src.classification.tune import tune_logistic, tune_model
 from src.features.classification_features import (
     FEATURES,
-    LEAKAGE_DROP,
+    FORBIDDEN,
     TARGET,
-    TIMING_DROP,
     add_classification_features,
 )
 from src.preprocessing.classification_preprocessing import (
@@ -75,7 +74,7 @@ def y_cls(cls_df):
 def test_forbidden_columns_not_used(cls_cfg):
     f = resolve_features(cls_cfg)
     used = set(f["skewed_numeric"]) | set(f["numeric"]) | set(f["categorical"])
-    assert not used & set(LEAKAGE_DROP + TIMING_DROP + [TARGET, "Company"])
+    assert not used & (set(FORBIDDEN) | {TARGET, "Company"})
     assert len(FEATURES) == len(set(FEATURES))
 
 
@@ -160,6 +159,22 @@ def test_logistic_baseline_and_optuna_tuning(cls_cfg, cls_df, y_cls):
 
     clf = build_tuned_logistic_classifier(tuned["best_params"], seed=42)
     assert clf is not None
+
+
+@pytest.mark.parametrize("model", ["decision_tree", "random_forest"])
+def test_tree_baseline_and_grid_tuning(cls_cfg, cls_df, y_cls, model):
+    cfg = copy.deepcopy(cls_cfg)
+    if model == "decision_tree":
+        cfg["tuning"]["decision_tree"] = {"max_depth": [2, 4], "min_samples_leaf": [1], "class_weight": [None]}
+    else:
+        cfg["tuning"]["random_forest"] = {"n_estimators": [10], "max_depth": [4], "class_weight": [None]}
+
+    _, base_cv, _ = run_baseline(model, cls_df, y_cls, cls_cfg=cfg, n_splits=2, seed=42)
+    assert "cv_f1_mean" in base_cv and 0.0 <= base_cv["cv_f1_mean"] <= 1.0
+
+    tuned = tune_model(model, cls_df, y_cls, cls_cfg=cfg, n_splits=2, seed=42)
+    assert tuned["fitted_pipeline"].predict_proba(cls_df).shape == (len(cls_df), 2)
+    assert "cv_f1_mean" in tuned["cv_scores"]
 
 
 def test_pca_and_lda_in_pipeline(cls_cfg, cls_df, y_cls):

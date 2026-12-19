@@ -13,8 +13,9 @@ from sklearn.pipeline import Pipeline
 
 from src.features.classification_features import add_classification_features
 from src.preprocessing.classification_preprocessing import build_classification_column_transformer
+from .data import load_classification_config
 from .evaluate import SCORING, cross_validate_pipeline, make_cv
-from .models import build_tuned_logistic_classifier
+from .models import _NEW_LOGREG_API, build_tuned_logistic_classifier
 from .pipeline import build_classification_pipeline
 
 
@@ -29,7 +30,8 @@ def tune_logistic(
     n_jobs: int = 1,
 ) -> dict:
     """Optuna tuning for Logistic Regression on DEV data only."""
-    tuning_cfg = (cls_cfg or {}).get("tuning", {})
+    cls_cfg = cls_cfg or load_classification_config()
+    tuning_cfg = cls_cfg.get("tuning", {})
     log_cfg = tuning_cfg.get("logistic", {})
     c_cfg = log_cfg.get("C", {})
 
@@ -97,7 +99,7 @@ def tune_logistic(
             "C": f"loguniform[{c_low},{c_high}]",
             "penalty": penalties,
             "class_weight": class_weights,
-            "solver": log_cfg.get("solver", "liblinear"),
+            "solver": "newton-cd (l1) / lbfgs (l2)" if _NEW_LOGREG_API else "liblinear",
         },
     }
 
@@ -113,23 +115,12 @@ def tune_grid_model(
     n_jobs: int = 1,
 ) -> dict:
     """GridSearchCV tuning for decision_tree and random_forest on DEV data only."""
-    tuning_cfg = (cls_cfg or {}).get("tuning", {})
+    cls_cfg = cls_cfg or load_classification_config()
+    tuning_cfg = cls_cfg.get("tuning", {})
     metric = metric or tuning_cfg.get("metric", "f1")
     raw_grid = tuning_cfg.get(model_name)
     if not raw_grid:
-        default_grids = {
-            "random_forest": {
-                "n_estimators": [50, 100],
-                "max_depth": [None, 8],
-                "class_weight": [None, "balanced"],
-            },
-            "decision_tree": {
-                "max_depth": [None, 4, 8],
-                "min_samples_leaf": [1, 10],
-                "class_weight": [None, "balanced"],
-            },
-        }
-        raw_grid = default_grids[model_name]
+        raise ValueError(f"Missing tuning grid for '{model_name}' in configs/classification.yaml.")
 
     param_grid = {f"model__{k}": v for k, v in raw_grid.items()}
     pipe = build_classification_pipeline(model_name=model_name, cls_cfg=cls_cfg, seed=seed)
